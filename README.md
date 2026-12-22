@@ -100,3 +100,10 @@ Este projeto é fornecido no estado em que se encontra, sem garantia de disponib
 ---
 
 **Projeto independente e sem fins comerciais.** Matrix IPTV RS é um nome de organização para esta playlist comunitária, não uma declaração de vínculo com as fontes relacionadas.
+
+
+## Nova fonte FAST: Runtime.tv Brasil
+
+A automação também consulta a playlist pública mantida pelo projeto [m3u-fast-br](https://github.com/josemtocco/m3u-fast-br), que coleta os canais lineares da Runtime.tv a partir da API oficial OTTera. A integração mantém apenas URLs HTTPS diretas, descarta encurtadores e remove canais identificados como feeds em espanhol ou de outros países. Os canais entram na categoria **Brasil - FAST** e passam pelo mesmo processo de deduplicação da playlist.
+
+A fonte upstream é atualizada a cada seis horas pelo mantenedor. A presença de um canal na M3U não garante reprodução permanente: disponibilidade, geobloqueio e compatibilidade do player continuam dependendo do serviço de origem.
