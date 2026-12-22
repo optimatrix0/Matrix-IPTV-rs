@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """Build a merged Brazil + Rio Grande do Sul free-to-air IPTV playlist."""
+import json
 import re
 import sys
 import time
+import urllib.parse
 import urllib.request
 from collections import defaultdict
 
@@ -17,6 +19,11 @@ SOURCES = [
 ]
 NEXUS_INDEX = "https://dearbulut.github.io/iptv/playlists/index.m3u"
 RADIO_BR = "https://nexonic-technologies.github.io/nexonic-iptv/playlists/radio/countries/br.m3u"
+RADIO_BROWSER_HOSTS = (
+    "https://de1.api.radio-browser.info",
+    "https://nl1.api.radio-browser.info",
+    "https://all.api.radio-browser.info",
+)
 
 RS_NAME = re.compile(
     r"\b(tve\s*[- ]?rs|tv\s*passo\s*fundo|unitv\s*porto\s*alegre|"
@@ -24,6 +31,80 @@ RS_NAME = re.compile(
     r"tv\s*c[aâ]mara\s*(?:rs|porto\s*alegre)|tvcom\s*rs)\b",
     re.I,
 )
+
+
+RS_RADIO = re.compile(
+    r"porto\s*alegre|santa\s*maria|passo\s*fundo|caxias\s*do\s*sul|"
+    r"santa\s*rosa|pelotas|erechim|lju[ií]|bento\s*gonçalves|"
+    r"cruz\s*alta|santo\s*[aâ]ngelo|uruguaiana|bag[eé]|carazinho|"
+    r"frederico\s*westphalen|rio\s*grande\s*do\s*sul|"
+    r"rádio\s*gaúcha|atlântida|rádio\s*campeira|terra\s*gaúcha|"
+    r"cisma\s*gaud[eé]ria|gaud[eé]ria\s*das\s*miss[oõ]es|"
+    r"mix\s*cidade|rádio\s*gaud[eé]ria",
+    re.I,
+)
+
+
+def download_radio_browser():
+    """Try independent Radio Browser mirrors; this source is optional."""
+    params = urllib.parse.urlencode({
+        "countrycode": "BR",
+        "hidebroken": "true",
+        "limit": "2000",
+        "order": "votes",
+        "reverse": "true",
+    })
+    errors = []
+    for host in RADIO_BROWSER_HOSTS:
+        url = f"{host}/json/stations/search?{params}"
+        try:
+            payload = json.loads(download(url))
+            if not isinstance(payload, list):
+                raise ValueError("resposta JSON inesperada")
+            print(f"Radio Browser ({host}): {len(payload)} registros recebidos")
+            return payload
+        except Exception as exc:
+            errors.append(f"{host}: {exc}")
+            print(f"AVISO: Radio Browser indisponível em {host}: {exc}", file=sys.stderr)
+    raise RuntimeError("todos os espelhos Radio Browser falharam: " + " | ".join(errors))
+
+
+def m3u_attr(value):
+    return str(value or "").replace("&", "&amp;").replace('"', "'").replace("\r", " ").replace("\n", " ").strip()
+
+
+def radio_browser_records(stations):
+    """Convert only checked Brazilian Radio Browser stations into M3U records."""
+    records = []
+    for station in stations:
+        if str(station.get("countrycode", "")).upper() != "BR":
+            continue
+        if str(station.get("lastcheckok", "0")) not in ("1", "True", "true"):
+            continue
+        url = (station.get("url_resolved") or station.get("url") or "").strip()
+        if not url.startswith(("http://", "https://")):
+            continue
+        name = m3u_attr(station.get("name"))
+        if not name:
+            continue
+        state = (station.get("state") or "").strip().casefold()
+        subdivision = (station.get("iso_3166_2") or station.get("countrysubdivisioncode") or "").upper()
+        is_rs = subdivision == "BR-RS" or state in ("rio grande do sul", "rs", "br-rs")
+        group = "Rádios - RS" if is_rs else "Rádios - Brasil"
+        uuid = m3u_attr(station.get("stationuuid"))
+        logo = m3u_attr(station.get("favicon"))
+        attrs = [f'tvg-id="radio-browser-{uuid}"', f'group-title="{group}"']
+        if logo.startswith(("http://", "https://")):
+            attrs.append(f'tvg-logo="{logo}"')
+        meta = f'#EXTINF:-1 {" ".join(attrs)},{name}'
+        records.append({
+            "meta": meta,
+            "directives": [],
+            "url": url,
+            "source": "Radio Browser",
+            "mode": "radio-rs" if is_rs else "radio-br",
+        })
+    return records
 
 def download(url):
     req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 IPTV-RS-Playlist/1.0"})
@@ -171,6 +252,18 @@ def main():
         errors.append(f"Nexonic Rádios: {exc}")
         print(f"AVISO: falha ao obter rádios Nexonic: {exc}", file=sys.stderr)
 
+    # Radio Browser is a second, independent radio catalogue. Keep it optional:
+    # Nexonic remains usable if every Radio Browser mirror is unavailable.
+    try:
+        rb_stations = download_radio_browser()
+        rb_records = radio_browser_records(rb_stations)
+        collected.extend(rb_records)
+        rb_rs = sum(1 for r in rb_records if r["mode"] == "radio-rs")
+        print(f"Radio Browser: {rb_rs} RS + {len(rb_records) - rb_rs} Brasil após filtros")
+    except Exception as exc:
+        errors.append(f"Radio Browser: {exc}")
+        print(f"AVISO: falha ao obter Radio Browser; mantendo rádios Nexonic: {exc}", file=sys.stderr)
+
     # Nexus index contains all candidate streams, including alternate streams.
     # Keep only alternatives for channels present in the Brazil country playlist.
     if nexus_primary:
@@ -205,8 +298,9 @@ def main():
         source = r["source"]
         group = category(r)
         is_backup = occurrence > 0 or source == "Nexus Backup"
-        if is_backup:
+        if is_backup and r.get("mode") not in ("radio-rs", "radio-br"):
             group = "Backups"
+        if is_backup:
             suffix = f" [Backup - {source}]"
             if suffix.casefold() not in name.casefold():
                 name += suffix
