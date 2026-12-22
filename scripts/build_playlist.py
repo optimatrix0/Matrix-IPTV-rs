@@ -85,6 +85,42 @@ def set_group(meta, group):
 def set_name(meta, name):
     return meta.split(",", 1)[0] + "," + name
 
+def category(record):
+    """Return a stable, player-friendly category independent of provider."""
+    if record.get("mode") in ("regional", "regional-filter"):
+        return "RS - Regionais"
+    meta = record["meta"]
+    name = channel_name(meta).casefold()
+    original = re.search(r'\bgroup-title="([^"]*)"', meta, re.I)
+    raw = (original.group(1) if original else "").casefold()
+    text = raw + " " + name
+    rules = [
+        ("Notícias", r"not[ií]cia|news|jornal|breaking|economia|business|finan|cnn|bbc|jp news|bloomberg"),
+        ("Esportes", r"esporte|sport|futebol|football|soccer|nba|nfl|ufc|olimp|surfe|surf|combate"),
+        ("Infantil", r"infantil|kids|crian|baby shark|nick jr|nickelodeon|bob esponja|dora a aventureira|morang"),
+        ("Filmes", r"filme|movies|cinema|cine|adrenalina pura|paramount|lionsgate|movie"),
+        ("Séries", r"s[eé]rie|series|drama|sitcom|investiga[cç][aã]o|crime|ncis|csi|macgyver|charmed"),
+        ("Novelas", r"novela|novelas|novel|telenovela"),
+        ("Documentários", r"document[aá]rio|documentary|natureza|nature|animal|hist[oó]ria|history|discovery|science|ci[eê]ncia"),
+        ("Música", r"m[uú]sica|music|clipe|clips|mtv|vevo|show"),
+        ("Comédia", r"com[eé]dia|comedy|humor|south park|mr\\. bean"),
+        ("Anime e desenhos", r"anime|cartoon|beyblade|naruto|inuyasha|avatar|tartarugas ninja|death note"),
+        ("Reality e variedades", r"reality|culin[aá]ria|masterchef|estilo de vida|lifestyle|viagem|travel|fashion"),
+        ("Religiosos", r"relig|gospel|cat[oó]lic|evang[eé]lic|fé|faith"),
+        ("Educação", r"educa[cç][aã]o|educational|universidade|universit[yá]rio"),
+    ]
+    for label, pattern in rules:
+        if re.search(pattern, text, re.I):
+            return "Brasil - " + label
+    raw = re.sub(r"^(pluto|nexonic|nexus)\\s*[-:]\\s*", "", raw, flags=re.I).strip()
+    if raw:
+        aliases = {"tv brasileira": "Variedades", "brasil": "Variedades",
+                   "entretenimento": "Entretenimento", "variedades": "Variedades"}
+        label = aliases.get(raw, raw[:1].upper() + raw[1:])
+        return "Brasil - " + label
+    return "Brasil - Variedades"
+
+
 def main():
     collected = []
     nexus_primary = []
@@ -128,9 +164,10 @@ def main():
     seen_channels = defaultdict(int)
     output = [
         '#EXTM3U url-tvg="https://github.com/matthuisman/i.mjh.nz/raw/master/PlutoTV/br.xml.gz,https://dearbulut.github.io/iptv/epg/br.xml.gz"',
-        "# Gerada automaticamente; fontes publicas; atualizacao duas vezes ao dia.",
+        "# Gerada automaticamente; categorias normalizadas; atualizacao a cada seis horas.",
     ]
     kept = 0
+    entries = []
     for r in collected:
         url = r["url"]
         if url.casefold() in seen_urls:
@@ -141,32 +178,23 @@ def main():
         occurrence = seen_channels[channel_key]
         seen_channels[channel_key] += 1
         source = r["source"]
-
-        if r.get("mode") == "regional":
-            group = "RS - " + source
-        elif r.get("mode") == "regional-filter":
-            group = "RS - Free-TV"
-        elif source == "Pluto TV Brasil":
-            original = re.search(r'\bgroup-title="([^"]*)"', r["meta"], re.I)
-            group = "Pluto - " + (original.group(1) if original else "Brasil")
-        elif source == "Nexonic Brasil":
-            original = re.search(r'\bgroup-title="([^"]*)"', r["meta"], re.I)
-            group = "Nexonic - " + (original.group(1) if original else "Brasil")
-        else:
-            original = re.search(r'\bgroup-title="([^"]*)"', r["meta"], re.I)
-            group = "Nexus - " + (original.group(1) if original else "Brasil")
-
-        # Keep the first stream as the main entry; expose later streams as backups.
-        if occurrence > 0 or source == "Nexus Backup":
+        group = category(r)
+        is_backup = occurrence > 0 or source == "Nexus Backup"
+        if is_backup:
             group = "Backups"
             suffix = f" [Backup - {source}]"
             if suffix.casefold() not in name.casefold():
                 name += suffix
-
         meta = set_group(set_name(r["meta"], name), group)
-        output.append(meta)
-        output.extend(r["directives"])
-        output.append(url)
+        entries.append({
+            "sort": (1 if is_backup else 0, group.casefold(), name.casefold(), occurrence),
+            "meta": meta, "directives": r["directives"], "url": url,
+        })
+    entries.sort(key=lambda item: item["sort"])
+    for entry in entries:
+        output.append(entry["meta"])
+        output.extend(entry["directives"])
+        output.append(entry["url"])
         kept += 1
 
     if kept == 0:
