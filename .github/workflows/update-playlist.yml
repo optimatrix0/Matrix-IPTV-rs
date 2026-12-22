@@ -39,17 +39,24 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add playlist.m3u
-          if git diff --cached --quiet; then
-            echo "Playlist sem alteracoes."
-          else
+          cp playlist.m3u /tmp/matrix-playlist.m3u
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git reset --hard origin/main
+            cp /tmp/matrix-playlist.m3u playlist.m3u
+            git add playlist.m3u
+            if git diff --cached --quiet; then
+              echo "Playlist ja esta atualizada no repositorio."
+              exit 0
+            fi
             git commit -m "Atualiza playlist IPTV RS + Brasil"
-            for attempt in 1 2 3; do
-              git pull --rebase origin main && git push && break
-              if [ "$attempt" -eq 3 ]; then
-                echo "Nao foi possivel publicar apos tres tentativas."
-                exit 1
-              fi
-              sleep $((attempt * 3))
-            done
-          fi
+            if git push origin HEAD:main; then
+              echo "Playlist publicada com sucesso."
+              exit 0
+            fi
+            if [ "$attempt" -eq 3 ]; then
+              echo "Nao foi possivel publicar apos tres tentativas."
+              exit 1
+            fi
+            sleep $((attempt * 3))
+          done
