@@ -395,7 +395,7 @@ def main():
             if mode == "fast-br":
                 excluded = ("c4 en alerta", "milenio television", "runtime espanol", "canal 6 cdmx")
                 records = [r for r in records if
-                    not any(term in channel_name(r["meta"]).casefold() for term in excluded)
+                    not any(term in normalize_text(channel_name(r["meta"])) for term in excluded)
                     and "tinyurl.com/" not in r["url"].casefold()
                     and r["url"].startswith("https://")]
             if mode in ("regional-filter", "regional-discovery"):
