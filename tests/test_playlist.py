@@ -5,7 +5,7 @@ from pathlib import Path
 
 from scripts.validate_playlist import validate
 from scripts.build_playlist import (
-    category, key, merge_channel_streams, is_rs_regional,
+    category, key, merge_channel_streams, is_rs_regional, filter_verified_brazil_records,
 )
 
 
@@ -49,6 +49,20 @@ class PlaylistValidationTests(unittest.TestCase):
         )
         with self.assertRaisesRegex(ValueError, "duplicada"):
             validate(self.write_playlist(body))
+
+
+    def test_verified_brazil_source_filters_non_brazil_and_non_24_7(self):
+        records = [
+            {"meta": '#EXTINF:-1 tvg-id="TVCAJUIWEB.br@HD",TV CAJUI WEB', "url": "https://example.com/cajui.m3u8"},
+            {"meta": '#EXTINF:-1 tvg-id="KuriakosCine.pt@SD",Kuriakos Cine', "url": "https://example.com/pt.m3u8"},
+            {"meta": '#EXTINF:-1 tvg-id="Canal25Jundiai.br@SD",Canal 25 [Not 24/7]', "url": "https://example.com/limited.m3u8"},
+            {"meta": '#EXTINF:-1,ge Fast (1080p)', "url": "https://example.com/ge.m3u8"},
+        ]
+        filtered = filter_verified_brazil_records(records)
+        self.assertEqual([r["url"] for r in filtered], [
+            "https://example.com/cajui.m3u8",
+            "https://example.com/ge.m3u8",
+        ])
 
     def test_runtime_fast_channels_get_a_dedicated_category(self):
         record = {
