@@ -2,6 +2,7 @@
 """Build a merged Brazil + Rio Grande do Sul free-to-air IPTV playlist."""
 import re
 import sys
+import time
 import urllib.request
 from collections import defaultdict
 
@@ -25,8 +26,18 @@ RS_NAME = re.compile(
 
 def download(url):
     req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 IPTV-RS-Playlist/1.0"})
-    with urllib.request.urlopen(req, timeout=45) as response:
-        return response.read().decode("utf-8-sig", errors="replace")
+    last_error = None
+    for attempt in range(1, 4):
+        try:
+            with urllib.request.urlopen(req, timeout=45) as response:
+                return response.read().decode("utf-8-sig", errors="replace")
+        except Exception as exc:
+            last_error = exc
+            if attempt < 3:
+                wait = attempt * 3
+                print(f"Falha temporária; nova tentativa em {wait}s ({attempt}/3): {url}", file=sys.stderr)
+                time.sleep(wait)
+    raise last_error
 
 def parse_m3u(text, source):
     records, meta, directives = [], None, []
@@ -78,11 +89,14 @@ def main():
     collected = []
     nexus_primary = []
     errors = []
+    successful_sources = 0
     for label, url, mode in SOURCES:
         try:
             records = parse_m3u(download(url), label)
             if mode == "regional-filter":
                 records = [r for r in records if RS_NAME.search(channel_name(r["meta"]))]
+            if records:
+                successful_sources += 1
             if label == "Nexus Brasil":
                 nexus_primary = records[:]
             for r in records:
@@ -92,6 +106,9 @@ def main():
         except Exception as exc:
             errors.append(f"{label}: {exc}")
             print(f"AVISO: falha ao obter {label}: {exc}", file=sys.stderr)
+
+    if successful_sources < 2:
+        raise SystemExit(f"Somente {successful_sources} fontes principais responderam com canais; mantendo a playlist anterior.")
 
     # Nexus index contains all candidate streams, including alternate streams.
     # Keep only alternatives for channels present in the Brazil country playlist.
