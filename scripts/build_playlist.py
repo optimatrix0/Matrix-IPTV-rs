@@ -5,7 +5,6 @@ import json
 import re
 import sys
 import time
-import uuid
 import unicodedata
 import urllib.parse
 import urllib.request
@@ -140,92 +139,52 @@ def is_rs_regional(record, municipalities):
 
 
 def download_pluto_tv():
-    """Build fresh Pluto TV Brazil stream URLs with a newly issued session JWT."""
-    headers = {
-        "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/145.0.0.0 Safari/537.36",
-        "Accept": "application/json, text/plain, */*",
-        "Origin": "https://pluto.tv",
-        "Referer": "https://pluto.tv/",
-    }
-
-    def get_json(url, extra_headers=None):
-        request_headers = headers.copy()
-        if extra_headers:
-            request_headers.update(extra_headers)
-        req = urllib.request.Request(url, headers=request_headers)
-        with urllib.request.urlopen(req, timeout=30) as response:
-            return json.loads(response.read().decode("utf-8"))
-
-    params = {
-        "appName": "web", "appVersion": "8.1.0", "deviceVersion": "145.0.0",
-        "deviceModel": "web", "deviceMake": "chrome", "deviceType": "web",
-        "clientID": str(uuid.uuid4()), "clientModelNumber": "1.0.0",
-        "serverSideAds": "false", "drmCapabilities": "widevine:L3", "blockingMode": "",
-        "country": "BR", "deviceLat": "-29.68", "deviceLon": "-53.80",
-    }
-    boot = get_json("https://boot.pluto.tv/v4/start?" + urllib.parse.urlencode(params))
-    token = boot.get("sessionToken")
-    if not token:
-        raise ValueError("a API da Pluto não retornou sessionToken")
-    try:
-        payload = token.split(".")[1]
-        payload += "=" * (-len(payload) % 4)
-        claims = json.loads(base64.urlsafe_b64decode(payload).decode("utf-8"))
-        token_country = str(claims.get("country") or "").upper()
-        if token_country and token_country != "BR":
-            raise ValueError(f"sessão da Pluto regionalizada para {token_country}, não BR")
-    except (IndexError, ValueError, json.JSONDecodeError):
-        raise
-    except Exception as exc:
-        raise ValueError(f"não foi possível validar a região do token Pluto: {exc}") from exc
-
-    auth = {"Authorization": f"Bearer {token}"}
-    channels_data = get_json(
-        "https://service-channels.clusters.pluto.tv/v2/guide/channels?limit=1000", auth
-    ).get("data", [])
-    if not channels_data:
-        raise ValueError("catálogo da Pluto vazio")
-
-    category_map = {}
-    try:
-        categories = get_json(
-            "https://service-channels.clusters.pluto.tv/v2/guide/categories", auth
-        ).get("data", [])
-        for item in categories:
-            for channel_id in item.get("channelIDs", []):
-                category_map[channel_id] = item.get("name", "Pluto TV")
-    except Exception as exc:
-        print(f"AVISO: categorias Pluto indisponíveis: {exc}", file=sys.stderr)
-
-    stitcher = (boot.get("servers", {}).get("stitcher") or
-                "https://cfd-v4-service-channel-stitcher-use1-1.prd.pluto.tv").rstrip("/")
-    records = []
-    for channel in channels_data:
-        channel_id = str(channel.get("id") or "").strip()
-        name = m3u_attr(channel.get("name"))
-        if not channel_id or not name:
+    """Refresh Pluto BR streams from the maintained upstream feed and migrate to v2 stitcher URLs."""
+    upstream = "https://raw.githubusercontent.com/BuddyChewChew/pluto/refs/heads/main/pluto_br.m3u"
+    records = parse_m3u(download(upstream), "Pluto TV Brasil upstream")
+    converted = []
+    rejected = 0
+    for record in records:
+        parsed = urllib.parse.urlparse(record["url"])
+        query = urllib.parse.parse_qs(parsed.query)
+        token = (query.get("jwt") or [""])[0]
+        channel_match = re.search(r"/channel/([^/]+)/master\\.m3u8", parsed.path)
+        if not token or not channel_match:
+            rejected += 1
             continue
-        logo = next((img.get("url") for img in channel.get("images", [])
-                     if img.get("type") == "colorLogoPNG" and img.get("url")), "")
-        group = m3u_attr(category_map.get(channel_id, "Pluto TV")) or "Pluto TV"
-        query = urllib.parse.urlencode({
+        try:
+            payload = token.split(".")[1]
+            payload += "=" * (-len(payload) % 4)
+            claims = json.loads(base64.urlsafe_b64decode(payload).decode("utf-8"))
+            if str(claims.get("country") or "").upper() != "BR":
+                rejected += 1
+                continue
+            if int(claims.get("exp", 0)) <= int(time.time()) + 1800:
+                rejected += 1
+                continue
+        except Exception:
+            rejected += 1
+            continue
+        channel_id = channel_match.group(1)
+        stream_query = urllib.parse.urlencode({
             "includeExtendedEvents": "true",
             "masterJWTPassthrough": "true",
             "jwt": token,
         })
-        stream = f"{stitcher}/v2/stitch/hls/channel/{urllib.parse.quote(channel_id)}/master.m3u8?{query}"
-        attrs = [f'tvg-id="{channel_id}"']
-        if logo:
-            attrs.append(f'tvg-logo="{m3u_attr(logo)}"')
-        attrs.append(f'group-title="{group}"')
-        records.append({
-            "meta": f'#EXTINF:-1 {" ".join(attrs)},{name}',
-            "directives": [], "url": stream, "source": "Pluto TV API", "mode": "all",
-        })
-    if not records:
-        raise ValueError("nenhum canal Pluto válido")
-    print(f"Pluto TV API: {len(records)} canais; token renovado nesta execução")
-    return records
+        record["url"] = (
+            "https://cfd-v4-service-channel-stitcher-use1-1.prd.pluto.tv"
+            f"/v2/stitch/hls/channel/{channel_id}/master.m3u8?{stream_query}"
+        )
+        record["source"] = "Pluto TV Brasil (JWT renovado)"
+        record["mode"] = "all"
+        converted.append(record)
+    if not converted:
+        raise ValueError(
+            f"nenhum stream Pluto com token brasileiro válido e prazo suficiente "
+            f"(descartados: {rejected})"
+        )
+    print(f"Pluto TV Brasil: {len(converted)} canais com JWT BR válido; {rejected} descartados")
+    return converted
 
 
 def m3u_attr(value):
@@ -361,6 +320,9 @@ def category(record):
         if re.search(pattern, text, re.I):
             return "Brasil - " + label
     raw = re.sub(r"^(pluto|nexonic|nexus)\s*[-:]\s*", "", raw, flags=re.I).strip()
+    if raw.startswith("brasil -"):
+        label = raw[len("brasil -"):].strip().title()
+        return "Brasil - " + (label or "Variedades")
     if raw:
         aliases = {"tv brasileira": "Variedades", "brasil": "Variedades",
                    "entretenimento": "Entretenimento", "variedades": "Variedades"}
@@ -496,7 +458,7 @@ def main():
         allowed = {key(r) for r in nexus_primary if key(r)}
         try:
             alternatives = parse_m3u(download(NEXUS_INDEX), "Nexus Backup")
-            backups = [r for r in alternatives if key(r) in allowed]
+            backups = [r for r in alternatives if key(r) in allowed and "tv_morena_dorados" not in r["url"].casefold()]
             collected.extend(backups)
             print(f"Nexus Backup: {len(backups)} fluxos candidatos")
         except Exception as exc:
