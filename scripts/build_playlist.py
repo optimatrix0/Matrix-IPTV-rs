@@ -187,7 +187,7 @@ def main():
                 name += suffix
         meta = set_group(set_name(r["meta"], name), group)
         entries.append({
-            "sort": (1 if is_backup else 0, group.casefold(), name.casefold(), occurrence),
+            "sort": (2 if is_backup else (0 if group.startswith("RS -") else 1), group.casefold(), name.casefold(), occurrence),
             "meta": meta, "directives": r["directives"], "url": url,
         })
     entries.sort(key=lambda item: item["sort"])
