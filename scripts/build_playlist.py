@@ -414,7 +414,8 @@ def main():
     for label, url, mode in SOURCES:
         try:
             records = parse_m3u(download(url), label)
-            if mode == "verified-br":\n                records = filter_verified_brazil_records(records)\n            if mode == "fast-br":
+            if mode == "verified-br":
+                records = filter_verified_brazil_records(records)\n            if mode == "fast-br":
                 excluded = ("c4 en alerta", "milenio television", "runtime espanol", "canal 6 cdmx")
                 records = [r for r in records if
                     not any(term in normalize_text(channel_name(r["meta"])) for term in excluded)
