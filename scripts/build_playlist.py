@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Build a merged Brazil + Rio Grande do Sul free-to-air IPTV playlist."""
+import base64
 import json
 import re
 import sys
@@ -160,11 +161,23 @@ def download_pluto_tv():
         "deviceModel": "web", "deviceMake": "chrome", "deviceType": "web",
         "clientID": str(uuid.uuid4()), "clientModelNumber": "1.0.0",
         "serverSideAds": "false", "drmCapabilities": "widevine:L3", "blockingMode": "",
+        "country": "BR", "deviceLat": "-29.68", "deviceLon": "-53.80",
     }
     boot = get_json("https://boot.pluto.tv/v4/start?" + urllib.parse.urlencode(params))
     token = boot.get("sessionToken")
     if not token:
         raise ValueError("a API da Pluto não retornou sessionToken")
+    try:
+        payload = token.split(".")[1]
+        payload += "=" * (-len(payload) % 4)
+        claims = json.loads(base64.urlsafe_b64decode(payload).decode("utf-8"))
+        token_country = str(claims.get("country") or "").upper()
+        if token_country and token_country != "BR":
+            raise ValueError(f"sessão da Pluto regionalizada para {token_country}, não BR")
+    except (IndexError, ValueError, json.JSONDecodeError):
+        raise
+    except Exception as exc:
+        raise ValueError(f"não foi possível validar a região do token Pluto: {exc}") from exc
 
     auth = {"Authorization": f"Bearer {token}"}
     channels_data = get_json(
@@ -429,6 +442,9 @@ def main():
         except Exception as exc:
             errors.append(f"{label}: {exc}")
             print(f"AVISO: falha ao obter {label}: {exc}", file=sys.stderr)
+
+    if successful_sources < 2:
+        raise SystemExit(f"Somente {successful_sources} fontes principais responderam com canais; mantendo a playlist anterior.")
 
     # Refresh Pluto session tokens instead of importing expired static JWT URLs.
     try:
