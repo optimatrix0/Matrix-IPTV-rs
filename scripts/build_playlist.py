@@ -4,6 +4,8 @@ import json
 import re
 import sys
 import time
+import uuid
+import unicodedata
 import urllib.parse
 import urllib.request
 from collections import defaultdict
@@ -13,7 +15,7 @@ SOURCES = [
     ("IPTV-org Passo Fundo", "https://iptv-org.github.io/iptv/cities/brpfo.m3u", "regional"),
     ("IPTV-org Porto Alegre", "https://iptv-org.github.io/iptv/cities/brpoa.m3u", "regional"),
     ("Free-TV RS", "https://raw.githubusercontent.com/Free-TV/IPTV/master/playlists/playlist_brazil.m3u8", "regional-filter"),
-    ("Pluto TV Brasil", "https://raw.githubusercontent.com/BuddyChewChew/app-m3u-generator/main/playlists/plutotv_br.m3u", "all"),
+    ("IPTV-org Brasil (descoberta RS)", "https://iptv-org.github.io/iptv/countries/br.m3u", "regional-discovery"),
     ("Nexonic Brasil", "https://nexonic-technologies.github.io/nexonic-iptv/playlists/countries/br.m3u", "all"),
     ("Nexus Brasil", "https://dearbulut.github.io/iptv/playlists/country/br.m3u", "all"),
 ]
@@ -94,6 +96,124 @@ def download_radio_browser():
             errors.append(f"{host}: {exc}")
             print(f"AVISO: Radio Browser indisponível em {host}: {exc}", file=sys.stderr)
     raise RuntimeError("todos os espelhos Radio Browser falharam: " + " | ".join(errors))
+
+
+def download_rs_municipalities():
+    """Load all RS municipality names from the public IBGE API."""
+    url = "https://servicodados.ibge.gov.br/api/v1/localidades/estados/RS/municipios"
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": "Matrix-IPTV-RS/1.0"})
+        with urllib.request.urlopen(req, timeout=20) as response:
+            payload = json.loads(response.read().decode("utf-8"))
+        names = sorted({item.get("nome", "").strip() for item in payload if item.get("nome")}, key=len, reverse=True)
+        print(f"IBGE: {len(names)} municípios do RS carregados")
+        return names
+    except Exception as exc:
+        print(f"AVISO: consulta ao IBGE falhou: {exc}", file=sys.stderr)
+        return []
+
+
+def normalize_text(value):
+    value = unicodedata.normalize("NFKD", str(value or ""))
+    value = "".join(char for char in value if not unicodedata.combining(char))
+    return re.sub(r"[^a-z0-9]+", " ", value.casefold()).strip()
+
+
+def is_rs_regional(record, municipalities):
+    name = channel_name(record["meta"])
+    cid = channel_id(record["meta"])
+    combined = f"{name} {cid}"
+    normalized = normalize_text(combined)
+    if RS_NAME.search(combined):
+        return True
+    if "tvglobosaopaulo" in normalize_text(cid) or "tv globo sao paulo" in normalized:
+        return True
+    markers = ("tv", "televisao", "canal", "camara", "radio", "prefeitura", "universitaria", "municipal", "jornal", "noticias")
+    if not any(re.search(rf"\b{marker}\b", normalized) for marker in markers):
+        return False
+    for city in municipalities:
+        city_norm = normalize_text(city)
+        if city_norm and re.search(rf"\b{re.escape(city_norm)}\b", normalized):
+            return True
+    return False
+
+
+def download_pluto_tv():
+    """Build fresh Pluto TV Brazil stream URLs with a newly issued session JWT."""
+    headers = {
+        "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/145.0.0.0 Safari/537.36",
+        "Accept": "application/json, text/plain, */*",
+        "Origin": "https://pluto.tv",
+        "Referer": "https://pluto.tv/",
+    }
+
+    def get_json(url, extra_headers=None):
+        request_headers = headers.copy()
+        if extra_headers:
+            request_headers.update(extra_headers)
+        req = urllib.request.Request(url, headers=request_headers)
+        with urllib.request.urlopen(req, timeout=30) as response:
+            return json.loads(response.read().decode("utf-8"))
+
+    params = {
+        "appName": "web", "appVersion": "8.1.0", "deviceVersion": "145.0.0",
+        "deviceModel": "web", "deviceMake": "chrome", "deviceType": "web",
+        "clientID": str(uuid.uuid4()), "clientModelNumber": "1.0.0",
+        "serverSideAds": "false", "drmCapabilities": "widevine:L3", "blockingMode": "",
+    }
+    boot = get_json("https://boot.pluto.tv/v4/start?" + urllib.parse.urlencode(params))
+    token = boot.get("sessionToken")
+    if not token:
+        raise ValueError("a API da Pluto não retornou sessionToken")
+
+    auth = {"Authorization": f"Bearer {token}"}
+    channels_data = get_json(
+        "https://service-channels.clusters.pluto.tv/v2/guide/channels?limit=1000", auth
+    ).get("data", [])
+    if not channels_data:
+        raise ValueError("catálogo da Pluto vazio")
+
+    category_map = {}
+    try:
+        categories = get_json(
+            "https://service-channels.clusters.pluto.tv/v2/guide/categories", auth
+        ).get("data", [])
+        for item in categories:
+            for channel_id in item.get("channelIDs", []):
+                category_map[channel_id] = item.get("name", "Pluto TV")
+    except Exception as exc:
+        print(f"AVISO: categorias Pluto indisponíveis: {exc}", file=sys.stderr)
+
+    stitcher = (boot.get("servers", {}).get("stitcher") or
+                "https://cfd-v4-service-channel-stitcher-use1-1.prd.pluto.tv").rstrip("/")
+    records = []
+    for channel in channels_data:
+        channel_id = str(channel.get("id") or "").strip()
+        name = m3u_attr(channel.get("name"))
+        if not channel_id or not name:
+            continue
+        logo = next((img.get("url") for img in channel.get("images", [])
+                     if img.get("type") == "colorLogoPNG" and img.get("url")), "")
+        group = m3u_attr(category_map.get(channel_id, "Pluto TV")) or "Pluto TV"
+        query = urllib.parse.urlencode({
+            "includeExtendedEvents": "true",
+            "masterJWTPassthrough": "true",
+            "jwt": token,
+        })
+        stream = f"{stitcher}/v2/stitch/hls/channel/{urllib.parse.quote(channel_id)}/master.m3u8?{query}"
+        attrs = [f'tvg-id="{channel_id}"']
+        if logo:
+            attrs.append(f'tvg-logo="{m3u_attr(logo)}"')
+        attrs.append(f'group-title="{group}"')
+        records.append({
+            "meta": f'#EXTINF:-1 {" ".join(attrs)},{name}',
+            "directives": [], "url": stream, "source": "Pluto TV API", "mode": "all",
+        })
+    if not records:
+        raise ValueError("nenhum canal Pluto válido")
+    print(f"Pluto TV API: {len(records)} canais; token renovado nesta execução")
+    return records
+
 
 def m3u_attr(value):
     return str(value or "").replace("&", "&amp;").replace('"', "'").replace("\r", " ").replace("\n", " ").strip()
@@ -198,7 +318,7 @@ def set_name(meta, name):
 
 def category(record):
     """Return a stable, player-friendly category independent of provider."""
-    if record.get("mode") in ("regional", "regional-filter"):
+    if record.get("mode") in ("regional", "regional-filter", "regional-discovery"):
         return "RS - Regionais"
     if record.get("mode") == "radio-rs":
         return "Rádios - RS"
@@ -236,16 +356,68 @@ def category(record):
     return "Brasil - Variedades"
 
 
+
+def merge_channel_streams(records):
+    """Keep alternate URLs adjacent under one canonical tvg-id and group-title."""
+    families = {}
+    for record in records:
+        identity = key(record)
+        if identity:
+            families.setdefault(identity, []).append(record)
+
+    entries = []
+    for identity, family in families.items():
+        is_radio = identity.startswith("radio:")
+        primary = family[0]
+        if is_radio:
+            primary = next((r for r in family if r.get("mode") == "radio-rs"), family[0])
+        else:
+            primary = next((r for r in family if r.get("mode") in ("regional", "regional-filter", "regional-discovery")), family[0])
+
+        name = channel_name(primary["meta"])
+        normalized_id = normalize_text(channel_id(primary["meta"]))
+        normalized_name = normalize_text(name)
+        if "tvglobosaopaulo" in normalized_id or "tv globo sao paulo" in normalized_name:
+            name = "Globo Nacional (TV Globo São Paulo)"
+            group = "RS - Regionais"
+        elif normalized_id.startswith("redeglobo") or "rede globo" in normalized_name:
+            name = "Globo (sinal RBS TV)"
+            group = "RS - Regionais"
+        else:
+            group = category(primary)
+
+        canonical_meta = set_group(set_name(primary["meta"], name), group)
+        seen = set()
+        for record in family:
+            url = record["url"].strip()
+            if not url or url.casefold() in seen:
+                continue
+            seen.add(url.casefold())
+            order = (0 if group.startswith("RS -") else 1 if group.startswith("Brasil -")
+                     else 2 if group == "Rádios - RS" else 3 if group == "Rádios - Brasil" else 4)
+            entries.append({
+                "sort": (order, group.casefold(), name.casefold()),
+                "meta": canonical_meta,
+                "directives": record.get("directives", []),
+                "url": url,
+            })
+    entries.sort(key=lambda item: item["sort"])
+    return entries
+
+
 def main():
     collected = []
     nexus_primary = []
     errors = []
     successful_sources = 0
+    rs_municipalities = download_rs_municipalities()
     for label, url, mode in SOURCES:
         try:
             records = parse_m3u(download(url), label)
-            if mode == "regional-filter":
-                records = [r for r in records if RS_NAME.search(channel_name(r["meta"]))]
+            if mode in ("regional-filter", "regional-discovery"):
+                records = [r for r in records if is_rs_regional(r, rs_municipalities)]
+                for record in records:
+                    record["mode"] = "regional"
             if records:
                 successful_sources += 1
             if label == "Nexus Brasil":
@@ -257,6 +429,15 @@ def main():
         except Exception as exc:
             errors.append(f"{label}: {exc}")
             print(f"AVISO: falha ao obter {label}: {exc}", file=sys.stderr)
+
+    # Refresh Pluto session tokens instead of importing expired static JWT URLs.
+    try:
+        pluto_records = download_pluto_tv()
+        collected.extend(pluto_records)
+        successful_sources += 1
+    except Exception as exc:
+        errors.append(f"Pluto TV API: {exc}")
+        print(f"AVISO: Pluto TV API indisponível nesta execução: {exc}", file=sys.stderr)
 
     if successful_sources < 2:
         raise SystemExit(f"Somente {successful_sources} fontes principais responderam com canais; mantendo a playlist anterior.")
@@ -306,41 +487,18 @@ def main():
             errors.append(f"Nexus Backup: {exc}")
             print(f"AVISO: falha ao obter backups Nexus: {exc}", file=sys.stderr)
 
-    # Exact stream URL de-duplication; alternate URLs remain available as backups.
-    seen_urls = set()
-    seen_channels = defaultdict(int)
+    # Emit each channel's streams together, sharing the same tvg-id and group-title.
+    entries = merge_channel_streams(collected)
     output = [
         '#EXTM3U url-tvg="https://github.com/matthuisman/i.mjh.nz/raw/master/PlutoTV/br.xml.gz,https://dearbulut.github.io/iptv/epg/br.xml.gz" x-tvg-url="https://github.com/matthuisman/i.mjh.nz/raw/master/PlutoTV/br.xml.gz,https://dearbulut.github.io/iptv/epg/br.xml.gz"',
-        "# Gerada automaticamente; categorias normalizadas; atualizacao a cada seis horas.",
+        "# Gerada automaticamente; streams alternativos ficam agrupados no mesmo canal.",
     ]
     kept = 0
-    entries = []
-    for r in collected:
-        url = r["url"]
-        if url.casefold() in seen_urls:
-            continue
-        seen_urls.add(url.casefold())
-        name = channel_name(r["meta"])
-        channel_key = key(r)
-        occurrence = seen_channels[channel_key]
-        seen_channels[channel_key] += 1
-        source = r["source"]
-        group = category(r)
-        is_backup = occurrence > 0 or source == "Nexus Backup"
-        if is_backup and r.get("mode") not in ("radio-rs", "radio-br"):
-            group = "Backups"
-        if is_backup:
-            suffix = f" [Backup - {source}]"
-            if suffix.casefold() not in name.casefold():
-                name += suffix
-        meta = set_group(set_name(r["meta"], name), group)
-        order = (0 if group.startswith("RS -") else 1 if group.startswith("Brasil -") else 2 if group == "Rádios - RS" else 3 if group == "Rádios - Brasil" else 4)
-        entries.append({
-            "sort": (order, group.casefold(), name.casefold(), occurrence),
-            "meta": meta, "directives": r["directives"], "url": url,
-        })
-    entries.sort(key=lambda item: item["sort"])
+    unique_urls = set()
     for entry in entries:
+        if entry["url"].casefold() in unique_urls:
+            continue
+        unique_urls.add(entry["url"].casefold())
         output.append(entry["meta"])
         output.extend(entry["directives"])
         output.append(entry["url"])
@@ -350,7 +508,7 @@ def main():
         raise SystemExit("Nenhum canal foi obtido; mantendo a playlist anterior.")
     with open("playlist.m3u", "w", encoding="utf-8", newline="\n") as f:
         f.write("\n".join(output) + "\n")
-    print(f"Playlist pronta: {kept} entradas, {len(seen_urls)} URLs unicas.")
+    print(f"Playlist pronta: {kept} streams agrupados; {len(unique_urls)} URLs únicas.")
     if errors:
         print("Fontes com falha (verifique nos logs): " + " | ".join(errors))
 
