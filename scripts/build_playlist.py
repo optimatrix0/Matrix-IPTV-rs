@@ -46,7 +46,7 @@ RS_RADIO = re.compile(
 
 
 def download_radio_browser():
-    """Try independent Radio Browser mirrors; this source is optional."""
+    """Try independent Radio Browser mirrors with short per-mirror timeouts."""
     params = urllib.parse.urlencode({
         "countrycode": "BR",
         "hidebroken": "true",
@@ -57,17 +57,21 @@ def download_radio_browser():
     errors = []
     for host in RADIO_BROWSER_HOSTS:
         url = f"{host}/json/stations/search?{params}"
+        req = urllib.request.Request(
+            url,
+            headers={"User-Agent": "Matrix-IPTV-RS/1.0 (public radio playlist aggregator)"},
+        )
         try:
-            payload = json.loads(download(url))
-            if not isinstance(payload, list):
-                raise ValueError("resposta JSON inesperada")
+            with urllib.request.urlopen(req, timeout=20) as response:
+                payload = json.loads(response.read().decode("utf-8"))
+            if not isinstance(payload, list) or not payload:
+                raise ValueError("resposta JSON vazia ou inesperada")
             print(f"Radio Browser ({host}): {len(payload)} registros recebidos")
             return payload
         except Exception as exc:
             errors.append(f"{host}: {exc}")
             print(f"AVISO: Radio Browser indisponível em {host}: {exc}", file=sys.stderr)
     raise RuntimeError("todos os espelhos Radio Browser falharam: " + " | ".join(errors))
-
 
 def m3u_attr(value):
     return str(value or "").replace("&", "&amp;").replace('"', "'").replace("\r", " ").replace("\n", " ").strip()
@@ -92,6 +96,8 @@ def radio_browser_records(stations):
         is_rs = subdivision == "BR-RS" or state in ("rio grande do sul", "rs", "br-rs") or bool(RS_RADIO.search(name + " " + state))
         group = "Rádios - RS" if is_rs else "Rádios - Brasil"
         uuid = m3u_attr(station.get("stationuuid"))
+        if not uuid:
+            continue
         logo = m3u_attr(station.get("favicon"))
         attrs = [f'tvg-id="radio-browser-{uuid}"', f'group-title="{group}"']
         if logo.startswith(("http://", "https://")):
