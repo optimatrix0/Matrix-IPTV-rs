@@ -942,6 +942,8 @@ https://radio.saopaulo01.com.br:10937/aac
 https://1592747t.ha.azioncdn.net/primary/92fm.sdp/playlist.m3u8
 #EXTINF:-1 tvg-id="radio-browser-c2a28850-5c5b-461a-8fe4-26680a68a9f5" group-title="Rádios - RS" tvg-logo="https://grupoahora.net.br/wp-content/themes/jornalahora/images/favicon.png",A Hora FM 102.9
 https://cast2.youngtech.radio.br/radio/8340/radio
+#EXTINF:-1 tvg-id="radio-browser-38618d37-a992-4304-b703-6c083b4f05df" group-title="Rádios - RS" tvg-logo="https://www.abc103fm.com.br/includes/img/marca_ABC900.png",ABC FM 103.3 Porto Alegre
+https://streamabc.gruposinos.com.br:8443/radio
 #EXTINF:-1 tvg-id="radio-b8999692-0fba-4660-8934-c74167efc9e0" tvg-logo="https://www.antena1.com.br/apple-touch-icon.png" tvg-country="BR" tvg-language="portuguese" group-title="Rádios - RS" radio="true" x-tier="radio" x-codec="AAC+ 96 kbps",Antena 1 - Porto Alegre
 https://antenaone.crossradio.com.br/stream/1
 #EXTINF:-1 tvg-id="radio-a862a27c-5a10-11e8-b0ce-52543be04c81" tvg-country="BR" tvg-language="portuguese" group-title="Rádios - RS" radio="true" x-tier="radio" x-genre="music" x-codec="UNKNOWN 1000 kbps",Atlântida (Santa Maria)
@@ -954,16 +956,22 @@ https://stm01.virtualcast.com.br:8048/atlantidamalrondon
 https://playerservices.streamtheworld.com/api/livestream-redirect/BANDFM_POAAAC.m3u8
 #EXTINF:-1 tvg-id="radio-e6daf94b-d5aa-11e9-a861-52543be04c81" tvg-country="BR" tvg-language="portuguese" group-title="Rádios - RS" radio="true" x-tier="radio" x-codec="MP3 96 kbps",Caiçara (Porto Alegre)
 http://cast4.audiostream.com.br:8654/mp3
+#EXTINF:-1 tvg-id="radio-browser-3906490c-bf8e-4536-b91c-f9035168da60" group-title="Rádios - RS" tvg-logo="https://www.redepampa.com.br/wp-content/uploads/2020/08/CAPAO-1.png",Capão FM
+https://cast4.audiostream.com.br:2656/mp3
 #EXTINF:-1 tvg-id="radio-388cf178-1497-40da-a8c0-f2155362a6dd" tvg-logo="https://upload.wikimedia.org/wikipedia/pt/5/53/Logotipo_da_Rede_Atl%C3%A2ntida.PNG" tvg-country="BR" tvg-language="brazilian portuguese" group-title="Rádios - RS" radio="true" x-tier="radio" x-genre="brazilian music,classic rock, rock" x-codec="AAC+ 48 kbps",Rádio Atlântida 94.3 FM - Porto Alegre
 https://playerservices.streamtheworld.com/api/livestream-redirect/RBS_RADIOSAAC.m3u8
 #EXTINF:-1 tvg-id="radio-6e90460a-bb4b-4c59-8d50-54fdb17242de" tvg-country="BR" group-title="Rádios - RS" radio="true" x-tier="radio" x-codec="MP3 128 kbps",Continental AM 1120 Porto Alegre
 http://streaming10.hstbr.net:8042/live
+#EXTINF:-1 tvg-id="radio-browser-64be3a17-ddc1-4a6a-a26b-6172c092786b" group-title="Rádios - RS",Cultura AM 1260
+https://sonicpanel.oficialserver.com/9990/stream
 #EXTINF:-1 tvg-id="radio-browser-bab4080b-5584-4de5-b15c-ac04ba3ba0be" group-title="Rádios - RS",DinamicoFM
 https://medicp.radiovinil.com.br:2020/stream/dinamicofm
 #EXTINF:-1 tvg-id="radio-browser-16e3f362-b943-4b56-a609-531ee9c14bf3" group-title="Rádios - RS" tvg-logo="https://radioesmeralda.com.br/wp-content/uploads/2021/08/logo-radio-novo.png",Esmeralda
 https://stm7.conectastreaming.com:8476/stream
 #EXTINF:-1 tvg-id="radio-browser-67fe1b89-ef39-4fc4-bd50-c37926f4ccb6" group-title="Rádios - RS" tvg-logo="http://www.estancia.fm.br/imagens/estanciafm.webp",Estância FM
 http://paineldj4.com.br:8290/stream?type=.mp3
+#EXTINF:-1 tvg-id="radio-browser-272ae372-1df7-4e12-935f-b0e9fad65282" group-title="Rádios - RS",Estção FM 89.5
+https://play.radio.br:8089/estacaofm/estacaofm/icecast.audio
 #EXTINF:-1 tvg-id="radio-browser-6fa7d97e-5324-42d4-ba53-9ecf32d8c486" group-title="Rádios - RS",Fronteira FM 97.1
 https://sonicpanel.oficialserver.com/9992/stream
 #EXTINF:-1 tvg-id="radio-0ca4d1f7-c92c-4537-a7db-b3b578d18bec" tvg-logo="https://websitenoar.net/contents/137/icon/xm3ad80e6804ee9d841d357a9a64ae3a54_137_1754798063.png" tvg-country="BR" tvg-language="brazilian portuguese" group-title="Rádios - RS" radio="true" x-tier="radio" x-genre="campeira,gauchesca, gaudéria" x-codec="AAC 128 kbps",Rádio Gaudéria
@@ -972,8 +980,14 @@ https://hts01.brascast.com:12036/stream?1791940594702
 https://player-ssl.painelstream.net:8394/live?1791939878154
 #EXTINF:-1 tvg-id="radio-browser-cc2142dc-ac7c-4ce2-a760-e909f1d890e4" group-title="Rádios - RS",Gaúcha Serra
 https://liverdgauserra.rbsdirect.com.br/primary/gau_serra.sdp/chunklist_b32baa2b-bdde-45e8-bf11-b64cac697b0a.m3u8
+#EXTINF:-1 tvg-id="radio-browser-d07edb36-fdf7-4271-90d4-4694b3a2cafd" group-title="Rádios - RS" tvg-logo="https://i0.wp.com/www.gruporeporter.com.br/wp-content/uploads/2019/07/Logo-R%C3%A1dio-Iguatemi.png",Iguatemi (Ijuí)
+https://centova4.transmissaodigital.com:20065/;
+#EXTINF:-1 tvg-id="radio-browser-d09f8221-837d-4ca8-93c1-fe1a239a4dd6" group-title="Rádios - RS" tvg-logo="https://www.redepampa.com.br/wp-content/uploads/2020/08/Imbe-FM-1.png",Imbé FM
+https://cast4.audiostream.com.br:2660/mp3
 #EXTINF:-1 tvg-id="radio-browser-8eb049c1-ff57-4c44-856c-d6355b56ec56" group-title="Rádios - RS" tvg-logo="https://www.independente.com.br/themes/independente/assets/images/logo-radio.png",Independente FM
 https://8563.brasilstream.com.br/stream
+#EXTINF:-1 tvg-id="radio-browser-209986f7-e934-4291-bbc2-b6190b20aabf" group-title="Rádios - RS" tvg-logo="https://www.radios.com.br/aovivo/radio-jaguarao-879-fm/13516",Jaguarão FM 87,9
+https://stm19.xcast.com.br:11526/
 #EXTINF:-1 tvg-id="radio-browser-8c8825fe-e150-11e9-a8ba-52543be04c81" group-title="Rádios - RS",Jean Majolo Player
 http://jeanmajolo.com.br:8000/radio
 #EXTINF:-1 tvg-id="radio-99a8db21-bde4-4f3a-a7ae-a0e3553a7ced" tvg-logo="https://www.radiocaxias.com.br/marca/radio-caxias-600.png" tvg-country="BR" tvg-language="portuguese" group-title="Rádios - RS" radio="true" x-tier="radio" x-genre="caxias do sul,journalism, news" x-codec="MP3 192 kbps",Rádio Caxias
@@ -988,12 +1002,18 @@ https://stm1.painelwshost.com.br:7012/
 http://cast4.audiostream.com.br:8655/mp3
 #EXTINF:-1 tvg-id="radio-964c645f-b08b-4bd3-99e9-9f13c721ccbb" tvg-logo="https://jornalnoroeste.com.br/files/images/static/radio-noroeste-fm.png" tvg-country="BR" tvg-language="brazilian portuguese" group-title="Rádios - RS" radio="true" x-tier="radio" x-genre="local music,local news, news" x-codec="AAC+ 128 kbps",Rádio Noroeste Fm Santa Rosa RS
 http://paineldj5.com.br:12222//listen.pls?sid=1
+#EXTINF:-1 tvg-id="radio-browser-f8a22a27-288c-4083-a762-141c959cc0af" group-title="Rádios - RS",Líder FM miraguai
+https://stm22.srvaudio.com.br:10106/
+#EXTINF:-1 tvg-id="radio-browser-9c37f597-cf66-4129-a25e-8d628e677483" group-title="Rádios - RS",Mais Nova - Caxias do Sul
+https://painel.sintonizar.tv.br/stream/mncaxias?1790301813062=
 #EXTINF:-1 tvg-id="radio-browser-80ff27cd-9267-4a38-ba95-974722cb0cb7" group-title="Rádios - RS",Mundial (Ijuí)
 https://centova4.transmissaodigital.com:20071/;
 #EXTINF:-1 tvg-id="radio-d9939788-2129-468d-af64-ac2db3704085" tvg-logo="https://manager.suaradionanet.net/storage/radios/tupanci/site_basic/66d8e4c5684da4.79620513.png" tvg-country="BR" tvg-language="portugues do brasil" group-title="Rádios - RS" radio="true" x-tier="radio" x-genre="esportes futebol,musica popular, notícias" x-codec="AAC+ 64 kbps",Tupancy AM Pelotas
 https://casthttps.suaradionanet.net/10024/stream
 #EXTINF:-1 tvg-id="radio-7462be19-bd78-4b73-b107-0caa6e6f7bda" tvg-logo="https://www.radiomixcidade.com.br/public/10160-2026-06-02.png" tvg-country="BR" tvg-language="portuguese" group-title="Rádios - RS" radio="true" x-tier="radio" x-genre="gaucha,musica, noticias" x-codec="MP3 128 kbps",Rádio Mix Cidade
 https://stm1.srvif.com:7280/stream
+#EXTINF:-1 tvg-id="radio-browser-87509e0b-0f25-4764-8f7a-2ab94d4fab0e" group-title="Rádios - RS" tvg-logo="https://static2.mytuner.mobi/media/tvos_radios/278/radio-nativa-uruguaiana.e63fa2db.png",Nativa Uruguaiana
+https://azcast.com.br/listen/nativa/stream
 #EXTINF:-1 tvg-id="radio-fa900afa-b10a-467f-ace1-f150ae48a61f" tvg-logo="https://radiogauderiadasmissoes.com/imagens/thumbs/06e22116c1e42e6a0f5390cc19b7536d.png" tvg-country="BR" tvg-language="portuguese" group-title="Rádios - RS" radio="true" x-tier="radio" x-genre="gaúcha,nativa" x-codec="MP3 128 kbps",Rádio Gaudéria das Missões
 https://s41.maxcast.com.br:8258/live?id=319843422524
 #EXTINF:-1 tvg-id="radio-3c835bae-67a2-48d1-adf6-c1d967ad3d31" tvg-logo="https://public-rf-upload.minhawebradio.net/1952/favicon/bb8a3d7a6f6907b67bfd0b31ab9f1ff0.png" tvg-country="BR" group-title="Rádios - RS" radio="true" x-tier="radio" x-genre="gaúcha,nativa, pampa" x-codec="AAC+ 48 kbps",Rádio Campeira FM
@@ -1002,6 +1022,8 @@ https://servidor34-3.brlogic.com:8164/live?source=website
 https://5a57bda70564a.streamlock.net/terragaucha/terragaucha.stream/playlist.m3u8
 #EXTINF:-1 tvg-id="radio-browser-c24d18ac-2022-4ebc-8e76-7dc0c435af32" group-title="Rádios - RS",Nova FM Tapejara
 https://stm2.streamproarte.com.br:7358/stream/
+#EXTINF:-1 tvg-id="radio-browser-04a6848d-12b5-45cc-a181-8855780d5ddb" group-title="Rádios - RS" tvg-logo="https://www.novoshorizontesfm.com/favicon.ico",Novos Horizontes FM
+https://paineldj5.com.br:20013/stream
 #EXTINF:-1 tvg-id="radio-browser-4c1c7492-126e-4d78-acb0-be0f050fa069" group-title="Rádios - RS",Oceano FM - Rio Grande
 https://superaudio.radio.br/radio/8380/stream
 #EXTINF:-1 tvg-id="radio-browser-1e273d5e-9559-41e4-96e0-309baca00ea4" group-title="Rádios - RS",Odisséia FM
@@ -1022,6 +1044,8 @@ https://stm15.xcast.com.br:13102/stream
 https://superaudio.radio.br/stream/alegrianh
 #EXTINF:-1 tvg-id="radio-browser-8018f626-3ee6-4b32-ac51-4951153feb90" group-title="Rádios - RS" tvg-logo="https://platform-upload.cdn-brlogic.com/247197/favicon/43989fda08315584fe1b09619c8f630a.png",Radio Comunitaria Serrana FM
 https://servidor32-2.brlogic.com:7008/live
+#EXTINF:-1 tvg-id="radio-browser-3649928e-bc53-4040-8971-dd1972815e5c" group-title="Rádios - RS",Radio Espirita Luz do Amanha
+https://servidor39.brlogic.com:7146/live
 #EXTINF:-1 tvg-id="radio-browser-64caf80b-487a-479b-b2fa-5db9ab3db642" group-title="Rádios - RS",Radio Haragano
 https://casthttps1.suaradionanet.net/13175/stream
 #EXTINF:-1 tvg-id="radio-browser-7c1aa1c2-7651-4b6a-8936-4efea94e572a" group-title="Rádios - RS" tvg-logo="https://maisfm.net/wp-content/uploads/2019/05/maisfm_logo_rodape-1.png",Radio Mais FM Santa Rosa - Santo Cristo
@@ -1032,56 +1056,108 @@ http://cast4.audiostream.com.br:8653/aac
 https://r18.ciclano.io/proxy/rdplanaltofm/stream
 #EXTINF:-1 tvg-id="radio-browser-2761e3d8-e3bc-4df0-9b0f-38f0c4f06288" group-title="Rádios - RS" tvg-logo="https://t2.gstatic.com/faviconV2?client=SOCIAL&amp;type=FAVICON&amp;fallback_opts=TYPE%2CSIZE%2CURL&amp;url=http%3A%2F%2Fsonicpanel.oficialserver.com&amp;size=128",Radio Porto Alegre Gospel
 https://sonicpanel.oficialserver.com/8310/stream
+#EXTINF:-1 tvg-id="radio-browser-fe6da4f5-f85f-4c36-a346-4f78d384a2a4" group-title="Rádios - RS" tvg-logo="https://serradosul.com.br/fallback-covers/serra-do-sul.png",Radio S D S
+https://radio.serradosul.com.br/listen/serra_do_sul_/live
+#EXTINF:-1 tvg-id="radio-browser-9b8a955f-2e39-462f-8588-c929a0d67c2a" group-title="Rádios - RS" tvg-logo="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSalnL98wUa83ztEjGwfCNo_81nmpjZxDlYgykkPAgUeg&amp;s=10",Radio Sul.Net
+https://paineldj.com.br:20003/stream
+#EXTINF:-1 tvg-id="radio-browser-ae76d510-a627-4367-9dd8-07124d8edb46" group-title="Rádios - RS",Radio Uirapuru
+https://radio.saopaulo01.com.br:7002/stream
 #EXTINF:-1 tvg-id="radio-browser-365c7548-2eff-426d-b76d-6ddb85cb9215" group-title="Rádios - RS" tvg-logo="https://radiowebzs.com.br/icons/icon-512.png",RDW Rádio Web
 https://radiowebzonasulpoa.duckdns.org/listen/webradiozonasulpoa/radio.mp3
+#EXTINF:-1 tvg-id="radio-browser-51d85717-a7c9-42bf-8264-0e459739b915" group-title="Rádios - RS" tvg-logo="https://cdn.voxapps.app/emissoras/redejovemgospel-rt261218162701.png",Rede Jovem Gospel
+https://radiosnet.site/stream/redejovemgospel
+#EXTINF:-1 tvg-id="radio-browser-5edad85d-023a-447d-b082-51dd428d5584" group-title="Rádios - RS" tvg-logo="https://altoparedao.radioapp.com.br/public/cover_default.jpg",Rádio Alto Paredão
+https://stream02.ouveai.com.br/8044/stream
 #EXTINF:-1 tvg-id="radio-e9ce38b7-9115-431b-a47a-f13899c72033" tvg-country="BR" tvg-language="portuguese" group-title="Rádios - RS" radio="true" x-tier="radio" x-codec="AAC+ 64 kbps",Rádio Atlântida 104.3 FM - Joinville
 https://playerservices.streamtheworld.com/api/livestream-redirect/ATL_JOIAAC.aac?1697701252085
 #EXTINF:-1 tvg-id="radio-468ededb-bcb3-452b-bdaf-03f3ec3e620a" tvg-country="BR" group-title="Rádios - RS" radio="true" x-tier="radio" x-codec="MP3 96 kbps",Rádio Atlântida 97.3 FM - Criciúma
 https://26573.live.streamtheworld.com/ATL_CRI_FM.mp3
 #EXTINF:-1 tvg-id="radio-2776340d-7615-4c03-ab16-59a058c26c94" tvg-country="BR" tvg-language="brazilian portuguese" group-title="Rádios - RS" radio="true" x-tier="radio" x-genre="pop rock" x-codec="MP3 96 kbps",Rádio Atlântida FM Florianópolis
 https://playerservices.streamtheworld.com/api/livestream-redirect/ATL_FLO.mp3
+#EXTINF:-1 tvg-id="radio-browser-a22e326e-80fd-4c41-b66f-eb140ec385fa" group-title="Rádios - RS" tvg-logo="https://a.favicon.im/berlinda.com.br",Rádio Berlinda
+https://stream01.ouveai.com.br:1028/stream
 #EXTINF:-1 tvg-id="radio-browser-94fe8c3e-f741-4aa7-a377-6b7bcfd763a1" group-title="Rádios - RS",Rádio Caverá FM 87.9
 https://s05.maxcast.com.br:8012/live?id=692006007223
+#EXTINF:-1 tvg-id="radio-browser-ab5f5710-5b1a-4def-b553-7f9b63a3fc6a" group-title="Rádios - RS",Rádio Comunitária Santa Cruz 105.9 FM
+http://paineldj.com.br:9218/stream
+#EXTINF:-1 tvg-id="radio-browser-eb519bfc-e1ac-42ff-9ea0-ee4b6f21355a" group-title="Rádios - RS" tvg-logo="https://ps-str.srvsite.com/arquivos/2724/favicon.ico",Rádio Delta FM Bagé
+https://player.painelvox.com/proxy/8066
+#EXTINF:-1 tvg-id="radio-browser-4f404fcd-418e-48e5-87b0-2d6d6ea0130b" group-title="Rádios - RS" tvg-logo="https://ps-str.srvsite.com/arquivos/2664/favicon.ico",Rádio Difusora Bagé
+https://player.painelvox.com/player-ssl/8052/;/;
+#EXTINF:-1 tvg-id="radio-browser-610d8546-7428-42ff-be3b-d69c732fed7a" group-title="Rádios - RS" tvg-logo="https://www.radiodifusaosul.com.br/wp-content/themes/astrusweb/ios_icon.png",Rádio Difusão FM Erechim
+http://stm10.virtualcast.com.br:8322/difusaoerechimfm
 #EXTINF:-1 tvg-id="radio-browser-be7c6ab1-5092-45dd-a088-0232c7dc30da" group-title="Rádios - RS" tvg-logo="https://fabricadegaiteiros.com.br/images/favicon.ico",Rádio Fábrica de Gaiteiros
 https://servidor28-1.brlogic.com:8540/live
 #EXTINF:-1 tvg-id="radio-browser-4e2d1d5d-5ec5-4d62-b314-19585078c078" group-title="Rádios - RS",Rádio Galera
 http://stream.zeno.fm/hwuwmm0dvp8uv
+#EXTINF:-1 tvg-id="radio-browser-b4442bfc-4f67-47eb-b88b-44a2785cc6df" group-title="Rádios - RS" tvg-logo="https://minhawebradio.com/contents/27618/cover/xmc7c8d48f71c92a5ccd49551c95eb3301_27618_1767815709.png",Rádio Gazeta 107.9 FM
+https://hts03.brascast.com:7106/stream
 #EXTINF:-1 tvg-id="radio-a36df590-84eb-46d5-bd28-560436e135de" tvg-logo="https://img.radios.com.br/radio/lg/radio13176_1628168105.png" tvg-country="BR" group-title="Rádios - RS" radio="true" x-tier="radio" x-codec="UNKNOWN 1000 kbps",Rádio Gaúcha
 https://1132747t.ha.azioncdn.net/primary/gaucha_rbs.sdp/playlist.m3u8
 #EXTINF:-1 tvg-id="radio-browser-cfa64fd4-8c2b-4cdc-b240-9a53d2789010" group-title="Rádios - RS",Rádio Guajuvira
 https://s01.svrdedicado.org:7492/stream
 #EXTINF:-1 tvg-id="radio-browser-6d24d90c-8a8b-447c-a8d6-514fd4bff799" group-title="Rádios - RS",Rádio Hospício Tricolor
 https://servidor39.brlogic.com:8624/live#.mp3
+#EXTINF:-1 tvg-id="radio-browser-25bea8ca-2f20-4c87-aae3-df6cb527cad0" group-title="Rádios - RS" tvg-logo="https://public-rf-upload.minhawebradio.net/31396/mobileicon/7994a58d1b846c51a81981fbaf980e91x192.png",Rádio HT
+https://servidor39.brlogic.com:8624/live
 #EXTINF:-1 tvg-id="radio-browser-d1f5394d-984f-4244-9461-da318d026dd8" group-title="Rádios - RS" tvg-logo="https://uploaddeimagens.com.br/images/004/753/770/thumb/apple-touch-icon.png",Rádio I Love anos 80's
 https://shit-is-merda.stream.laut.fm/shit-is-merda
+#EXTINF:-1 tvg-id="radio-browser-33c6147c-3f5d-4351-84b9-87adc7894903" group-title="Rádios - RS" tvg-logo="https://radioitapui.com.br/wp-content/uploads/2024/05/RadioItapui.png",Rádio Itapuí 100.3 FM
+https://stm3.srvif.com:6756/stream
+#EXTINF:-1 tvg-id="radio-browser-129641c8-017f-41a1-9e6d-e255273e63ff" group-title="Rádios - RS" tvg-logo="https://www.rdliberdade.com.br/wp-content/uploads/2026/01/newLogo.png",Rádio Liberdade FM - No campo ou na cidade
+https://cast4.audiostream.com.br:2655/mp3
 #EXTINF:-1 tvg-id="radio-browser-cd14ce01-94a4-4e3f-9797-2b1e3a7807af" group-title="Rádios - RS" tvg-logo="https://public-rf-upload.minhawebradio.net/250473/logo-horizontal/c7e02d123f09b28da3b0a8f93621d23b.png",Rádio Macanuda
 https://servidor34-4.brlogic.com:7032/live
 #EXTINF:-1 tvg-id="radio-browser-efb9d0cc-9d9e-41ef-acdd-a98a4247009e" group-title="Rádios - RS" tvg-logo="https://www.megafmrs.com.br/assets/imagens/favicon.ico",Rádio Mega FM Sananduva
 https://live.virtualcast.com.br/megasananduva
+#EXTINF:-1 tvg-id="radio-browser-8d5776d2-80a0-4a00-a1bb-527f7f8d6a7f" group-title="Rádios - RS" tvg-logo="https://www.megafmrs.com.br/assets/imagens/favicon.ico",Rádio Mega FM Sananduva [Backup - Radio Browser]
+https://stm01.virtualcast.com.br:8312/megasananduva
+#EXTINF:-1 tvg-id="radio-browser-7412948c-388f-4994-861e-86377de90a10" group-title="Rádios - RS" tvg-logo="https://opafm.siteplayer.net/sua_logo2.png",Rádio Opa 91.3 FM
+http://radio02.logicahost.com.br:8082/stream
+#EXTINF:-1 tvg-id="radio-browser-6ec83fbd-9025-4c5c-a2dc-244997fbef68" group-title="Rádios - RS" tvg-logo="https://radioosorio.com.br/public/80229-2024-10-18.png",Rádio Osório
+https://stm19.voxhd.com.br:9324/stream
+#EXTINF:-1 tvg-id="radio-browser-571d6f35-02ae-41b3-baa2-9c8e4a996608" group-title="Rádios - RS",Rádio Positiva Web
+https://srv36.ipstm.net:1434/
 #EXTINF:-1 tvg-id="radio-browser-63d91d0f-794a-4862-819d-9ccaf2604a61" group-title="Rádios - RS",Rádio Prime
 https://sv1.audiostream.com.br:8000/prime
 #EXTINF:-1 tvg-id="radio-browser-f9961f66-1b14-4ddc-b8b7-943ca6ac096c" group-title="Rádios - RS" tvg-logo="https://radioquintanares.art.br/images/logos/logo-quintanares-site.png",Rádio Quintanares
 https://stm2.srvif.com:8328/stream
 #EXTINF:-1 tvg-id="radio-browser-5a346926-04b8-4daf-9a94-7deab4d02587" group-title="Rádios - RS" tvg-logo="http://radioregional1300.com.br/ImagesUpload/52_slide/20191230_1354_30_447_Banners.jpeg",Rádio Regional 1300 AM
 https://azura1.cmaudioevideo.com:8010/radio.mp3?1775488202153
+#EXTINF:-1 tvg-id="radio-browser-dd253849-92b2-4e15-a6e5-28e6aa57e02a" group-title="Rádios - RS" tvg-logo="https://gruporeporter.com.br/wp-content/uploads/2023/02/cropped-favico-180x180.png",Rádio Repórter (Ijuí)
+https://centova4.transmissaodigital.com:20080/;
 #EXTINF:-1 tvg-id="radio-browser-6f57ce47-4767-462d-8b48-34517cdecdba" group-title="Rádios - RS",RÁDIO S.H.O
 https://sv11.hdradios.net:8092/steam
+#EXTINF:-1 tvg-id="radio-browser-caa0a733-f8dd-4db9-8dfc-5e1b6ac81b97" group-title="Rádios - RS" tvg-logo="https://img.radios.com.br/radio/lg/radio14439_1759939785.png",Rádio Santa Cruz 550 AM
+https://cast.youngtech.radio.br/listen/santa_cruz/radio
 #EXTINF:-1 tvg-id="radio-browser-926afb0f-e508-45e0-9817-00fd541620f4" group-title="Rádios - RS",Rádio Tapejara
 https://radio.saopaulo01.com.br/8026/stream
 #EXTINF:-1 tvg-id="radio-browser-e41f204a-e1bd-424f-b77e-5cfb85ce2619" group-title="Rádios - RS" tvg-logo="https://cdn.voxapps.app/emissoras/radiotempodemissoes.png",Rádio Tempo de Missões
 https://radiosnet.site/stream/radiotempodemissoes
 #EXTINF:-1 tvg-id="radio-browser-2e1c76a7-4132-4100-a3f7-a86ccb8ec184" group-title="Rádios - RS" tvg-logo="https://www.radiocaxias.com.br/marca/radio-tua-voz-600.png",Rádio Tua Voz
 https://stream.radiocaxias.com.br/listen/tuavoz/radio.mp3
+#EXTINF:-1 tvg-id="radio-browser-522c1f49-26f9-4099-9ffc-01eb23ce2cc5" group-title="Rádios - RS",Rádio Unisinos
+https://servidor16-5.brlogic.com:7064/live
 #EXTINF:-1 tvg-id="radio-browser-e5623144-c167-4495-86d7-37e5ffb29645" group-title="Rádios - RS",Rádio Universidade (1.160 KHz - Pelotas)
 http://suaradio2.dyndns.ws:8098/stream
+#EXTINF:-1 tvg-id="radio-browser-9c6caf67-afba-4382-9904-0bbb2cacb887" group-title="Rádios - RS",Rádio Vale Feliz FM
+https://stream02.ouveai.com.br/8066/stream
 #EXTINF:-1 tvg-id="radio-browser-ac9c0013-04d2-4ddc-9845-ac1db4172ad5" group-title="Rádios - RS" tvg-logo="https://img.radios.com.br/radio/md/radio153613_1780312732.png",Rádio Web Sangue Gaúcho
 https://stm8.srvvox.com.br:7200/stream
 #EXTINF:-1 tvg-id="radio-02fb63e7-410d-4dcb-a85f-1665cbd67a83" tvg-logo="https://img.radios.com.br/radio/lg/radio13176_1628168105.png" tvg-country="BR" tvg-language="portuguese" group-title="Rádios - RS" radio="true" x-tier="radio" x-genre="news,soccer" x-codec="UNKNOWN 1000 kbps",Rádio Gaúcha 93.7 FM
 https://liverdgaupoa.rbsdirect.com.br/primary/gaucha_rbs.sdp/playlist.m3u8
+#EXTINF:-1 tvg-id="radio-browser-d3f569b4-4ea1-4e40-b47e-b41fcdbe756f" group-title="Rádios - RS",Sol e Lua Web Rádio [Backup - Radio Browser]
+https://sh1.g2play.com.br:12833/stream
+#EXTINF:-1 tvg-id="radio-browser-c0829600-4f00-40f7-a1bf-59151182f995" group-title="Rádios - RS",Sonora webradio
+https://stream.zeno.fm/023qsahrr0hvv
+#EXTINF:-1 tvg-id="radio-browser-8bbc8501-5f29-4e13-a5b6-574917880c3b" group-title="Rádios - RS" tvg-logo="https://cdn.voxapps.app/emissoras/superpopgospel.png",Super Pop Gospel
+https://radiosnet.site/stream/radiosuperpopgospel
 #EXTINF:-1 tvg-id="radio-browser-b23336e3-3e07-43d8-967a-7f22fd11dbc6" group-title="Rádios - RS" tvg-logo="https://www.tuaradio.com.br/image/resize?w=90&amp;h=71&amp;q=90&amp;src=intranet/userfiles/unidades/b4808ee648b022374302ab40f0d6fd22.png",Tua Rádio Fátima
 https://painel.sintonizar.tv.br/stream/fatima
 #EXTINF:-1 tvg-id="radio-browser-bd7426de-4985-11e9-a4d7-52543be04c81" group-title="Rádios - RS",Unijuí FM
 http://fm.unijui.edu.br:8000/stream
+#EXTINF:-1 tvg-id="radio-browser-95151150-298e-4390-8161-c79f9466a5b4" group-title="Rádios - RS",Universidade de Caxias UCS FM
+http://painel.sintonizar.tv.br:10024/stream
 #EXTINF:-1 tvg-id="radio-browser-e9e32558-7654-11e9-8b97-52543be04c81" group-title="Rádios - RS" tvg-logo="https://pa-str.srvsite.com/arquivos/3696/favicon.ico",Web Ijuí (Ijuí)
 http://stm22.srvaudio.com.br:10282/;
 #EXTINF:-1 tvg-id="radio-browser-a79962fa-ba92-4f6c-a9b0-6f84dccaac4b" group-title="Rádios - RS" tvg-logo="https://a.favicon.im/radioindiocapile.com.br",Web Rádio Índio Capilé
