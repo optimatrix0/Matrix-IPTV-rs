@@ -44,5 +44,12 @@ jobs:
             echo "Playlist sem alteracoes."
           else
             git commit -m "Atualiza playlist IPTV RS + Brasil"
-            git push
+            for attempt in 1 2 3; do
+              git pull --rebase origin main && git push && break
+              if [ "$attempt" -eq 3 ]; then
+                echo "Nao foi possivel publicar apos tres tentativas."
+                exit 1
+              fi
+              sleep $((attempt * 3))
+            done
           fi
