@@ -7,7 +7,7 @@ on:
       - "playlist.m3u"
   workflow_dispatch:
   schedule:
-    - cron: "17 */12 * * *"
+    - cron: "17 */6 * * *"
 
 permissions:
   contents: write
@@ -19,6 +19,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Baixar repositorio
         uses: actions/checkout@v4
@@ -28,8 +29,12 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.x"
+      - name: Verificar sintaxe Python
+        run: python -m py_compile scripts/build_playlist.py scripts/validate_playlist.py
       - name: Montar lista M3U
         run: python scripts/build_playlist.py
+      - name: Validar playlist gerada
+        run: python scripts/validate_playlist.py playlist.m3u
       - name: Publicar atualizacao
         run: |
           git config user.name "github-actions[bot]"
