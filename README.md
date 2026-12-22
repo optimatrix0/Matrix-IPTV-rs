@@ -49,7 +49,7 @@ O script [scripts/build_playlist.py](scripts/build_playlist.py):
 4. Consulta o índice Nexus para localizar fluxos alternativos associados aos canais do catálogo brasileiro. Os fluxos de um mesmo canal são emitidos em sequência com o mesmo `tvg-id`, nome e categoria; não são colocados em uma categoria separada chamada Backups.
 5. Obtém a playlist de rádios do Nexonic como catálogo principal de rádio e separa as estações reconhecidas do RS das demais rádios brasileiras.
 6. Consulta a API do Radio Browser por estações brasileiras verificadas. O gerador tenta os espelhos oficiais em sequência; quando um espelho falha, tenta o seguinte. Se todos falharem, mantém as rádios Nexonic e continua a geração normalmente. As estações repetidas do Radio Browser entram como alternativas dentro do grupo de rádio correspondente, sem serem misturadas com os canais de televisão.
-7. Agrupa fontes primárias e alternativas pela identidade do canal, remove URLs repetidas, padroniza categorias e mantém os fluxos alternativos imediatamente junto ao canal original. Os grupos principais são **RS - Regionais**, categorias **Brasil -**, **Rádios - RS** e **Rádios - Brasil**.
+7. Agrupa fontes primárias e alternativas pela identidade do canal, remove URLs repetidas, padroniza categorias e mantém os fluxos alternativos imediatamente junto ao canal original. Os grupos principais são **01 - RS - Regionais**, categorias **Brasil -**, **Rádios - RS** e **Rádios - Brasil**.
 8. Declara os guias XMLTV do Pluto TV e do Nexus nos atributos `url-tvg` e `x-tvg-url` do cabeçalho M3U. O preenchimento do EPG depende de o player reconhecer esses atributos e de o identificador `tvg-id` do canal existir no guia correspondente.
 9. Ordena os grupos e os itens alfabeticamente para facilitar a navegação nos players.
 10. Publica o arquivo `playlist.m3u`.
@@ -59,6 +59,13 @@ O script [scripts/build_playlist.py](scripts/build_playlist.py):
 **Pluto TV:** a lista anterior usava URLs de reprodução antigas. O gerador agora consome a playlist brasileira atualizada do projeto BuddyChewChew, verifica se o JWT ainda está válido e indica Brasil, e converte os endereços para o endpoint atual do stitcher v2. A fonte upstream renova os tokens periodicamente; se ela parar de atualizar ou a Pluto alterar a API, os canais podem voltar a falhar. A disponibilidade também depende do suporte do player aos requisitos de DRM da Pluto.
 
 **Atenção aos fluxos alternativos:** cada alternativa é representada por outra entrada `#EXTINF` consecutiva com o mesmo `tvg-id`, nome e `group-title` do canal principal. Isso permite que players que agrupam fontes por identificador tratem os endereços como opções do mesmo canal. O comportamento de troca automática depende do player; não há garantia de failover em todos os aplicativos.
+
+
+## Compatibilidade específica com OpenTV
+
+O OpenTV cria e ordena as categorias alfabeticamente, em vez de respeitar a primeira ocorrência de cada grupo no arquivo M3U. Por isso, a categoria regional usa o prefixo **01 -** para aparecer antes das categorias brasileiras e de rádio.
+
+O OpenTV também identifica uma variante pelo conjunto de identificador do canal, nome normalizado, marcador de qualidade e categoria. Entradas repetidas com o mesmo canal e a mesma qualidade podem ser deduplicadas durante a importação. Portanto, repetir URLs idênticas em várias linhas M3U não garante que o OpenTV as mantenha como opções alternativas. O seletor de qualidade do OpenTV é voltado a variantes identificadas por qualidades diferentes; ele não deve ser confundido com failover automático entre fontes equivalentes. Não inventamos rótulos de resolução para forçar alternativas: isso poderia fazer o player exibir uma qualidade falsa. Para preservar alternativas de mesma qualidade corretamente, o próprio OpenTV precisaria oferecer suporte explícito a múltiplas fontes equivalentes ou a uma lista de failover por canal.
 
 ## Atualização automática
 
