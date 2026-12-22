@@ -49,9 +49,9 @@ O script [scripts/build_playlist.py](scripts/build_playlist.py):
 O GitHub Actions executa a montagem:
 - quando há alterações relevantes no repositório;
 - manualmente, pelo acionamento do workflow;
-- em agenda periódica, duas vezes ao dia.
+- em agenda periódica, quatro vezes ao dia (a cada seis horas).
 
-O arquivo M3U é atualizado no próprio repositório quando há mudanças no resultado da geração. Se uma fonte falhar durante uma execução, o gerador registra o aviso no log e continua com as demais fontes disponíveis.
+O arquivo M3U é atualizado no próprio repositório quando há mudanças no resultado da geração. Se uma fonte falhar durante uma execução, o gerador tenta novamente até três vezes, registra o aviso no log e continua com as demais fontes disponíveis. Para evitar substituir uma playlist boa por uma geração incompleta, a publicação é interrompida se menos de duas fontes principais fornecerem canais. Antes do commit, o workflow verifica a sintaxe dos scripts e valida o cabeçalho M3U, a estrutura das entradas, as URLs e a ausência de duplicatas.
 
 ## Transparência, direitos e base legal
 
