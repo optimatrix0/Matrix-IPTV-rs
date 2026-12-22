@@ -16,6 +16,7 @@ SOURCES = [
     ("Nexus Brasil", "https://dearbulut.github.io/iptv/playlists/country/br.m3u", "all"),
 ]
 NEXUS_INDEX = "https://dearbulut.github.io/iptv/playlists/index.m3u"
+RADIO_BR = "https://nexonic-technologies.github.io/nexonic-iptv/playlists/radio/countries/br.m3u"
 
 RS_NAME = re.compile(
     r"\b(tve\s*[- ]?rs|tv\s*passo\s*fundo|unitv\s*porto\s*alegre|"
@@ -89,6 +90,10 @@ def category(record):
     """Return a stable, player-friendly category independent of provider."""
     if record.get("mode") in ("regional", "regional-filter"):
         return "RS - Regionais"
+    if record.get("mode") == "radio-rs":
+        return "Rádios - RS"
+    if record.get("mode") == "radio-br":
+        return "Rádios - Brasil"
     meta = record["meta"]
     name = channel_name(meta).casefold()
     original = re.search(r'\bgroup-title="([^"]*)"', meta, re.I)
@@ -146,6 +151,26 @@ def main():
     if successful_sources < 2:
         raise SystemExit(f"Somente {successful_sources} fontes principais responderam com canais; mantendo a playlist anterior.")
 
+    # Add free radio streams from Nexonic. Separate RS stations from the national catalogue.
+    try:
+        radio_records = parse_m3u(download(RADIO_BR), "Nexonic Rádios Brasil")
+        rs_radios = []
+        br_radios = []
+        for r in radio_records:
+            label = channel_name(r["meta"]) + " " + r["meta"]
+            if RS_RADIO.search(label):
+                r["mode"] = "radio-rs"
+                rs_radios.append(r)
+            else:
+                r["mode"] = "radio-br"
+                br_radios.append(r)
+        collected.extend(rs_radios)
+        collected.extend(br_radios)
+        print(f"Nexonic Rádios: {len(rs_radios)} RS + {len(br_radios)} Brasil")
+    except Exception as exc:
+        errors.append(f"Nexonic Rádios: {exc}")
+        print(f"AVISO: falha ao obter rádios Nexonic: {exc}", file=sys.stderr)
+
     # Nexus index contains all candidate streams, including alternate streams.
     # Keep only alternatives for channels present in the Brazil country playlist.
     if nexus_primary:
@@ -186,8 +211,9 @@ def main():
             if suffix.casefold() not in name.casefold():
                 name += suffix
         meta = set_group(set_name(r["meta"], name), group)
+        order = (4 if is_backup else 0 if group.startswith("RS -") else 1 if group.startswith("Brasil -") else 2 if group == "Rádios - RS" else 3)
         entries.append({
-            "sort": (2 if is_backup else (0 if group.startswith("RS -") else 1), group.casefold(), name.casefold(), occurrence),
+            "sort": (order, group.casefold(), name.casefold(), occurrence),
             "meta": meta, "directives": r["directives"], "url": url,
         })
     entries.sort(key=lambda item: item["sort"])
