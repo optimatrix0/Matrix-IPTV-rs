@@ -948,6 +948,8 @@ https://antenaone.crossradio.com.br/stream/1
 http://222747t.lp.azioncdn.net/2747t/a/mp4:access_options/rtmp-live/atl_sma.sdp/playlist.m3u8
 #EXTINF:-1 tvg-id="radio-961e74e5-0601-11e8-ae97-52543be04c81" tvg-country="BR" tvg-language="portuguese" group-title="Rádios - RS" radio="true" x-tier="radio" x-genre="m3u8" x-codec="UNKNOWN 1000 kbps",Atlântida - ATL
 http://42747t.lp.azioncdn.net/2747t/a/mp4:access_options/rtmp-live/atl_poa.sdp/playlist.m3u8
+#EXTINF:-1 tvg-id="radio-browser-ad2eaed7-c126-4b4c-ba50-816af0bcac0a" group-title="Rádios - RS" tvg-logo="https://ui-avatars.com/api/?name=Atl%C3%A2ntida+Fm+94.1&amp;background=1d4f91&amp;color=fff&amp;size=128&amp;format=png&amp;rounded=true&amp;bold=true",Atlântida Fm 94.1
+https://stm01.virtualcast.com.br:8048/atlantidamalrondon
 #EXTINF:-1 tvg-id="radio-browser-9f5846e5-0db1-4657-b04f-5cfddc110fe3" group-title="Rádios - RS" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/1/1e/BandNews_FM_99.3_FM_logo_2019.png",BandNews FM 93.3 Porto Alegre
 https://playerservices.streamtheworld.com/api/livestream-redirect/BANDFM_POAAAC.m3u8
 #EXTINF:-1 tvg-id="radio-e6daf94b-d5aa-11e9-a861-52543be04c81" tvg-country="BR" tvg-language="portuguese" group-title="Rádios - RS" radio="true" x-tier="radio" x-codec="MP3 96 kbps",Caiçara (Porto Alegre)
@@ -1014,6 +1016,8 @@ http://centova6.ciclanohost.com.br:9256/
 https://playerservices.streamtheworld.com/api/livestream-redirect/MIXFM_POAAAC.aac
 #EXTINF:-1 tvg-id="radio-browser-c10e3a03-8a2b-423e-9725-096f65b669c7" group-title="Rádios - RS",Progresso (Ijuí)
 https://9727.brasilstream.com.br/stream
+#EXTINF:-1 tvg-id="radio-browser-690b7a64-0468-42e3-b8cf-9c83f4ce3a3b" group-title="Rádios - RS" tvg-logo="https://www.radio104.fm.br/public/52104-2025-01-30.png",Radio 104 Uruguaiana
+https://stm15.xcast.com.br:13102/stream
 #EXTINF:-1 tvg-id="radio-776a65f0-13d2-4824-b17c-4f2e28b0bcfe" tvg-logo="https://www.radioalegria.com.br/favicon.ico" tvg-country="BR" group-title="Rádios - RS" radio="true" x-tier="radio" x-codec="AAC 96 kbps",Radio Alegria FM - Porto Alegre
 https://superaudio.radio.br/stream/alegrianh
 #EXTINF:-1 tvg-id="radio-browser-8018f626-3ee6-4b32-ac51-4951153feb90" group-title="Rádios - RS" tvg-logo="https://platform-upload.cdn-brlogic.com/247197/favicon/43989fda08315584fe1b09619c8f630a.png",Radio Comunitaria Serrana FM
@@ -1026,6 +1030,8 @@ https://virtues.live:8168/stream
 http://cast4.audiostream.com.br:8653/aac
 #EXTINF:-1 tvg-id="radio-browser-aa7bac93-f6d7-4fbd-99e9-5624702da94e" group-title="Rádios - RS" tvg-logo="http://rdplanalto.com.br/wp-content/uploads/2023/12/bgp2.png",Radio Planalto Fm
 https://r18.ciclano.io/proxy/rdplanaltofm/stream
+#EXTINF:-1 tvg-id="radio-browser-2761e3d8-e3bc-4df0-9b0f-38f0c4f06288" group-title="Rádios - RS" tvg-logo="https://t2.gstatic.com/faviconV2?client=SOCIAL&amp;type=FAVICON&amp;fallback_opts=TYPE%2CSIZE%2CURL&amp;url=http%3A%2F%2Fsonicpanel.oficialserver.com&amp;size=128",Radio Porto Alegre Gospel
+https://sonicpanel.oficialserver.com/8310/stream
 #EXTINF:-1 tvg-id="radio-browser-365c7548-2eff-426d-b76d-6ddb85cb9215" group-title="Rádios - RS" tvg-logo="https://radiowebzs.com.br/icons/icon-512.png",RDW Rádio Web
 https://radiowebzonasulpoa.duckdns.org/listen/webradiozonasulpoa/radio.mp3
 #EXTINF:-1 tvg-id="radio-e9ce38b7-9115-431b-a47a-f13899c72033" tvg-country="BR" tvg-language="portuguese" group-title="Rádios - RS" radio="true" x-tier="radio" x-codec="AAC+ 64 kbps",Rádio Atlântida 104.3 FM - Joinville
@@ -1158,6 +1164,8 @@ https://94fm64aac.jmvstream.com/stream
 https://8101.brasilstream.com.br/stream
 #EXTINF:-1 tvg-id="radio-01c07450-edd8-4533-b86b-6bde8c896343" tvg-logo="https://96fmbauru.com.br/wp-content/uploads/2020/06/logo96.png" tvg-country="BR" group-title="Rádios - Brasil" radio="true" x-tier="radio" x-codec="MP3 192 kbps",96 FM Bauru
 https://streaming.ei3.com.br/radio/8000/mp3?cb=1708358237473
+#EXTINF:-1 tvg-id="radio-browser-4c5238b3-c6ce-48ad-8d6c-85b7cfed20df" group-title="Rádios - Brasil",96 FM Bauru [Backup - Radio Browser]
+https://str.iaradio.com.br/listen/96fmbauru/mp3
 #EXTINF:-1 tvg-id="radio-be3907df-64a7-4df9-8158-61b7dc8c881c" tvg-country="BR" tvg-language="portuguese" group-title="Rádios - Brasil" radio="true" x-tier="radio" x-genre="rock" x-codec="AAC 64 kbps",98 Rock
 https://8185.brasilstream.com.br/stream
 #EXTINF:-1 tvg-id="radio-37d3cffd-c048-40b5-8023-a8179d7b3787" tvg-logo="https://cdn.stmsrv.com/multi/16614/logo_r1dbkqc.png" tvg-country="BR" group-title="Rádios - Brasil" radio="true" x-tier="radio" x-codec="MP3 128 kbps",98 ROCK BRASIL
@@ -1250,6 +1258,8 @@ https://5a2b083e9f360.streamlock.net/antenasulfmhd/antenasulfmhd.stream/playlist
 https://servidor26.brlogic.com:8006/live
 #EXTINF:-1 tvg-id="radio-fdfc050b-71c8-4c16-9ec3-c91fedf62ae7" tvg-logo="https://www.antena1.com.br/apple-touch-icon.png" tvg-country="BR" tvg-language="português (brasil)" group-title="Rádios - Brasil" radio="true" x-tier="radio" x-codec="MP3 128 kbps",antena1
 https://antenaone.crossradio.com.br/stream/2;
+#EXTINF:-1 tvg-id="radio-browser-a4282d30-0f30-4f33-b276-6bb675543b7c" group-title="Rádios - Brasil",antenAZero [Backup - Radio Browser]
+https://servidor26-4.brlogic.com:8006/live
 #EXTINF:-1 tvg-id="radio-ed02a49b-11e2-4de3-b279-279529290257" tvg-logo="https://azura.mntl.top/static/uploads/montiel_rock/album_art.1782413303.png" tvg-country="BR" tvg-language="brazilian portuguese" group-title="Rádios - Brasil" radio="true" x-tier="radio" x-genre="80s rock,aor, glam metal" x-codec="MP3 128 kbps",Montiel Rock
 https://radio.mntl.top/listen/montiel_rock/radio.mp3
 #EXTINF:-1 tvg-id="radio-db197ac4-8190-45d7-bb30-47a9bb6e990a" tvg-country="BR" group-title="Rádios - Brasil" radio="true" x-tier="radio" x-codec="MP3 128 kbps",ApaBossaJazz
@@ -1262,6 +1272,8 @@ https://radio.saopaulo01.com.br/9944/stream
 https://azura.servercast.com.br/listen/radio_leandro/radio.mp3?refresh=1744219941974
 #EXTINF:-1 tvg-id="radio-90d11ce5-7a40-4af9-afe2-6ad8422be04f" tvg-country="BR" tvg-language="brazilian portuguese" group-title="Rádios - Brasil" radio="true" x-tier="radio" x-codec="MP3 128 kbps",Arara Azul FM
 https://azura.ez1fm.com/listen/arara_azul/radio.mp3
+#EXTINF:-1 tvg-id="radio-browser-c94ac0e8-ec47-4b5b-9e53-1e20872412a4" group-title="Rádios - Brasil" tvg-logo="https://araraazulfm.com.br/wp-content/uploads/2024/09/logo-original.png",Arara azul FM [Backup - Radio Browser]
+https://azura.ez1fm.com/listen/arara_azul/radio.mp3?ver=642094
 #EXTINF:-1 tvg-id="radio-browser-ec081e1e-2e9a-4706-8a80-ccf279a38dfc" group-title="Rádios - Brasil",As bb Radio
 https://derlei-bots.vanderlei-higinno2.chatgpt.site/api/listen/724303f3f3f54142886c1e5838214f7b/radio.mp3
 #EXTINF:-1 tvg-id="radio-0f6eb7bd-ad89-4a75-83b9-e0eb05d698a1" tvg-logo="https://radioup.antbr.com/images/logos/logo_player.png" tvg-country="BR" tvg-language="brazilian" group-title="Rádios - Brasil" radio="true" x-tier="radio" x-genre="anime,asian programming, j-music" x-codec="MP3 256 kbps",Rádio UP!
@@ -1276,10 +1288,12 @@ https://www.voxsent.com/listen/aesp/8030
 https://streaming.livespanel.com:21071/radioatividade
 #EXTINF:-1 tvg-id="radio-a40bf14b-ad2a-4c21-8628-c0ac7c855e55" tvg-country="BR" tvg-language="portugues do brasil" group-title="Rádios - Brasil" radio="true" x-tier="radio" x-codec="MP3 96 kbps",Atlantida Blumenau
 https://playerservices.streamtheworld.com/api/livestream-redirect/ATL_BLU.mp3
-#EXTINF:-1 tvg-id="radio-browser-ad2eaed7-c126-4b4c-ba50-816af0bcac0a" group-title="Rádios - Brasil" tvg-logo="https://ui-avatars.com/api/?name=Atl%C3%A2ntida+Fm+94.1&amp;background=1d4f91&amp;color=fff&amp;size=128&amp;format=png&amp;rounded=true&amp;bold=true",Atlântida Fm 94.1
-https://stm01.virtualcast.com.br:8048/atlantidamalrondon
+#EXTINF:-1 tvg-id="radio-521e0177-f6a0-4207-9ec4-c780befc06a9" tvg-country="BR" tvg-language="brazilian portuguese" group-title="Rádios - Brasil" radio="true" x-tier="radio" x-codec="UNKNOWN 1000 kbps",Atlántida [Backup - Nexonic Rádios Brasil]
+https://1852747t.ha.azioncdn.net/primary/atl_poa.sdp/playlist.m3u8
 #EXTINF:-1 tvg-id="radio-browser-3765672e-9137-448d-ad49-d7feb6cfc314" group-title="Rádios - Brasil",Atos FM
 https://s.bul.tec.br:8020/128
+#EXTINF:-1 tvg-id="radio-browser-f682b5fe-3d46-4e2f-8c27-fe503d731936" group-title="Rádios - Brasil" tvg-logo="http://atosfm.com.br/wp-content/uploads/daftplug-progressify/pwa-icons/icon-maskable-180x180.png",ATOS FM [Backup - Radio Browser]
+https://s.bul.tec.br:8020/32
 #EXTINF:-1 tvg-id="radio-browser-5c5febc0-bc87-400f-9173-4eb656bcdb4c" group-title="Rádios - Brasil" tvg-logo="https://ui-avatars.com/api/?name=Atra%C3%A7%C3%A3o+FM&amp;background=1d4f91&amp;color=fff&amp;size=128&amp;format=png&amp;rounded=true&amp;bold=true",Atração FM
 https://9334.brasilstream.com.br/stream
 #EXTINF:-1 tvg-id="radio-bdcdce9b-cc7b-480f-95af-0f1593bee240" tvg-logo="https://app-de-ajuda.vercel.app/radio/logo.png" tvg-country="BR" tvg-language="portuguese" group-title="Rádios - Brasil" radio="true" x-tier="radio" x-genre="ajuda,autoajuda, christian" x-codec="MP3 32 kbps",Radio App de Ajuda
@@ -1332,6 +1346,8 @@ https://derlei-bots.vanderlei-higinno2.chatgpt.site/api/listen/c1c3174d14754553b
 https://ice.fabricahost.com.br/maiafm
 #EXTINF:-1 tvg-id="radio-browser-8046129d-7e2c-4948-9586-03d22a27791a" group-title="Rádios - Brasil" tvg-logo="https://ui-avatars.com/api/?name=Black+Soul+Marques&amp;background=1d4f91&amp;color=fff&amp;size=128&amp;format=png&amp;rounded=true&amp;bold=true",Black Soul Marques
 https://hts05.brascast.com:10020/live
+#EXTINF:-1 tvg-id="radio-browser-70e60a97-4bcd-4a62-a461-eee096d23f1e" group-title="Rádios - Brasil" tvg-logo="https://ui-avatars.com/api/?name=Black+Soul+Marques&amp;background=1d4f91&amp;color=fff&amp;size=128&amp;format=png&amp;rounded=true&amp;bold=true",Black Soul Marques [Backup - Radio Browser]
+http://streaming12.hstbr.net:8128/live
 #EXTINF:-1 tvg-id="radio-browser-773a6a80-ab20-4e48-8fd4-f30859fa246b" group-title="Rádios - Brasil" tvg-logo="https://blink102.com.br/wp-content/uploads/2021/03/favicon-750x750.png",BLINK102FM - Campo Grande
 https://27323.live.streamtheworld.com/BLINK102FMAAC.aac
 #EXTINF:-1 tvg-id="radio-f42f8a02-a87f-41a3-a53a-ab36a2797d2b" tvg-country="BR" group-title="Rádios - Brasil" radio="true" x-tier="radio" x-codec="MP3 128 kbps",Boa Fm - Aracaju Sergipe
@@ -1970,6 +1986,8 @@ https://str.7br.com.br/listen/estacaoleme/stream
 https://stream.zeno.fm/pstzkhngzs8uv
 #EXTINF:-1 tvg-id="radio-browser-7d36e0b6-7fe1-11e8-a43d-52543be04c81" group-title="Rádios - Brasil",Estação POP
 https://s46.hstbr.net:8026/live?id=1530746592431
+#EXTINF:-1 tvg-id="radio-browser-23d39cb6-6341-4576-b532-f303f63669e9" group-title="Rádios - Brasil",Estação Pop [Backup - Radio Browser]
+https://stream1.servidor-at1.cloud/classicfm
 #EXTINF:-1 tvg-id="radio-0fead09a-0739-46e1-88b6-fa4617ad688b" tvg-country="BR" group-title="Rádios - Brasil" radio="true" x-tier="radio" x-codec="AAC+ 32 kbps",Estilo FM 86.7
 https://cloud1.cdnseguro.com:20492/stream
 #EXTINF:-1 tvg-id="radio-browser-dd53a0d7-5f8b-48ba-98df-0225de98a64d" group-title="Rádios - Brasil",ESTUDIO FM
@@ -2330,6 +2348,8 @@ https://srv.andradedeveloper.net/listen/jamilwebradio/radio.mp3
 http://server01.ouvir.radio.br:8006/stream
 #EXTINF:-1 tvg-id="radio-f0ef5702-7eae-4751-8049-484ff571a4df" tvg-logo="https://jb.fm/static-images/logo-jb.png" tvg-country="BR" group-title="Rádios - Brasil" radio="true" x-tier="radio" x-codec="AAC+ 40 kbps",JB FM
 https://playerservices.streamtheworld.com/api/livestream-redirect/JBFMAAC1.aac
+#EXTINF:-1 tvg-id="radio-browser-8836a162-be80-4082-81fc-cf0acb3608da" group-title="Rádios - Brasil",JB.FM [Backup - Radio Browser]
+http://26513.live.streamtheworld.com/JBFMAAC_SC
 #EXTINF:-1 tvg-id="radio-8518f471-6d17-48bb-9370-6065f042f143" tvg-logo="https://cp-1.owh.radio.br/static/uploads/album_art.1779240973.png" tvg-country="BR" tvg-language="portuguese" group-title="Rádios - Brasil" radio="true" x-tier="radio" x-genre="funk" x-codec="AAC 96 kbps",JM HITS
 https://cp-1.owh.radio.br/listen/owh_s35721/radio-mp3
 #EXTINF:-1 tvg-id="radio-browser-ededb472-104c-47d0-ab09-1fd1115edee2" group-title="Rádios - Brasil" tvg-logo="https://ui-avatars.com/api/?name=Jornal+MeioNorte&amp;background=1d4f91&amp;color=fff&amp;size=128&amp;format=png&amp;rounded=true&amp;bold=true",Jornal MeioNorte
@@ -2730,6 +2750,8 @@ https://ice.fabricahost.com.br/musicalfm
 https://9176.brasilstream.com.br/stream
 #EXTINF:-1 tvg-id="radio-1d29549e-b10e-4cd5-8937-ab5687d66ace" tvg-country="BR" tvg-language="portuguese" group-title="Rádios - Brasil" radio="true" x-tier="radio" x-genre="entreterimento,musicas, noticias" x-codec="AAC+ 128 kbps",Conexão FM 98,1
 https://ssl1.transmissaodigital.com:20441/stream
+#EXTINF:-1 tvg-id="radio-2a92a4fd-3b56-11e8-b74d-52543be04c81" tvg-country="BR" tvg-language="portuguese" group-title="Rádios - Brasil" radio="true" x-tier="radio" x-codec="MP3 128 kbps",Máquina do Tempo (Internacional) [Backup - Nexonic Rádios Brasil]
+http://servidor28.brlogic.com:8212/live
 #EXTINF:-1 tvg-id="radio-a6980be7-3b55-11e8-b74d-52543be04c81" tvg-logo="https://cdn-profiles.tunein.com/s121927/images/logoq.jpg?t=636255" tvg-country="BR" tvg-language="portuguese" group-title="Rádios - Brasil" radio="true" x-tier="radio" x-codec="MP3 96 kbps",Máquina do Tempo (MPB Brasil)
 http://servidor28.brlogic.com:8032/live
 #EXTINF:-1 tvg-id="radio-8ff4695c-7266-4fc0-9a23-c84d0a51cb34" tvg-logo="https://www.band.com.br/favicon.ico" tvg-country="BR" tvg-language="português (brasil)" group-title="Rádios - Brasil" radio="true" x-tier="radio" x-genre="forró,música brasileira, popular" x-codec="AAC+ 64 kbps",Nativa FM 95.3 São Paulo
@@ -2806,6 +2828,8 @@ https://26643.live.streamtheworld.com/NOVABRASIL_MACAAC.aac?dist=RadiosNet
 https://playerservices.streamtheworld.com/api/livestream-redirect/NOVABRASIL_MACAAC.aac
 #EXTINF:-1 tvg-id="radio-a8e3f689-4c8a-4e6c-be47-f611871965b0" tvg-logo="https://novabrasilfm.com.br/app/themes/nautilus/public/images/logo-2025.1d8feb.png" tvg-country="BR" tvg-language="brazilian portuguese" group-title="Rádios - Brasil" radio="true" x-tier="radio" x-genre="musicas nacionais e internacionais" x-codec="MP3 128 kbps",Nova Brasil FM Salvador
 https://stream.zeno.fm/gkbgs81xvfztv
+#EXTINF:-1 tvg-id="radio-6438e07f-708c-4da8-9f58-80ad981b90fe" tvg-logo="https://novabrasilfm.com.br/app/themes/nautilus/public/images/logo-2025.1d8feb.png" tvg-country="BR" group-title="Rádios - Brasil" radio="true" x-tier="radio" x-codec="AAC+ 48 kbps",Nova Brasil FM Salvador [Backup - Nexonic Rádios Brasil]
+https://playerservices.streamtheworld.com/api/livestream-redirect/NOVABRASIL_SSAAAC.aac?dist=cadena-app
 #EXTINF:-1 tvg-id="radio-621d6c68-fece-49cb-8aae-40b22dad2344" tvg-country="BR" tvg-language="portuguese" group-title="Rádios - Brasil" radio="true" x-tier="radio" x-codec="AAC+ 96 kbps",Nova Brasil SP
 https://playerservices.streamtheworld.com/api/livestream-redirect/NOVABRASIL_SpAAC.aac?dist=cadena-app
 #EXTINF:-1 tvg-id="radio-browser-07e93eb5-2f4d-440c-a363-874d2cfee650" group-title="Rádios - Brasil" tvg-logo="https://novacelestialgospel.radiobr.net/public/79677-6b02a1f5869e8.png",Nova Celestial Gospel
@@ -2932,6 +2956,8 @@ https://ice.fabricahost.com.br/mundifm
 https://playerservices.streamtheworld.com/api/livestream-redirect/SAM08AAC122_SC_SC
 #EXTINF:-1 tvg-id="radio-ad3b4743-8400-4b41-8351-60b0bac9fc4b" tvg-logo="https://poprockbrasil.mradios.com.br/images/logo_site.png" tvg-country="BR" tvg-language="português  brasil" group-title="Rádios - Brasil" radio="true" x-tier="radio" x-codec="MP3 128 kbps",POP ROCK BRASIL (A Rádio Pop Rock Brasil em Rondonópolis, Mato Grosso)
 https://stm2.sradios.com.br:7048/stream
+#EXTINF:-1 tvg-id="radio-browser-acd4f498-9174-410e-81ef-a870568f8ed3" group-title="Rádios - Brasil" tvg-logo="https://ui-avatars.com/api/?name=Pop+Rock+Brasil&amp;background=1d4f91&amp;color=fff&amp;size=128&amp;format=png&amp;rounded=true&amp;bold=true",Pop Rock Brasil [Backup - Radio Browser]
+https://stream.zeno.fm/3rdwqmk9y5quv
 #EXTINF:-1 tvg-id="radio-8abb513c-baf3-40b6-bb56-dd824ee71ee7" tvg-logo="https://www.radios.com.br/aovivo/radio-jovem-pan-1013-fm/24305" tvg-country="BR" tvg-language="pt-br" group-title="Rádios - Brasil" radio="true" x-tier="radio" x-genre="jovem,pop rock" x-codec="AAC+ 128 kbps",Jovem pan 103,1 FM Caruaru
 https://cast4.audiostream.com.br:20003/jp101
 #EXTINF:-1 tvg-id="radio-ce21de6e-7435-400a-a449-23c1aaf5f91a" tvg-logo="https://www.radios.com.br/aovivo/radio-jovem-pan-1041-fm/13348" tvg-country="BR" tvg-language="pt-br" group-title="Rádios - Brasil" radio="true" x-tier="radio" x-genre="jovem,pop rock" x-codec="AAC+ 128 kbps",Jovem pan 104,1 FM
@@ -3066,8 +3092,6 @@ https://ice.fabricahost.com.br/valeverdefm
 http://stm50.conectastm.com:24964/stream?1773415212921
 #EXTINF:-1 tvg-id="radio-browser-2a40a966-9ee1-4472-a114-59af06f145d4" group-title="Rádios - Brasil" tvg-logo="https://t2.gstatic.com/faviconV2?client=SOCIAL&amp;type=FAVICON&amp;fallback_opts=TYPE%2CSIZE%2CURL&amp;url=http%3A%2F%2Ffabricahost.com.br&amp;size=128",Radio 103 FM
 https://ice.fabricahost.com.br/wh3103fm
-#EXTINF:-1 tvg-id="radio-browser-690b7a64-0468-42e3-b8cf-9c83f4ce3a3b" group-title="Rádios - Brasil" tvg-logo="https://www.radio104.fm.br/public/52104-2025-01-30.png",Radio 104 Uruguaiana
-https://stm15.xcast.com.br:13102/stream
 #EXTINF:-1 tvg-id="radio-97cddc11-f27e-48e9-930e-a7aa16910eb9" tvg-logo="https://cp-1.owh.radio.br/static/uploads/owh_s35320/album_art.1794231272.png" tvg-country="BR" tvg-language="portuguese" group-title="Rádios - Brasil" radio="true" x-tier="radio" x-genre="classic hits" x-codec="AAC 96 kbps",Radio 1ª Classe
 https://cp-1.owh.radio.br/listen/owh_s35320/radio-mp3
 #EXTINF:-1 tvg-id="radio-browser-dad86d0f-df68-4fc4-b277-7926fa8f0155" group-title="Rádios - Brasil",Radio 80FM
@@ -3304,8 +3328,6 @@ https://cast4.audiostream.com.br:2653/mp3
 http://r11.ciclano.io:9038/stream
 #EXTINF:-1 tvg-id="radio-browser-5eca4c90-a51a-4df0-9d63-2c26d329d8f7" group-title="Rádios - Brasil" tvg-logo="https://t2.gstatic.com/faviconV2?client=SOCIAL&amp;type=FAVICON&amp;fallback_opts=TYPE%2CSIZE%2CURL&amp;url=http%3A%2F%2Fsonicpanel.oficialserver.com&amp;size=128",Radio porto
 https://sonicpanel.oficialserver.com/8300/stream
-#EXTINF:-1 tvg-id="radio-browser-2761e3d8-e3bc-4df0-9b0f-38f0c4f06288" group-title="Rádios - Brasil" tvg-logo="https://t2.gstatic.com/faviconV2?client=SOCIAL&amp;type=FAVICON&amp;fallback_opts=TYPE%2CSIZE%2CURL&amp;url=http%3A%2F%2Fsonicpanel.oficialserver.com&amp;size=128",Radio Porto Alegre Gospel
-https://sonicpanel.oficialserver.com/8310/stream
 #EXTINF:-1 tvg-id="radio-browser-246e7a5e-f464-4b0e-8cb6-0cd670ae34f9" group-title="Rádios - Brasil" tvg-logo="https://t2.gstatic.com/faviconV2?client=SOCIAL&amp;type=FAVICON&amp;fallback_opts=TYPE%2CSIZE%2CURL&amp;url=http%3A%2F%2Fsonicpanel.oficialserver.com&amp;size=128",Radio Porto Velho Fm
 https://sonicpanel.oficialserver.com/8322/stream
 #EXTINF:-1 tvg-id="radio-browser-0be5af76-7bf0-42d5-917a-8677e2acd1ef" group-title="Rádios - Brasil" tvg-logo="https://ui-avatars.com/api/?name=Radio+Power+Strike&amp;background=1d4f91&amp;color=fff&amp;size=128&amp;format=png&amp;rounded=true&amp;bold=true",Radio Power Strike
@@ -3454,6 +3476,8 @@ https://sonicpanel.oficialserver.com/8286/stream
 https://stream1.svrdedicado.org/8372/stream
 #EXTINF:-1 tvg-id="radio-browser-8aaffbf1-b4cd-4b68-b92b-49c948666115" group-title="Rádios - Brasil" tvg-logo="https://ui-avatars.com/api/?name=Rede+F%C3%A9+Digital&amp;background=1d4f91&amp;color=fff&amp;size=128&amp;format=png&amp;rounded=true&amp;bold=true",Rede Fé Digital
 https://s03.svrdedicado.org:7740/stream
+#EXTINF:-1 tvg-id="radio-browser-e8ebf9ab-005b-4769-9c44-97f7e9b2af5a" group-title="Rádios - Brasil" tvg-logo="https://ui-avatars.com/api/?name=Rede+Gospel&amp;background=1d4f91&amp;color=fff&amp;size=128&amp;format=png&amp;rounded=true&amp;bold=true",Rede Gospel [Backup - Radio Browser]
+https://stm5.srvvox.com.br:7236/stream
 #EXTINF:-1 tvg-id="radio-browser-6c6e8ab2-b58b-4852-b58b-7dfeb5f476f3" group-title="Rádios - Brasil" tvg-logo="https://cdn.voxapps.app/emissoras/redegospelbrasil.jpg?v=1788957155",Rede Gospel Brasil
 https://radiosnet.site/stream/rbg
 #EXTINF:-1 tvg-id="radio-browser-b2ceaeef-a938-4a86-91aa-5ba1a33e7757" group-title="Rádios - Brasil" tvg-logo="https://ui-avatars.com/api/?name=Rede+Mano+Santana&amp;background=1d4f91&amp;color=fff&amp;size=128&amp;format=png&amp;rounded=true&amp;bold=true",Rede Mano Santana
@@ -3560,6 +3584,8 @@ https://streaming.ei3.com.br/radio/8000/mp3
 https://radio98.jmvstream.com/stream
 #EXTINF:-1 tvg-id="radio-browser-9c25df52-eb1f-4701-b6f7-14acbdaa567b" group-title="Rádios - Brasil" tvg-logo="https://ui-avatars.com/api/?name=R%C3%A1dio+98+FM+Diamantina&amp;background=1d4f91&amp;color=fff&amp;size=128&amp;format=png&amp;rounded=true&amp;bold=true",Rádio 98 FM Diamantina
 https://player.srvsh.com.br/proxy/7116
+#EXTINF:-1 tvg-id="radio-browser-dfc1a1f4-1726-45b6-bae7-d7374b8c3013" group-title="Rádios - Brasil" tvg-logo="https://ui-avatars.com/api/?name=R%C3%A1dio+98FM&amp;background=1d4f91&amp;color=fff&amp;size=128&amp;format=png&amp;rounded=true&amp;bold=true",Rádio 98FM [Backup - Radio Browser]
+https://playerservices.streamtheworld.com/api/livestream-redirect/98FM_CWBAAC_SC
 #EXTINF:-1 tvg-id="radio-browser-a42f5393-7d1c-4334-9b97-fe3e0a4996c2" group-title="Rádios - Brasil" tvg-logo="https://ui-avatars.com/api/?name=R%C3%A1dio+99.5+FM&amp;background=1d4f91&amp;color=fff&amp;size=128&amp;format=png&amp;rounded=true&amp;bold=true",Rádio 99.5 FM
 https://ssl.zoeweb.net/proxy/serradourada?mp=%2Fstream%3Fver%3D285726
 #EXTINF:-1 tvg-id="radio-browser-cc604d6e-ba66-49b9-9c45-b9fdaa9bce55" group-title="Rádios - Brasil" tvg-logo="https://ui-avatars.com/api/?name=R%C3%A1dio+A+Mais+Sertaneja&amp;background=1d4f91&amp;color=fff&amp;size=128&amp;format=png&amp;rounded=true&amp;bold=true",Rádio A Mais Sertaneja
@@ -3610,6 +3636,8 @@ https://stm5.painelcast.com:7570/stream
 https://5a57bda70564a.streamlock.net/alternativa1fmhd/alternativa1fmhd.stream/playlist.m3u8
 #EXTINF:-1 tvg-id="radio-22476f57-1d03-4718-a56e-c3d1f58f2e0f" tvg-logo="https://www.alvoradafm.com.br/favicon.ico" tvg-country="BR" tvg-language="brazilian portuguese" group-title="Rádios - Brasil" radio="true" x-tier="radio" x-codec="AAC+ 96 kbps",Rádio Alvorada
 https://playerservices.streamtheworld.com/api/livestream-redirect/RADIO_ALVORADAAAC.aac
+#EXTINF:-1 tvg-id="radio-c0cfd9d5-823d-4a96-be7f-5dedff5cff2c" tvg-logo="https://www.alvoradafm.com.br/favicon.ico" tvg-country="BR" tvg-language="brazilian portuguese" group-title="Rádios - Brasil" radio="true" x-tier="radio" x-codec="MP3 64 kbps",Rádio Alvorada (MP3) [Backup - Nexonic Rádios Brasil]
+https://playerservices.streamtheworld.com/api/livestream-redirect/RADIO_ALVORADA.mp3
 #EXTINF:-1 tvg-id="radio-browser-443b23c8-213f-4145-a909-f8e760497985" group-title="Rádios - Brasil" tvg-logo="https://cdn.voxapps.app/emissoras/radioalvoradagospel-rt261218162358.png",Rádio Alvorada Gospel
 https://radiosnet.site/stream/radioalvoradagospel
 #EXTINF:-1 tvg-id="radio-browser-6b06dd9c-bd2e-48f1-a4a3-462241b45b1b" group-title="Rádios - Brasil",Rádio Alô FM 96,7 MHz (Juiz de Fora - MG)
@@ -3716,6 +3744,8 @@ https://servidor36.brlogic.com:8446/live
 https://hts02.brascast.com:9890/live
 #EXTINF:-1 tvg-id="radio-d71cb707-6f1c-4ef5-92a4-8deab12b4334" tvg-logo="https://www.meionorte.com/assets/portalmn/boafm-thumb.png" tvg-country="BR" tvg-language="portugues do brasil" group-title="Rádios - Brasil" radio="true" x-tier="radio" x-codec="MP3 128 kbps",Rádio Boa fm
 https://webradio.amsolution.com.br/radio/8290/boa
+#EXTINF:-1 tvg-id="radio-9c8d1f36-5266-4027-bedb-11a626cfb7b8" tvg-country="BR" group-title="Rádios - Brasil" radio="true" x-tier="radio" x-codec="MP3 64 kbps",Rádio boa fm [Backup - Nexonic Rádios Brasil]
+http://stream.zeno.fm/svapy9sa7f8uv
 #EXTINF:-1 tvg-id="radio-browser-6e77f600-7e79-4495-962a-3fa4ad886f60" group-title="Rádios - Brasil" tvg-logo="https://ui-avatars.com/api/?name=R%C3%A1dio+Boa+PB&amp;background=1d4f91&amp;color=fff&amp;size=128&amp;format=png&amp;rounded=true&amp;bold=true",Rádio Boa PB
 https://radio01.zas.media/8024/stream
 #EXTINF:-1 tvg-id="radio-browser-03964b9a-a7c3-4bed-a042-7c2cd8694da1" group-title="Rádios - Brasil" tvg-logo="https://ui-avatars.com/api/?name=R%C3%A1dio+Boas+Novas&amp;background=1d4f91&amp;color=fff&amp;size=128&amp;format=png&amp;rounded=true&amp;bold=true",Rádio Boas Novas
@@ -3728,6 +3758,8 @@ https://radiosnet.site/stream/radiobomjesusgospel
 https://radiosnet.site/stream/radiobomsamaritano
 #EXTINF:-1 tvg-id="radio-browser-dccc4010-9c0a-489b-a216-d47df5e4bafd" group-title="Rádios - Brasil" tvg-logo="https://img.radios.com.br/radio/lg/radio10473_1574106832.jpg",Rádio Bom Sucesso 95.5 FM
 http://euroticast5.euroti.com.br:8110/stream
+#EXTINF:-1 tvg-id="radio-browser-b6e92b75-2613-4d3d-b7e2-5b09ca33adb2" group-title="Rádios - Brasil" tvg-logo="https://img.radios.com.br/radio/lg/radio10473_1574106832.jpg",Rádio Bom Sucesso 95.5 FM [Backup - Radio Browser]
+http://euroticast5.euroti.com.br:8110/stream?1771878954178
 #EXTINF:-1 tvg-id="radio-browser-3588140b-0287-4195-a43d-1ad357961e92" group-title="Rádios - Brasil" tvg-logo="https://ui-avatars.com/api/?name=R%C3%A1dio+Bombeiros&amp;background=1d4f91&amp;color=fff&amp;size=128&amp;format=png&amp;rounded=true&amp;bold=true",Rádio Bombeiros
 https://radio2.cbm.df.gov.br/stream.mp3
 #EXTINF:-1 tvg-id="radio-7c218c39-32be-453b-b4c7-7bc1f5303d0a" tvg-logo="https://static2.mytuner.mobi/media/tvos_radios/880/bossa-nova-brazil.6b0145eb.jpg" tvg-country="BR" group-title="Rádios - Brasil" radio="true" x-tier="radio" x-codec="MP3 128 kbps",Rádio Bossa Nova Brazil
@@ -4086,6 +4118,8 @@ http://stream.zeno.fm/mrutsyhkc3quv
 https://player-ne10-radiojornal-caruaru-audio-web.stream.uol.com.br/live/radiojornalcaruaruaudio_lsd.m3u8
 #EXTINF:-1 tvg-id="radio-faca1ae5-f170-4428-a0e7-b8ab6502f6bf" tvg-logo="https://img.radios.com.br/radio/lg/radio13492_1693568264.png" tvg-country="BR" tvg-language="portuguese" group-title="Rádios - Brasil" radio="true" x-tier="radio" x-genre="jornalismo" x-codec="AAC+ 96 kbps",Rádio Jornal 91.3 FM
 https://str1.streamhostpg.com.br:8124/stream
+#EXTINF:-1 tvg-id="radio-browser-9c7a386f-8575-4f60-baae-f8c6db926fce" group-title="Rádios - Brasil" tvg-logo="https://img.radios.com.br/radio/lg/radio13492_1693568264.png",Rádio Jornal 91.3 FM [Backup - Radio Browser]
+https://str1.streamhostpg.com.br:8124/stream?1771879202034
 #EXTINF:-1 tvg-id="radio-70d46b47-0f0e-4f37-a14a-310e5a06e23b" tvg-logo="https://img.radios.com.br/radio/lg/radio13488_1558098324.jpg" tvg-country="BR" tvg-language="portuguese" group-title="Rádios - Brasil" radio="true" x-tier="radio" x-genre="jornalismo(all news)" x-codec="UNKNOWN",Rádio Jornal de Recife 90.3 FM
 https://player-ne10-radiojornal-app.stream.uol.com.br/live/radiojornalrecifeapp_lsd.m3u8?vhost=player-ne10-radiojornal-app.stream.uol.com.br
 #EXTINF:-1 tvg-id="radio-browser-f082d62e-bdf3-4351-b6b9-5b8d6e485096" group-title="Rádios - Brasil" tvg-logo="https://t2.gstatic.com/faviconV2?client=SOCIAL&amp;type=FAVICON&amp;fallback_opts=TYPE%2CSIZE%2CURL&amp;url=http%3A%2F%2Fhospedandosites.com.br&amp;size=128",Rádio Jornal Ponto
@@ -4122,6 +4156,8 @@ https://radiosnet.site/stream/radiokerigma
 https://stream.zeno.fm/775uvsss6s8uv
 #EXTINF:-1 tvg-id="radio-browser-722f6b0d-0bdd-42d7-9c85-61fa474f6e0d" group-title="Rádios - Brasil" tvg-logo="https://imgur.com/a/qnBM0Ft",Rádio Lance Oficial
 https://stm23.xcast.com.br:9952/stream
+#EXTINF:-1 tvg-id="radio-browser-4e6f61d0-7b3b-4545-a46d-cc6b49df8cd9" group-title="Rádios - Brasil" tvg-logo="https://imgur.com/a/IysBwp5",Rádio Lance Oficial [Backup - Radio Browser]
+https://166.stm-ip.net:7024/stream
 #EXTINF:-1 tvg-id="radio-browser-f406217b-9b04-4bb3-87ab-d1c95915c122" group-title="Rádios - Brasil" tvg-logo="https://ui-avatars.com/api/?name=R%C3%A1dio+Laser+FM&amp;background=1d4f91&amp;color=fff&amp;size=128&amp;format=png&amp;rounded=true&amp;bold=true",Rádio Laser FM
 https://8577.brasilstream.com.br/stream
 #EXTINF:-1 tvg-id="radio-browser-ccf41a41-14f5-4e6e-99ee-7bbcac96a881" group-title="Rádios - Brasil" tvg-logo="https://cdn.voxapps.app/emissoras/radiolatinagospel.png",Rádio Latina Gospel
@@ -4156,6 +4192,8 @@ https://radiosnet.site/stream/radiolivegospel
 https://amigosdawebradio.com.br/listen/r%C3%A1dio_livre_som/radio.aac
 #EXTINF:-1 tvg-id="radio-browser-670827c3-b66b-4d60-a4ea-5d4b993e79a0" group-title="Rádios - Brasil" tvg-logo="https://drive.google.com/file/d/1vJBm39Y18sZmMro8hVT4Trd5hue9ud0P/view?usp=drive_link",Rádio Local SIVB
 https://s19.maxcast.com.br:8966/live
+#EXTINF:-1 tvg-id="radio-browser-3cc0b126-effc-4bfb-810e-785859101e46" group-title="Rádios - Brasil" tvg-logo="https://photos.google.com/photo/AF1QipP2sppegbHtDlDPg_3_CfiSDWQRSNWJrsZ4hHN0",Rádio Local SIVB [Backup - Radio Browser]
+https://fpsnew1.listen2myradio.com:2199/listen.php?ip=82.145.63.6&port=4825&type=s1
 #EXTINF:-1 tvg-id="radio-browser-2df8b8fd-5751-4d6d-b323-85120c4a2c12" group-title="Rádios - Brasil" tvg-logo="https://ui-avatars.com/api/?name=R%C3%A1dio+Logos&amp;background=1d4f91&amp;color=fff&amp;size=128&amp;format=png&amp;rounded=true&amp;bold=true",Rádio Logos
 https://player.voxhd.com.br/proxy/7964
 #EXTINF:-1 tvg-id="radio-browser-c48f52b9-64d7-440e-806f-0048cce81d29" group-title="Rádios - Brasil" tvg-logo="https://ui-avatars.com/api/?name=R%C3%A1dio+Louvor+e+Adora%C3%A7%C3%A3o&amp;background=1d4f91&amp;color=fff&amp;size=128&amp;format=png&amp;rounded=true&amp;bold=true",Rádio Louvor e Adoração
@@ -4508,6 +4546,8 @@ https://radiosnet.site/stream/radiopracuubagospel
 https://radiosnet.site/stream/radiopregacaoavivada
 #EXTINF:-1 tvg-id="radio-browser-72225571-2ade-4464-8dd8-22e75db1a4ac" group-title="Rádios - Brasil" tvg-logo="https://cdn-profiles.tunein.com/s362095/images/logog.png",Rádio Pregação Pentecostal
 https://radiosnet.site/stream/radioevangelhopleno
+#EXTINF:-1 tvg-id="radio-browser-56271dd6-edfb-4d08-a5db-faff45bb6910" group-title="Rádios - Brasil" tvg-logo="https://cdn-profiles.tunein.com/s362095/images/logog.png",Rádio Pregação Pentecostal [Backup - Radio Browser]
+https://radiosnet.site/stream/radiobaiaogospel
 #EXTINF:-1 tvg-id="radio-browser-123f8cba-a78d-4366-b9ae-4c8dfd83c2cd" group-title="Rádios - Brasil" tvg-logo="https://img.radios.com.br/radio/lg/radio36252_1586963115.jpg",Rádio Profecia Expresso
 https://stm14.xcast.com.br:10110/;?1771935594982
 #EXTINF:-1 tvg-id="radio-browser-908e5648-3381-4cef-9e76-a94f64a52dad" group-title="Rádios - Brasil" tvg-logo="https://cdn.voxapps.app/emissoras/radioperolagospel.png",Rádio Pérola Gospel
@@ -4596,6 +4636,42 @@ https://s27.maxcast.com.br:8103/live
 http://srv1.braudio.com.br:7008/stream
 #EXTINF:-1 tvg-id="radio-browser-7c184bd6-2563-4df3-b3eb-cac90231b13b" group-title="Rádios - Brasil",Rádio T
 https://f100.fabricahost.com.br/radiotpontagrossa?f=1796843292N01M9E39HYATGYKY3WW867XA9P3&tid=01M9E39HYAEXER9QS90DWHGKV2
+#EXTINF:-1 tvg-id="radio-browser-235647bb-6652-4650-ba48-81011e94a3aa" group-title="Rádios - Brasil",Rádio T (Curitiba - PR) [Backup - Radio Browser]
+https://f100.fabricahost.com.br/radiotcuritiba?f=1796847179N01M9E705PN8R05FSX5M8VSGBRG&tid=01M9E705PNY5KVX4AQ8WB8V8QQ
+#EXTINF:-1 tvg-id="radio-browser-5b04773c-4103-47ee-baf2-8ad8208a370d" group-title="Rádios - Brasil" tvg-logo="https://i.postimg.cc/RZS816rb/Logo-T-2.jpg",Rádio T Fm (Andirá - PR) [Backup - Radio Browser]
+https://f100.fabricahost.com.br/radiotandira?f=1796855111N01M9EEJ7T299WJ9RXWVBDA93XP&tid=01M9EEJ7T2KGBZ16Z8MTDGB9V3
+#EXTINF:-1 tvg-id="radio-browser-927f2a3b-a9d2-4752-92aa-1f8937f5c994" group-title="Rádios - Brasil" tvg-logo="https://i.postimg.cc/RZS816rb/Logo-T-2.jpg",Rádio T Fm (Brasilândia do Sul - PR) [Backup - Radio Browser]
+https://f100.fabricahost.com.br/radiotbrasilandia?f=1796855322N01M9EERNZFMPHHVNFZFH39QCG0&tid=01M9EERNZG638H9XX693GJTT5G
+#EXTINF:-1 tvg-id="radio-browser-a39082e4-e36a-43e1-94fc-8a6c4783947e" group-title="Rádios - Brasil" tvg-logo="https://i.postimg.cc/RZS816rb/Logo-T-2.jpg",Rádio T Fm (Campo Mourão - PR) [Backup - Radio Browser]
+https://ice.fabricahost.com.br/radiotcampomourao
+#EXTINF:-1 tvg-id="radio-browser-fe158d3a-24a5-40ff-9ba5-afb2698a37c7" group-title="Rádios - Brasil" tvg-logo="https://i.postimg.cc/RZS816rb/Logo-T-2.jpg",Rádio T Fm (Campo Mourão - PR) [Backup - Radio Browser]
+https://f100.fabricahost.com.br/radiotcampomourao?f=1796855432N01M9EEW11G85C7VVJ86Y75RV0X&tid=01M9EEW11G2N7QFBC0Z37S7PH0
+#EXTINF:-1 tvg-id="radio-browser-5ba832da-2bd7-4579-9a0e-0707e2d2fc55" group-title="Rádios - Brasil" tvg-logo="https://i.postimg.cc/RZS816rb/Logo-T-2.jpg",Rádio T Fm (Cascavel - PR) [Backup - Radio Browser]
+https://f100.fabricahost.com.br/radiotcascavel?f=1796854124N01M9EDM47QNDQZDCM0W48NB7PY&tid=01M9EDM47Q28JW8GB18T3KZJ3F
+#EXTINF:-1 tvg-id="radio-browser-f9095ccd-be86-4c07-ad49-b238508aa982" group-title="Rádios - Brasil" tvg-logo="https://i.postimg.cc/RZS816rb/Logo-T-2.jpg",Rádio T Fm (Curitiba - PR) [Backup - Radio Browser]
+https://f108.fabricahost.com.br/radiotcuritiba?f=1796853414N01M9ECYF241KMVQP7TJ5J79ARA&tid=01M9ECYF24F77014EJPFVAAEE0
+#EXTINF:-1 tvg-id="radio-browser-2e1af6fc-8ff5-45e4-b798-a7c26f10f7b3" group-title="Rádios - Brasil" tvg-logo="https://i.postimg.cc/RZS816rb/Logo-T-2.jpg",Rádio T Fm (Curitiba - PR) [Backup - Radio Browser]
+https://s1.mediacp.com.br:20120/stream
+#EXTINF:-1 tvg-id="radio-browser-4980f5a5-a3de-4814-9367-68abd260e142" group-title="Rádios - Brasil" tvg-logo="https://i.postimg.cc/RZS816rb/Logo-T-2.jpg",Rádio T Fm (Faxinal - PR) [Backup - Radio Browser]
+https://ice.fabricahost.com.br/radiotfaxinal
+#EXTINF:-1 tvg-id="radio-browser-75da56f2-a788-4351-b254-a2aa81adaa94" group-title="Rádios - Brasil" tvg-logo="https://i.postimg.cc/RZS816rb/Logo-T-2.jpg",Rádio T Fm (Guarapuava - PR) [Backup - Radio Browser]
+https://f108.fabricahost.com.br/radiotguarapuava?f=1796854470N01M9EDYP1V6C8BEE05A0W0YNNM&tid=01M9EDYP1VGRQQ1FZ633FXC2RG
+#EXTINF:-1 tvg-id="radio-browser-0926e229-2116-4b30-8d21-3bfb20b60cae" group-title="Rádios - Brasil" tvg-logo="https://i.postimg.cc/RZS816rb/Logo-T-2.jpg",Rádio T Fm (Ibaiti - PR) [Backup - Radio Browser]
+https://ice.fabricahost.com.br/radiotibaiti
+#EXTINF:-1 tvg-id="radio-browser-2b42f48c-665f-4592-82e2-9e4ccb6b9542" group-title="Rádios - Brasil" tvg-logo="https://i.postimg.cc/RZS816rb/Logo-T-2.jpg",Rádio T Fm (Londrina - PR) [Backup - Radio Browser]
+https://f100.fabricahost.com.br/radiotlondrina?f=1796854388N01M9EDW5W3V46TKBK8AQF5R7R0&tid=01M9EDW5W3THJH7WD39H73SAEM
+#EXTINF:-1 tvg-id="radio-browser-fd988fca-726f-4d85-96d3-7f94c081b055" group-title="Rádios - Brasil" tvg-logo="https://i.postimg.cc/RZS816rb/Logo-T-2.jpg",Rádio T Fm (Mamborê - PR) [Backup - Radio Browser]
+https://ice.fabricahost.com.br/radiotmambore
+#EXTINF:-1 tvg-id="radio-browser-15628339-6c27-4799-b7e7-5f6190b52e0c" group-title="Rádios - Brasil" tvg-logo="https://i.postimg.cc/RZS816rb/Logo-T-2.jpg",Rádio T Fm (Maringá - PR) [Backup - Radio Browser]
+https://s1.mediacp.com.br:8002/stream
+#EXTINF:-1 tvg-id="radio-browser-b545f021-7b8b-43db-b4de-d8f994b4515b" group-title="Rádios - Brasil" tvg-logo="https://i.postimg.cc/RZS816rb/Logo-T-2.jpg",Rádio T Fm (Matinhos - PR) [Backup - Radio Browser]
+https://ice.fabricahost.com.br/radiotmatinhos
+#EXTINF:-1 tvg-id="radio-browser-9cf8121a-2905-4072-be84-50cc3d8fa872" group-title="Rádios - Brasil" tvg-logo="https://i.postimg.cc/RZS816rb/Logo-T-2.jpg",Rádio T Fm (Paranacity - PR) [Backup - Radio Browser]
+https://ice.fabricahost.com.br/radiotparanacity
+#EXTINF:-1 tvg-id="radio-browser-c4e7a419-74e6-4594-8e0a-63b3346d267a" group-title="Rádios - Brasil" tvg-logo="https://i.postimg.cc/RZS816rb/Logo-T-2.jpg",Rádio T Fm (Ponta Grossa - PR) [Backup - Radio Browser]
+https://f108.fabricahost.com.br/radiotpontagrossa?f=1796850924N01M9EAJF6RTPQBE40YB1VTE88Z&tid=01M9EAJF6R2B0FDSVFR37TRVAN
+#EXTINF:-1 tvg-id="radio-browser-6136e10e-46cb-418c-8c66-d887c0a9f5fa" group-title="Rádios - Brasil" tvg-logo="https://i.postimg.cc/RZS816rb/Logo-T-2.jpg",Rádio T Fm (Ponta Grossa - PR) [Backup - Radio Browser]
+https://ice.fabricahost.com.br/radiotpontagrossa
 #EXTINF:-1 tvg-id="radio-browser-6be95f9b-8bb7-4181-88ae-2d90292b017e" group-title="Rádios - Brasil" tvg-logo="https://i.postimg.cc/RZS816rb/Logo-T-2.jpg",Rádio T Fm (Telêmaco Borba - PR
 https://f108.fabricahost.com.br/radiottelemacoborba?f=1796851441N01M9EB28370ZYFH93NDYS8B4HW&tid=01M9EB28372G5N8SEGG48BKW40
 #EXTINF:-1 tvg-id="radio-browser-a6ce4b63-646d-45af-9240-9f1f23d11cdc" group-title="Rádios - Brasil" tvg-logo="https://i.postimg.cc/RZS816rb/Logo-T-2.jpg",Rádio T Fm (Wenceslau Braz - PR)
@@ -4612,6 +4688,8 @@ https://player.srvsh.com.br/proxy/7114
 https://radiosnet.site/stream/radiotapajosgospel
 #EXTINF:-1 tvg-id="radio-browser-0e7df595-bdfe-4361-8c8b-5f6142613b57" group-title="Rádios - Brasil" tvg-logo="https://radiotatuapefm.bolt.host/logo_site_radio_tatuape_fm_.png",Rádio Tatuapé FM
 https://muse-ubuntu-24-04-pc-q35-ich9-2009.tail271564.ts.net/tatuape.mp3
+#EXTINF:-1 tvg-id="radio-browser-790ece8e-f37f-473b-aad7-fc41906212c4" group-title="Rádios - Brasil",Rádio Tatuapé FM [Backup - Radio Browser]
+https://radio-tatuape-fm-stream.vercel.app/stream.mp3
 #EXTINF:-1 tvg-id="radio-browser-a09537a9-09d6-4897-bcd3-9f783646bc4f" group-title="Rádios - Brasil" tvg-logo="https://img.radios.com.br/radio/lg/radio205342_1662632414.png",Rádio Teomidia
 https://usa3.fastcast4u.com/proxy/teomidiaradio?mp=/1
 #EXTINF:-1 tvg-id="radio-browser-962ef199-0601-11e8-ae97-52543be04c81" group-title="Rádios - Brasil" tvg-logo="http://portalgrpcom.com.br/cgi-sys/images/favicons/favicon-128.png",Rádio Teresópolis Rio de Janeiro
@@ -4722,6 +4800,8 @@ https://8741.brasilstream.com.br/stream
 https://servidor32-4.brlogic.com:8480/live?source=site
 #EXTINF:-1 tvg-id="radio-browser-263849a5-497e-4259-81a6-410cc1c74520" group-title="Rádios - Brasil" tvg-logo="https://ui-avatars.com/api/?name=R%C3%A1dio+Vida+Web&amp;background=1d4f91&amp;color=fff&amp;size=128&amp;format=png&amp;rounded=true&amp;bold=true",Rádio Vida Web
 https://srv1.braudio.com.br/sc/7074
+#EXTINF:-1 tvg-id="radio-browser-1ff111cc-4330-414c-a4d1-31d85a0746eb" group-title="Rádios - Brasil",Rádio Videira - FM 102.9 [Backup - Radio Browser]
+https://5a2b083e9f360.streamlock.net/trasvideira/trasvideira.stream/chunklist_w1032255440.m3u8
 #EXTINF:-1 tvg-id="radio-browser-7503a23c-9855-41a1-887d-3c1ea10c2607" group-title="Rádios - Brasil",Rádio Videira FM 102.9
 https://5a57bda70564a.streamlock.net/videiravideo/videiravideo.sdp/chunklist_w2105992852.m3u8
 #EXTINF:-1 tvg-id="radio-browser-372e4555-def0-4848-bc68-fe567650801b" group-title="Rádios - Brasil",Rádio Videira FM 88.5
@@ -4744,6 +4824,8 @@ https://radiosnet.site/stream/radiovivercomcristo
 https://player.streamproarte.com.br/proxy/7494/stream
 #EXTINF:-1 tvg-id="radio-066a87ef-8a32-4070-a713-182e5125113e" tvg-logo="https://img.radios.com.br/radio/lg/radio297808_1795701725.jpg" tvg-country="BR" tvg-language="portuguese" group-title="Rádios - Brasil" radio="true" x-tier="radio" x-genre="gospel" x-codec="AAC+ 128 kbps",Rádio Voz da Esperança Gospel
 https://stm.painelmegahost.com.br:7002/stream
+#EXTINF:-1 tvg-id="radio-408e9159-a7ce-4711-9ece-a8dd4d5f66ad" tvg-logo="https://img.radios.com.br/radio/lg/radio297808_1795701725.jpg" tvg-country="BR" tvg-language="português (brasil)" group-title="Rádios - Brasil" radio="true" x-tier="radio" x-genre="gospel" x-codec="AAC+ 128 kbps",Rádio Voz da Esperança Gospel [Backup - Nexonic Rádios Brasil]
+https://stm.painelmegahost.com.br:7002/
 #EXTINF:-1 tvg-id="radio-bb48f7f6-a90f-45ae-9d66-4bcfed6a3158" tvg-logo="https://img.radios.com.br/radio/lg/radio38149_1520594394.png" tvg-country="BR" tvg-language="português  brasil" group-title="Rádios - Brasil" radio="true" x-tier="radio" x-genre="gospel" x-codec="AAC+ 64 kbps",Rádio Voz do Povo 104.9 FM
 http://stm8.painelcast.com:7454/stream?1661881380835
 #EXTINF:-1 tvg-id="radio-browser-8dee5a21-d6fb-4eba-89a1-78e97d71b1d9" group-title="Rádios - Brasil" tvg-logo="https://ui-avatars.com/api/?name=R%C3%A1dio+Voz+FM&amp;background=1d4f91&amp;color=fff&amp;size=128&amp;format=png&amp;rounded=true&amp;bold=true",Rádio Voz FM
@@ -4766,6 +4848,8 @@ https://r6.ciclano.io/proxy/mimevfel/stream/?type=http&nocache=%2Fproxy%2Fmimevf
 https://stream.zeno.fm/96s2sckgewzuv
 #EXTINF:-1 tvg-id="radio-browser-20250ad0-cb0f-43db-a620-5050f494d979" group-title="Rádios - Brasil" tvg-logo="https://ui-avatars.com/api/?name=R%C3%A1dio+Web+Novata&amp;background=1d4f91&amp;color=fff&amp;size=128&amp;format=png&amp;rounded=true&amp;bold=true",Rádio Web Novata
 https://stream.zeno.fm/gkrtfe6za0hvv
+#EXTINF:-1 tvg-id="radio-browser-4fd16b48-c059-48c9-9460-661e89b515b3" group-title="Rádios - Brasil" tvg-logo="https://www.google.com/url?sa=i&amp;url=https%3A%2F%2Fwww.radios.com.br%2Faovivo%2Fradio-wording%2F279837&amp;psig=AOvVaw3eo8KG-bTGwSEd0RPGv0Ou&amp;ust=1769005823855000&amp;source=images&amp;cd=vfe&amp;opi=89978449&amp;ved=0CBoQ3YkBahcKEwi42PmsqpqSAxUAAAAAHQAAAAAQBA",Rádio Wording  76.3 FM [Backup - Radio Browser]
+http://radio02.zas.media:8156/stream
 #EXTINF:-1 tvg-id="radio-9f881211-dde0-4edb-a4ea-a3e4daa7d172" tvg-country="BR" group-title="Rádios - Brasil" radio="true" x-tier="radio" x-codec="AAC+ 130 kbps",Rádio Wording 76,3 FM
 https://radio02.zas.media/proxy/wordday/stream
 #EXTINF:-1 tvg-id="radio-browser-7152317d-bf6a-4be9-a7a7-9e8c57a89c45" group-title="Rádios - Brasil" tvg-logo="https://terrapreta.org.br/radioxibe/",Rádio Xibé
@@ -4940,6 +5024,8 @@ https://stream.zeno.fm/vlcraijc6yiuv
 https://8018.brasilstream.com.br/stream
 #EXTINF:-1 tvg-id="radio-52994d67-31ea-448f-b6bc-7eaeb6a3504b" tvg-country="BR" tvg-language="portuguese" group-title="Rádios - Brasil" radio="true" x-tier="radio" x-genre="news,sports" x-codec="AAC+ 128 kbps",CBN São Paulo
 https://playerservices.streamtheworld.com/api/livestream-redirect/CBN_SPAAC.aac
+#EXTINF:-1 tvg-id="radio-c4335568-5976-4275-8f21-b9bae8adae78" tvg-country="BR" tvg-language="portuguese" group-title="Rádios - Brasil" radio="true" x-tier="radio" x-genre="news,sports" x-codec="AAC+ 128 kbps",CBN São Paulo [Backup - Nexonic Rádios Brasil]
+https://playerservices.streamtheworld.com/api/livestream-redirect/CBN_SPAAC_SC
 #EXTINF:-1 tvg-id="radio-b3a2b935-fa76-4086-9db3-22da3bb1ee9c" tvg-logo="https://static.mytuner.mobi/media/tvos_radios/YjB73sNAHd.png" tvg-country="BR" tvg-language="portuguese" group-title="Rádios - Brasil" radio="true" x-tier="radio" x-genre="news,sports" x-codec="AAC+ 64 kbps",BandNews FM
 https://playerservices.streamtheworld.com/api/livestream-redirect/BANDNEWSFM_SPAAC_SC
 #EXTINF:-1 tvg-id="radio-56363d79-d9d7-40eb-9612-0ff1bcb0346a" tvg-logo="https://img.radios.com.br/radio/lg/radio24477_1579261235.jpg" tvg-country="BR" tvg-language="portuguese" group-title="Rádios - Brasil" radio="true" x-tier="radio" x-genre="news,sports" x-codec="FLV",Rádio BandNews SP 96.9 FM
@@ -5010,6 +5096,8 @@ https://stream-177.zeno.fm/0y8rbwb6bzzuv?zt=eyJhbGciOiJIUzI1NiJ9.eyJzdHJlYW0iOiI
 http://189.2.83.108:8040/tiradentes
 #EXTINF:-1 tvg-id="radio-browser-0d8777d1-9e71-41cf-b728-6c85d4066a7f" group-title="Rádios - Brasil" tvg-logo="https://static.mytuner.mobi/media/tvos_radios/790/transamerica-belo-horizonte.15dd3e62.png",TMC Belo Horizonte
 https://playerservices.streamtheworld.com/api/livestream-redirect/RT_BH.mp3
+#EXTINF:-1 tvg-id="radio-browser-9f71efdf-0c84-4c52-9e2c-48b7d87948f3" group-title="Rádios - Brasil" tvg-logo="https://static.mytuner.mobi/media/tvos_radios/790/transamerica-belo-horizonte.15dd3e62.png",TMC Belo Horizonte [Backup - Radio Browser]
+https://playerservices.streamtheworld.com/api/livestream-redirect/RT_BHAAC.aac
 #EXTINF:-1 tvg-id="radio-browser-35066a3c-c987-4961-ab88-42587b41db13" group-title="Rádios - Brasil" tvg-logo="https://tmc.com.br/wp-content/uploads/2026/03/cropped-logo-tmc-270x270.png",TMC Curitiba 100.3 FM
 https://playerservices.streamtheworld.com/api/livestream-redirect/RT_CWB.mp3
 #EXTINF:-1 tvg-id="radio-2f5d9ff2-c1f8-45bb-a8ad-dee25ee1fbd1" tvg-logo="https://images.zeno.fm/RQQ-rm_hBVweuYXO8CRB9aIPRipzFjkLeQt-lYfTZ5w/rs:fill:152:152/q:75/g:ce:0:0/aHR0cHM6Ly9wcm94eS56ZW5vLmZtL2NvbnRlbnQvc3RhdGlvbnMvYThiOWI3ZTctZmYyNC00NTZkLWE5OWEtNTZjMGVjYmRlNDJlL2ltYWdlLz91PTE3Nzk5MjI5ODEwMDA" tvg-country="BR" tvg-language="brazilian portuguese" group-title="Rádios - Brasil" radio="true" x-tier="radio" x-genre="rock" x-codec="MP3 128 kbps",TOKA FM
@@ -5342,6 +5430,8 @@ https://player.srvsh.com.br/proxy/8256
 http://ic142561.radioca.st:8136/stream
 #EXTINF:-1 tvg-id="radio-browser-1865a31b-8cc1-4ace-81bc-6ba07f24ca57" group-title="Rádios - Brasil" tvg-logo="https://img.radios.com.br/radio/lg/radio61905_1558962314.jpg",Web Vintage Radio (Segundo Servidor)
 https://servidor29-1.brlogic.com:7060/live
+#EXTINF:-1 tvg-id="radio-browser-21da2b7f-5e81-47eb-bb78-a620dc135215" group-title="Rádios - Brasil" tvg-logo="https://img.radios.com.br/radio/lg/radio61905_1558962314.jpg",Web Vintage Radio [Backup - Radio Browser]
+https://servidor29.brlogic.com:7060/live
 #EXTINF:-1 tvg-id="radio-browser-90d4675e-67c8-11ea-be63-52543be04c81" group-title="Rádios - Brasil" tvg-logo="https://public-rf-upload.minhawebradio.net/2098/mobileicon/f9f8e72d2a71bf699a29336f5a191932x192.png",WEBGIO
 http://servidor34.brlogic.com:8080/live?1583625685800
 #EXTINF:-1 tvg-id="radio-browser-c469b3d3-ec85-4e6b-b04f-3a463b34b170" group-title="Rádios - Brasil" tvg-logo="https://i.pinimg.com/736x/23/65/5b/23655bd26f9047df0b831654859b741f.jpg",WebRadio RedexGospel
@@ -5798,93 +5888,3 @@ http://streaming.procergs.com.br:1935/tve/stve/playlist.m3u8
 https://gpa-vja-samsungtvplus-br.otteravision.com/gpa/vja/vja.m3u8
 #EXTINF:-1 tvg-id="WooHoo.br" tvg-chno="913" tvg-name="WooHoo" tvg-logo="https://i.imgur.com/me622pa.png" tvg-country="BR" tvg-language="por" group-title="Backups" nexus-score="100",WooHoo (576p) [Backup - Nexus Backup]
 http://186.219.52.187/woohoo/index.m3u8
-#EXTINF:-1 tvg-id="radio-browser-4c5238b3-c6ce-48ad-8d6c-85b7cfed20df" group-title="Rádios - Brasil",96 FM Bauru [Backup - Radio Browser]
-https://str.iaradio.com.br/listen/96fmbauru/mp3
-#EXTINF:-1 tvg-id="radio-browser-a4282d30-0f30-4f33-b276-6bb675543b7c" group-title="Rádios - Brasil",antenAZero [Backup - Radio Browser]
-https://servidor26-4.brlogic.com:8006/live
-#EXTINF:-1 tvg-id="radio-browser-c94ac0e8-ec47-4b5b-9e53-1e20872412a4" group-title="Rádios - Brasil" tvg-logo="https://araraazulfm.com.br/wp-content/uploads/2024/09/logo-original.png",Arara azul FM [Backup - Radio Browser]
-https://azura.ez1fm.com/listen/arara_azul/radio.mp3?ver=642094
-#EXTINF:-1 tvg-id="radio-521e0177-f6a0-4207-9ec4-c780befc06a9" tvg-country="BR" tvg-language="brazilian portuguese" group-title="Rádios - Brasil" radio="true" x-tier="radio" x-codec="UNKNOWN 1000 kbps",Atlántida [Backup - Nexonic Rádios Brasil]
-https://1852747t.ha.azioncdn.net/primary/atl_poa.sdp/playlist.m3u8
-#EXTINF:-1 tvg-id="radio-browser-f682b5fe-3d46-4e2f-8c27-fe503d731936" group-title="Rádios - Brasil" tvg-logo="http://atosfm.com.br/wp-content/uploads/daftplug-progressify/pwa-icons/icon-maskable-180x180.png",ATOS FM [Backup - Radio Browser]
-https://s.bul.tec.br:8020/32
-#EXTINF:-1 tvg-id="radio-browser-70e60a97-4bcd-4a62-a461-eee096d23f1e" group-title="Rádios - Brasil" tvg-logo="https://ui-avatars.com/api/?name=Black+Soul+Marques&amp;background=1d4f91&amp;color=fff&amp;size=128&amp;format=png&amp;rounded=true&amp;bold=true",Black Soul Marques [Backup - Radio Browser]
-http://streaming12.hstbr.net:8128/live
-#EXTINF:-1 tvg-id="radio-browser-23d39cb6-6341-4576-b532-f303f63669e9" group-title="Rádios - Brasil",Estação Pop [Backup - Radio Browser]
-https://stream1.servidor-at1.cloud/classicfm
-#EXTINF:-1 tvg-id="radio-browser-8836a162-be80-4082-81fc-cf0acb3608da" group-title="Rádios - Brasil",JB.FM [Backup - Radio Browser]
-http://26513.live.streamtheworld.com/JBFMAAC_SC
-#EXTINF:-1 tvg-id="radio-2a92a4fd-3b56-11e8-b74d-52543be04c81" tvg-country="BR" tvg-language="portuguese" group-title="Rádios - Brasil" radio="true" x-tier="radio" x-codec="MP3 128 kbps",Máquina do Tempo (Internacional) [Backup - Nexonic Rádios Brasil]
-http://servidor28.brlogic.com:8212/live
-#EXTINF:-1 tvg-id="radio-6438e07f-708c-4da8-9f58-80ad981b90fe" tvg-logo="https://novabrasilfm.com.br/app/themes/nautilus/public/images/logo-2025.1d8feb.png" tvg-country="BR" group-title="Rádios - Brasil" radio="true" x-tier="radio" x-codec="AAC+ 48 kbps",Nova Brasil FM Salvador [Backup - Nexonic Rádios Brasil]
-https://playerservices.streamtheworld.com/api/livestream-redirect/NOVABRASIL_SSAAAC.aac?dist=cadena-app
-#EXTINF:-1 tvg-id="radio-browser-acd4f498-9174-410e-81ef-a870568f8ed3" group-title="Rádios - Brasil" tvg-logo="https://ui-avatars.com/api/?name=Pop+Rock+Brasil&amp;background=1d4f91&amp;color=fff&amp;size=128&amp;format=png&amp;rounded=true&amp;bold=true",Pop Rock Brasil [Backup - Radio Browser]
-https://stream.zeno.fm/3rdwqmk9y5quv
-#EXTINF:-1 tvg-id="radio-browser-e8ebf9ab-005b-4769-9c44-97f7e9b2af5a" group-title="Rádios - Brasil" tvg-logo="https://ui-avatars.com/api/?name=Rede+Gospel&amp;background=1d4f91&amp;color=fff&amp;size=128&amp;format=png&amp;rounded=true&amp;bold=true",Rede Gospel [Backup - Radio Browser]
-https://stm5.srvvox.com.br:7236/stream
-#EXTINF:-1 tvg-id="radio-browser-dfc1a1f4-1726-45b6-bae7-d7374b8c3013" group-title="Rádios - Brasil" tvg-logo="https://ui-avatars.com/api/?name=R%C3%A1dio+98FM&amp;background=1d4f91&amp;color=fff&amp;size=128&amp;format=png&amp;rounded=true&amp;bold=true",Rádio 98FM [Backup - Radio Browser]
-https://playerservices.streamtheworld.com/api/livestream-redirect/98FM_CWBAAC_SC
-#EXTINF:-1 tvg-id="radio-c0cfd9d5-823d-4a96-be7f-5dedff5cff2c" tvg-logo="https://www.alvoradafm.com.br/favicon.ico" tvg-country="BR" tvg-language="brazilian portuguese" group-title="Rádios - Brasil" radio="true" x-tier="radio" x-codec="MP3 64 kbps",Rádio Alvorada (MP3) [Backup - Nexonic Rádios Brasil]
-https://playerservices.streamtheworld.com/api/livestream-redirect/RADIO_ALVORADA.mp3
-#EXTINF:-1 tvg-id="radio-9c8d1f36-5266-4027-bedb-11a626cfb7b8" tvg-country="BR" group-title="Rádios - Brasil" radio="true" x-tier="radio" x-codec="MP3 64 kbps",Rádio boa fm [Backup - Nexonic Rádios Brasil]
-http://stream.zeno.fm/svapy9sa7f8uv
-#EXTINF:-1 tvg-id="radio-browser-b6e92b75-2613-4d3d-b7e2-5b09ca33adb2" group-title="Rádios - Brasil" tvg-logo="https://img.radios.com.br/radio/lg/radio10473_1574106832.jpg",Rádio Bom Sucesso 95.5 FM [Backup - Radio Browser]
-http://euroticast5.euroti.com.br:8110/stream?1771878954178
-#EXTINF:-1 tvg-id="radio-browser-9c7a386f-8575-4f60-baae-f8c6db926fce" group-title="Rádios - Brasil" tvg-logo="https://img.radios.com.br/radio/lg/radio13492_1693568264.png",Rádio Jornal 91.3 FM [Backup - Radio Browser]
-https://str1.streamhostpg.com.br:8124/stream?1771879202034
-#EXTINF:-1 tvg-id="radio-browser-4e6f61d0-7b3b-4545-a46d-cc6b49df8cd9" group-title="Rádios - Brasil" tvg-logo="https://imgur.com/a/IysBwp5",Rádio Lance Oficial [Backup - Radio Browser]
-https://166.stm-ip.net:7024/stream
-#EXTINF:-1 tvg-id="radio-browser-3cc0b126-effc-4bfb-810e-785859101e46" group-title="Rádios - Brasil" tvg-logo="https://photos.google.com/photo/AF1QipP2sppegbHtDlDPg_3_CfiSDWQRSNWJrsZ4hHN0",Rádio Local SIVB [Backup - Radio Browser]
-https://fpsnew1.listen2myradio.com:2199/listen.php?ip=82.145.63.6&port=4825&type=s1
-#EXTINF:-1 tvg-id="radio-browser-56271dd6-edfb-4d08-a5db-faff45bb6910" group-title="Rádios - Brasil" tvg-logo="https://cdn-profiles.tunein.com/s362095/images/logog.png",Rádio Pregação Pentecostal [Backup - Radio Browser]
-https://radiosnet.site/stream/radiobaiaogospel
-#EXTINF:-1 tvg-id="radio-browser-235647bb-6652-4650-ba48-81011e94a3aa" group-title="Rádios - Brasil",Rádio T (Curitiba - PR) [Backup - Radio Browser]
-https://f100.fabricahost.com.br/radiotcuritiba?f=1796847179N01M9E705PN8R05FSX5M8VSGBRG&tid=01M9E705PNY5KVX4AQ8WB8V8QQ
-#EXTINF:-1 tvg-id="radio-browser-5b04773c-4103-47ee-baf2-8ad8208a370d" group-title="Rádios - Brasil" tvg-logo="https://i.postimg.cc/RZS816rb/Logo-T-2.jpg",Rádio T Fm (Andirá - PR) [Backup - Radio Browser]
-https://f100.fabricahost.com.br/radiotandira?f=1796855111N01M9EEJ7T299WJ9RXWVBDA93XP&tid=01M9EEJ7T2KGBZ16Z8MTDGB9V3
-#EXTINF:-1 tvg-id="radio-browser-927f2a3b-a9d2-4752-92aa-1f8937f5c994" group-title="Rádios - Brasil" tvg-logo="https://i.postimg.cc/RZS816rb/Logo-T-2.jpg",Rádio T Fm (Brasilândia do Sul - PR) [Backup - Radio Browser]
-https://f100.fabricahost.com.br/radiotbrasilandia?f=1796855322N01M9EERNZFMPHHVNFZFH39QCG0&tid=01M9EERNZG638H9XX693GJTT5G
-#EXTINF:-1 tvg-id="radio-browser-a39082e4-e36a-43e1-94fc-8a6c4783947e" group-title="Rádios - Brasil" tvg-logo="https://i.postimg.cc/RZS816rb/Logo-T-2.jpg",Rádio T Fm (Campo Mourão - PR) [Backup - Radio Browser]
-https://ice.fabricahost.com.br/radiotcampomourao
-#EXTINF:-1 tvg-id="radio-browser-fe158d3a-24a5-40ff-9ba5-afb2698a37c7" group-title="Rádios - Brasil" tvg-logo="https://i.postimg.cc/RZS816rb/Logo-T-2.jpg",Rádio T Fm (Campo Mourão - PR) [Backup - Radio Browser]
-https://f100.fabricahost.com.br/radiotcampomourao?f=1796855432N01M9EEW11G85C7VVJ86Y75RV0X&tid=01M9EEW11G2N7QFBC0Z37S7PH0
-#EXTINF:-1 tvg-id="radio-browser-5ba832da-2bd7-4579-9a0e-0707e2d2fc55" group-title="Rádios - Brasil" tvg-logo="https://i.postimg.cc/RZS816rb/Logo-T-2.jpg",Rádio T Fm (Cascavel - PR) [Backup - Radio Browser]
-https://f100.fabricahost.com.br/radiotcascavel?f=1796854124N01M9EDM47QNDQZDCM0W48NB7PY&tid=01M9EDM47Q28JW8GB18T3KZJ3F
-#EXTINF:-1 tvg-id="radio-browser-f9095ccd-be86-4c07-ad49-b238508aa982" group-title="Rádios - Brasil" tvg-logo="https://i.postimg.cc/RZS816rb/Logo-T-2.jpg",Rádio T Fm (Curitiba - PR) [Backup - Radio Browser]
-https://f108.fabricahost.com.br/radiotcuritiba?f=1796853414N01M9ECYF241KMVQP7TJ5J79ARA&tid=01M9ECYF24F77014EJPFVAAEE0
-#EXTINF:-1 tvg-id="radio-browser-2e1af6fc-8ff5-45e4-b798-a7c26f10f7b3" group-title="Rádios - Brasil" tvg-logo="https://i.postimg.cc/RZS816rb/Logo-T-2.jpg",Rádio T Fm (Curitiba - PR) [Backup - Radio Browser]
-https://s1.mediacp.com.br:20120/stream
-#EXTINF:-1 tvg-id="radio-browser-4980f5a5-a3de-4814-9367-68abd260e142" group-title="Rádios - Brasil" tvg-logo="https://i.postimg.cc/RZS816rb/Logo-T-2.jpg",Rádio T Fm (Faxinal - PR) [Backup - Radio Browser]
-https://ice.fabricahost.com.br/radiotfaxinal
-#EXTINF:-1 tvg-id="radio-browser-75da56f2-a788-4351-b254-a2aa81adaa94" group-title="Rádios - Brasil" tvg-logo="https://i.postimg.cc/RZS816rb/Logo-T-2.jpg",Rádio T Fm (Guarapuava - PR) [Backup - Radio Browser]
-https://f108.fabricahost.com.br/radiotguarapuava?f=1796854470N01M9EDYP1V6C8BEE05A0W0YNNM&tid=01M9EDYP1VGRQQ1FZ633FXC2RG
-#EXTINF:-1 tvg-id="radio-browser-0926e229-2116-4b30-8d21-3bfb20b60cae" group-title="Rádios - Brasil" tvg-logo="https://i.postimg.cc/RZS816rb/Logo-T-2.jpg",Rádio T Fm (Ibaiti - PR) [Backup - Radio Browser]
-https://ice.fabricahost.com.br/radiotibaiti
-#EXTINF:-1 tvg-id="radio-browser-2b42f48c-665f-4592-82e2-9e4ccb6b9542" group-title="Rádios - Brasil" tvg-logo="https://i.postimg.cc/RZS816rb/Logo-T-2.jpg",Rádio T Fm (Londrina - PR) [Backup - Radio Browser]
-https://f100.fabricahost.com.br/radiotlondrina?f=1796854388N01M9EDW5W3V46TKBK8AQF5R7R0&tid=01M9EDW5W3THJH7WD39H73SAEM
-#EXTINF:-1 tvg-id="radio-browser-fd988fca-726f-4d85-96d3-7f94c081b055" group-title="Rádios - Brasil" tvg-logo="https://i.postimg.cc/RZS816rb/Logo-T-2.jpg",Rádio T Fm (Mamborê - PR) [Backup - Radio Browser]
-https://ice.fabricahost.com.br/radiotmambore
-#EXTINF:-1 tvg-id="radio-browser-15628339-6c27-4799-b7e7-5f6190b52e0c" group-title="Rádios - Brasil" tvg-logo="https://i.postimg.cc/RZS816rb/Logo-T-2.jpg",Rádio T Fm (Maringá - PR) [Backup - Radio Browser]
-https://s1.mediacp.com.br:8002/stream
-#EXTINF:-1 tvg-id="radio-browser-b545f021-7b8b-43db-b4de-d8f994b4515b" group-title="Rádios - Brasil" tvg-logo="https://i.postimg.cc/RZS816rb/Logo-T-2.jpg",Rádio T Fm (Matinhos - PR) [Backup - Radio Browser]
-https://ice.fabricahost.com.br/radiotmatinhos
-#EXTINF:-1 tvg-id="radio-browser-9cf8121a-2905-4072-be84-50cc3d8fa872" group-title="Rádios - Brasil" tvg-logo="https://i.postimg.cc/RZS816rb/Logo-T-2.jpg",Rádio T Fm (Paranacity - PR) [Backup - Radio Browser]
-https://ice.fabricahost.com.br/radiotparanacity
-#EXTINF:-1 tvg-id="radio-browser-c4e7a419-74e6-4594-8e0a-63b3346d267a" group-title="Rádios - Brasil" tvg-logo="https://i.postimg.cc/RZS816rb/Logo-T-2.jpg",Rádio T Fm (Ponta Grossa - PR) [Backup - Radio Browser]
-https://f108.fabricahost.com.br/radiotpontagrossa?f=1796850924N01M9EAJF6RTPQBE40YB1VTE88Z&tid=01M9EAJF6R2B0FDSVFR37TRVAN
-#EXTINF:-1 tvg-id="radio-browser-6136e10e-46cb-418c-8c66-d887c0a9f5fa" group-title="Rádios - Brasil" tvg-logo="https://i.postimg.cc/RZS816rb/Logo-T-2.jpg",Rádio T Fm (Ponta Grossa - PR) [Backup - Radio Browser]
-https://ice.fabricahost.com.br/radiotpontagrossa
-#EXTINF:-1 tvg-id="radio-browser-790ece8e-f37f-473b-aad7-fc41906212c4" group-title="Rádios - Brasil",Rádio Tatuapé FM [Backup - Radio Browser]
-https://radio-tatuape-fm-stream.vercel.app/stream.mp3
-#EXTINF:-1 tvg-id="radio-browser-1ff111cc-4330-414c-a4d1-31d85a0746eb" group-title="Rádios - Brasil",Rádio Videira - FM 102.9 [Backup - Radio Browser]
-https://5a2b083e9f360.streamlock.net/trasvideira/trasvideira.stream/chunklist_w1032255440.m3u8
-#EXTINF:-1 tvg-id="radio-408e9159-a7ce-4711-9ece-a8dd4d5f66ad" tvg-logo="https://img.radios.com.br/radio/lg/radio297808_1795701725.jpg" tvg-country="BR" tvg-language="português (brasil)" group-title="Rádios - Brasil" radio="true" x-tier="radio" x-genre="gospel" x-codec="AAC+ 128 kbps",Rádio Voz da Esperança Gospel [Backup - Nexonic Rádios Brasil]
-https://stm.painelmegahost.com.br:7002/
-#EXTINF:-1 tvg-id="radio-browser-4fd16b48-c059-48c9-9460-661e89b515b3" group-title="Rádios - Brasil" tvg-logo="https://www.google.com/url?sa=i&amp;url=https%3A%2F%2Fwww.radios.com.br%2Faovivo%2Fradio-wording%2F279837&amp;psig=AOvVaw3eo8KG-bTGwSEd0RPGv0Ou&amp;ust=1769005823855000&amp;source=images&amp;cd=vfe&amp;opi=89978449&amp;ved=0CBoQ3YkBahcKEwi42PmsqpqSAxUAAAAAHQAAAAAQBA",Rádio Wording  76.3 FM [Backup - Radio Browser]
-http://radio02.zas.media:8156/stream
-#EXTINF:-1 tvg-id="radio-c4335568-5976-4275-8f21-b9bae8adae78" tvg-country="BR" tvg-language="portuguese" group-title="Rádios - Brasil" radio="true" x-tier="radio" x-genre="news,sports" x-codec="AAC+ 128 kbps",CBN São Paulo [Backup - Nexonic Rádios Brasil]
-https://playerservices.streamtheworld.com/api/livestream-redirect/CBN_SPAAC_SC
-#EXTINF:-1 tvg-id="radio-browser-9f71efdf-0c84-4c52-9e2c-48b7d87948f3" group-title="Rádios - Brasil" tvg-logo="https://static.mytuner.mobi/media/tvos_radios/790/transamerica-belo-horizonte.15dd3e62.png",TMC Belo Horizonte [Backup - Radio Browser]
-https://playerservices.streamtheworld.com/api/livestream-redirect/RT_BHAAC.aac
-#EXTINF:-1 tvg-id="radio-browser-21da2b7f-5e81-47eb-bb78-a620dc135215" group-title="Rádios - Brasil" tvg-logo="https://img.radios.com.br/radio/lg/radio61905_1558962314.jpg",Web Vintage Radio [Backup - Radio Browser]
-https://servidor29.brlogic.com:7060/live
