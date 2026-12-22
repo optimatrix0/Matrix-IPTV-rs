@@ -3,7 +3,7 @@
 Playlist M3U comunitária de canais gratuitos e publicamente acessíveis, com foco no Rio Grande do Sul (RS) e complementação por catálogos brasileiros de plataformas FAST.
 
 **Playlist direta (M3U):**  
-https://raw.githubusercontent.com/optimatrix0/npas/main/playlist.m3u
+https://raw.githubusercontent.com/optimatrix0/Matrix-IPTV-rs/main/playlist.m3u
 
 ## Objetivo
 
@@ -39,7 +39,8 @@ O script [scripts/build_playlist.py](scripts/build_playlist.py):
 2. Seleciona as entradas regionais identificáveis nas listas estaduais e municipais e aplica um filtro nominal à playlist Brasil do Free-TV.
 3. Acrescenta os catálogos brasileiros da Pluto TV, Nexonic e Nexus.
 4. Consulta o índice Nexus para localizar fluxos alternativos associados aos canais do catálogo brasileiro.
-5. Remove URLs de transmissão exatamente repetidas e organiza os canais por grupos.
+5. Remove URLs de transmissão exatamente repetidas, padroniza categorias por assunto e reúne os canais em grupos independentes do provedor. Os grupos regionais do RS aparecem como **RS - Regionais**, as categorias nacionais usam o prefixo **Brasil -**, e os fluxos alternativos ficam reunidos em **Backups** no fim da playlist.
+6. Ordena os grupos e os canais alfabeticamente para facilitar a navegação nos players.
 6. Publica o arquivo `playlist.m3u`.
 
 **Atenção aos backups:** um endereço alternativo é apenas uma segunda fonte de transmissão. Ele pode estar indisponível, apontar para uma qualidade diferente ou deixar de funcionar. A presença na playlist não representa teste contínuo de disponibilidade nem garantia de failover automático no player.
@@ -51,7 +52,7 @@ O GitHub Actions executa a montagem:
 - manualmente, pelo acionamento do workflow;
 - em agenda periódica, quatro vezes ao dia (a cada seis horas).
 
-O arquivo M3U é atualizado no próprio repositório quando há mudanças no resultado da geração. Se uma fonte falhar durante uma execução, o gerador tenta novamente até três vezes, registra o aviso no log e continua com as demais fontes disponíveis. Para evitar substituir uma playlist boa por uma geração incompleta, a publicação é interrompida se menos de duas fontes principais fornecerem canais. Antes do commit, o workflow verifica a sintaxe dos scripts e valida o cabeçalho M3U, a estrutura das entradas, as URLs e a ausência de duplicatas.
+O arquivo M3U é atualizado no próprio repositório quando há mudanças no resultado da geração. A organização visual é feita pelos metadados `group-title` do padrão M3U, que permitem aos players separar e filtrar categorias; a aparência final depende do aplicativo utilizado. Se uma fonte falhar durante uma execução, o gerador tenta novamente até três vezes, registra o aviso no log e continua com as demais fontes disponíveis. Para evitar substituir uma playlist boa por uma geração incompleta, a publicação é interrompida se menos de duas fontes principais fornecerem canais. Antes do commit, o workflow verifica a sintaxe dos scripts e valida o cabeçalho M3U, a estrutura das entradas, as URLs e a ausência de duplicatas.
 
 ## Transparência, direitos e base legal
 
