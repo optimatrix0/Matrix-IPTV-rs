@@ -311,55 +311,67 @@ def set_group(meta, group):
 def set_name(meta, name):
     return meta.split(",", 1)[0] + "," + name
 
-def category(record):
-    """Return a stable, player-friendly category independent of provider."""
-    if record.get("mode") == "fast-br":
-        return "Brasil - FAST"
-    if record.get("mode") in ("regional", "regional-filter", "regional-discovery"):
-        return "01 - RS - Regionais"
-    if record.get("mode") == "radio-rs":
-        return "Rádios - RS"
-    if record.get("mode") == "radio-br":
-        return "Rádios - Brasil"
+def categories(record):
+    """Return every applicable Portuguese category for a channel."""
+    mode = record.get("mode")
+    if mode == "fast-br":
+        return ["BR - FAST"]
+    if mode in ("regional", "regional-filter", "regional-discovery"):
+        return ["01 - RS - Regionais"]
+    if mode == "radio-rs":
+        return ["Rádios - RS"]
+    if mode == "radio-br":
+        return ["Rádios - BR"]
     meta = record["meta"]
     name = channel_name(meta).casefold()
-    original = re.search(r'\bgroup-title="([^"]*)"', meta, re.I)
+    original = re.search(r'\\bgroup-title="([^"]*)"', meta, re.I)
     raw = (original.group(1) if original else "").casefold()
     text = raw + " " + name
+    if mode == "experimental" or "experimental" in raw:
+        return ["Experimental"]
     rules = [
-        ("Esportes", r"ge\s*fast|ge\s*tv|sport|futebol|football|soccer"),
+        ("Esportes", r"ge\\s*fast|ge\\s*tv|sport|esporte|futebol|football|soccer|nba|nfl|ufc|olimp|surfe|surf|combate"),
         ("Notícias", r"not[ií]cia|news|jornal|breaking|economia|business|finan|cnn|bbc|jp news|bloomberg"),
-        ("Esportes", r"esporte|sport|futebol|football|soccer|nba|nfl|ufc|olimp|surfe|surf|combate"),
         ("Infantil", r"infantil|kids|crian|baby shark|nick jr|nickelodeon|bob esponja|dora a aventureira|morang"),
         ("Filmes", r"filme|movies|cinema|cine|adrenalina pura|paramount|lionsgate|movie"),
         ("Séries", r"s[eé]rie|series|drama|sitcom|investiga[cç][aã]o|crime|ncis|csi|macgyver|charmed"),
         ("Novelas", r"novela|novelas|novel|telenovela"),
         ("Documentários", r"document[aá]rio|documentary|natureza|nature|animal|hist[oó]ria|history|discovery|science|ci[eê]ncia"),
         ("Música", r"m[uú]sica|music|clipe|clips|mtv|vevo|show"),
-        ("Comédia", r"com[eé]dia|comedy|humor|south park|mr\. bean"),
-        ("Anime e desenhos", r"anime|cartoon|beyblade|naruto|inuyasha|avatar|tartarugas ninja|death note"),
+        ("Comédia", r"com[eé]dia|comedy|humor|south park|mr\\. bean"),
+        ("Animações", r"anime|anima[cç][aã]o|animation|cartoon|desenho|beyblade|naruto|inuyasha|avatar|tartarugas ninja|death note"),
         ("Reality e variedades", r"reality|culin[aá]ria|masterchef|estilo de vida|lifestyle|viagem|travel|fashion"),
         ("Religiosos", r"relig|gospel|cat[oó]lic|evang[eé]lic|fé|faith"),
         ("Educação", r"educa[cç][aã]o|educational|universidade|universit[yá]rio"),
     ]
-    for label, pattern in rules:
-        if re.search(pattern, text, re.I):
-            return "Brasil - " + label
-    raw = re.sub(r"^(pluto|nexonic|nexus)\s*[-:]\s*", "", raw, flags=re.I).strip()
-    if raw.startswith("brasil -"):
-        label = raw[len("brasil -"):].strip().title()
-        return "Brasil - " + (label or "Variedades")
-    if raw:
-        aliases = {"tv brasileira": "Variedades", "brasil": "Variedades",
-                   "entretenimento": "Entretenimento", "variedades": "Variedades"}
-        label = aliases.get(raw, raw[:1].upper() + raw[1:])
-        return "Brasil - " + label
-    return "Brasil - Variedades"
+    labels = [label for label, pattern in rules if re.search(pattern, text, re.I)]
+    if not labels:
+        raw = re.sub(r"^(pluto|nexonic|nexus)\\s*[-:]\\s*", "", raw, flags=re.I).strip()
+        aliases = {
+            "tv brasileira": "Variedades", "brasil": "Variedades",
+            "entretenimento": "Entretenimento", "variedades": "Variedades",
+            "animation": "Animações", "kids": "Infantil", "children": "Infantil",
+            "religion": "Religiosos", "news": "Notícias", "movies": "Filmes",
+            "sports": "Esportes", "music": "Música", "documentary": "Documentários",
+        }
+        if raw.startswith("br -"):
+            labels = [raw[len("br -"):].strip().title() or "Variedades"]
+        elif raw.startswith("brasil -"):
+            labels = [raw[len("brasil -"):].strip().title() or "Variedades"]
+        elif raw:
+            labels = [aliases.get(raw, raw[:1].upper() + raw[1:])]
+        else:
+            labels = ["Variedades"]
+    return list(dict.fromkeys("BR - " + label for label in labels))
 
+
+def category(record):
+    """Backward-compatible primary category helper."""
+    return categories(record)[0]
 
 
 def merge_channel_streams(records):
-    """Keep alternate URLs adjacent under one canonical tvg-id and group-title."""
+    """Keep alternate URLs adjacent and duplicate channels across applicable categories."""
     families = {}
     for record in records:
         identity = key(record)
@@ -380,28 +392,34 @@ def merge_channel_streams(records):
         normalized_name = normalize_text(name)
         if "tvglobosaopaulo" in normalized_id or "tv globo sao paulo" in normalized_name:
             name = "Globo Nacional (TV Globo São Paulo)"
-            group = "01 - RS - Regionais"
+            groups = ["01 - RS - Regionais"]
         elif normalized_id.startswith("redeglobo") or "rede globo" in normalized_name:
             name = "Globo (sinal RBS TV)"
-            group = "01 - RS - Regionais"
+            groups = ["01 - RS - Regionais"]
         else:
-            group = category(primary)
+            groups = categories(primary)
 
-        canonical_meta = set_group(set_name(primary["meta"], name), group)
         seen = set()
+        unique_streams = []
         for record in family:
             url = record["url"].strip()
-            if not url or url.casefold() in seen:
-                continue
-            seen.add(url.casefold())
-            order = (0 if group.startswith(("RS -", "01 - RS -")) else 1 if group.startswith("Brasil -")
-                     else 2 if group == "Rádios - RS" else 3 if group == "Rádios - Brasil" else 4)
-            entries.append({
-                "sort": (order, group.casefold(), name.casefold()),
-                "meta": canonical_meta,
-                "directives": record.get("directives", []),
-                "url": url,
-            })
+            if url and url.casefold() not in seen:
+                seen.add(url.casefold())
+                unique_streams.append(record)
+        for group in groups:
+            canonical_meta = set_group(set_name(primary["meta"], name), group)
+            order = (0 if group.startswith(("RS -", "01 - RS -")) else
+                     1 if group.startswith("BR -") else
+                     2 if group == "Experimental" else
+                     3 if group == "Rádios - RS" else
+                     4 if group == "Rádios - BR" else 5)
+            for record in unique_streams:
+                entries.append({
+                    "sort": (order, group.casefold(), name.casefold()),
+                    "meta": canonical_meta,
+                    "directives": record.get("directives", []),
+                    "url": record["url"].strip(),
+                })
     entries.sort(key=lambda item: item["sort"])
     return entries
 
