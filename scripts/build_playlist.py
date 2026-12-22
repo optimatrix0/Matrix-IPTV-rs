@@ -56,8 +56,14 @@ def clean_name(name):
     return re.sub(r"[^a-z0-9]+", "", name.casefold())
 
 def key(record):
+    # Prefer normalized display names so slightly different tvg-id suffixes
+    # (for example TVERS.br and TVERS.br@SD) still become one channel family.
+    name_key = clean_name(channel_name(record["meta"]))
+    if name_key:
+        return name_key
     cid = channel_id(record["meta"])
-    return cid.casefold() if cid else clean_name(channel_name(record["meta"]))
+    cid = re.sub(r"@(?:SD|HD|FHD|UHD)$", "", cid, flags=re.I)
+    return cid.casefold()
 
 def set_group(meta, group):
     safe = group.replace('"', "'")
