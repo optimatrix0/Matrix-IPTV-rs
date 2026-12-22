@@ -81,6 +81,25 @@ class PlaylistValidationTests(unittest.TestCase):
         }
         self.assertEqual(category(record), "01 - RS - Regionais")
 
+
+    def test_regional_channels_are_first_in_playlist_order(self):
+        records = [
+            {
+                "meta": '#EXTINF:-1 tvg-id="SBT.br",SBT',
+                "url": "https://example.com/sbt.m3u8",
+                "directives": [],
+                "mode": "all",
+            },
+            {
+                "meta": '#EXTINF:-1 tvg-id="TVERS.br",TVE RS',
+                "url": "https://example.com/tve.m3u8",
+                "directives": [],
+                "mode": "regional",
+            },
+        ]
+        merged = merge_channel_streams(records)
+        self.assertIn('group-title="01 - RS - Regionais"', merged[0]["meta"])
+
     def test_backup_streams_share_one_channel_identity_and_group(self):
         records = [
             {
