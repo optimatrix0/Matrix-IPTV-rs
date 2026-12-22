@@ -291,7 +291,7 @@ def set_name(meta, name):
 def category(record):
     """Return a stable, player-friendly category independent of provider."""
     if record.get("mode") in ("regional", "regional-filter", "regional-discovery"):
-        return "RS - Regionais"
+        return "01 - RS - Regionais"
     if record.get("mode") == "radio-rs":
         return "Rádios - RS"
     if record.get("mode") == "radio-br":
@@ -354,10 +354,10 @@ def merge_channel_streams(records):
         normalized_name = normalize_text(name)
         if "tvglobosaopaulo" in normalized_id or "tv globo sao paulo" in normalized_name:
             name = "Globo Nacional (TV Globo São Paulo)"
-            group = "RS - Regionais"
+            group = "01 - RS - Regionais"
         elif normalized_id.startswith("redeglobo") or "rede globo" in normalized_name:
             name = "Globo (sinal RBS TV)"
-            group = "RS - Regionais"
+            group = "01 - RS - Regionais"
         else:
             group = category(primary)
 
