@@ -4,7 +4,9 @@ import unittest
 from pathlib import Path
 
 from scripts.validate_playlist import validate
-from scripts.build_playlist import category, key
+from scripts.build_playlist import (
+    category, key, merge_channel_streams, is_rs_regional,
+)
 
 
 class PlaylistValidationTests(unittest.TestCase):
@@ -59,10 +61,55 @@ class PlaylistValidationTests(unittest.TestCase):
 
     def test_radio_category_is_kept_separate(self):
         record = {
-            "meta": '#EXTINF:-1 group-title="Rádios - Brasil",Rádio Exemplo',
+            "meta": '#EXTINF:-1 tvg-id="radio-abc" group-title="Rádios - Brasil",Rádio Exemplo',
             "mode": "radio-br",
         }
         self.assertEqual(category(record), "Rádios - Brasil")
+
+    def test_city_named_regional_channel_is_detected(self):
+        record = {
+            "meta": '#EXTINF:-1 tvg-id="TVCamaraIjui.br",TV Câmara de Ijuí',
+            "url": "https://example.com/ijui.m3u8",
+        }
+        self.assertTrue(is_rs_regional(record, ["Ijuí", "Redentora"]))
+
+    def test_backup_streams_share_one_channel_identity_and_group(self):
+        records = [
+            {
+                "meta": '#EXTINF:-1 tvg-id="SBT.br@SD" group-title="Brasil - General",SBT (720p)',
+                "url": "https://primary.example/sbt.m3u8",
+                "directives": [],
+                "source": "IPTV-org",
+                "mode": "all",
+            },
+            {
+                "meta": '#EXTINF:-1 tvg-id="SBT.br" group-title="Backups",SBT (1080p) [Backup - Nexus]',
+                "url": "https://backup.example/sbt.m3u8",
+                "directives": [],
+                "source": "Nexus Backup",
+                "mode": "all",
+            },
+        ]
+        merged = merge_channel_streams(records)
+        self.assertEqual(len(merged), 2)
+        self.assertEqual(merged[0]["meta"], merged[1]["meta"])
+        self.assertIn('tvg-id="SBT.br@SD"', merged[0]["meta"])
+        self.assertIn('group-title="Brasil - General"', merged[0]["meta"])
+        self.assertNotIn("Backups", merged[1]["meta"])
+        self.assertNotIn("[Backup", merged[1]["meta"])
+
+    def test_globo_sao_paulo_is_named_clearly(self):
+        record = {
+            "meta": '#EXTINF:-1 tvg-id="TVGloboSaoPaulo.br@SD" group-title="Brasil - Undefined",TV Globo Sao Paulo',
+            "url": "https://example.com/globo.m3u8",
+            "directives": [],
+            "source": "IPTV-org",
+            "mode": "all",
+        }
+        merged = merge_channel_streams([record])
+        self.assertEqual(len(merged), 1)
+        self.assertIn("Globo Nacional (TV Globo São Paulo)", merged[0]["meta"])
+        self.assertIn('group-title="RS - Regionais"', merged[0]["meta"])
 
 
 if __name__ == "__main__":
