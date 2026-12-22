@@ -20,7 +20,7 @@ def validate(path):
         raise ValueError("cabeçalho #EXTM3U ausente")
 
     pending = None
-    urls = set()
+    urls = {}
     count = 0
     radio_count = 0
 
@@ -40,7 +40,9 @@ def validate(path):
             is_radio_group = group.group(1).casefold().startswith("rádios -")
             if is_radio_browser and not is_radio_group:
                 raise ValueError(f"rádio do Radio Browser fora da categoria de rádios na linha {number}")
-            pending = {"line": number, "radio": is_radio_group}
+            name = line.split(",", 1)[1].strip()
+            identity = (channel_id.group(1).casefold() if channel_id and channel_id.group(1) else name.casefold())
+            pending = {"line": number, "radio": is_radio_group, "identity": identity, "group": group.group(1)}
         elif line.startswith("#"):
             # M3U directives such as #EXTVLCOPT are allowed between EXTINF and URL.
             continue
@@ -51,9 +53,13 @@ def validate(path):
             if parsed.scheme not in ("http", "https") or not parsed.netloc:
                 raise ValueError(f"URL inválida na linha {number}")
             normalized = line.casefold()
-            if normalized in urls:
-                raise ValueError(f"URL duplicada na linha {number}")
-            urls.add(normalized)
+            current = pending["identity"]
+            previous = urls.get(normalized)
+            if previous:
+                if previous["identity"] != current or previous["group"] == pending["group"]:
+                    raise ValueError(f"URL duplicada indevidamente na linha {number}")
+            else:
+                urls[normalized] = {"identity": current, "group": pending["group"]}
             count += 1
             if pending["radio"]:
                 radio_count += 1
