@@ -31,7 +31,8 @@ O gerador consulta as seguintes listas públicas:
 | Nexonic — Brasil | Catálogo brasileiro | https://nexonic-technologies.github.io/nexonic-iptv/playlists/countries/br.m3u |
 | Nexus — Brasil | Catálogo brasileiro | https://dearbulut.github.io/iptv/playlists/country/br.m3u |
 | Nexus — índice de fluxos | Pesquisa de fluxos alternativos para canais presentes no catálogo brasileiro | https://dearbulut.github.io/iptv/playlists/index.m3u |
-| Nexonic — rádios do Brasil | Estações de rádio online; as identificadas no RS são separadas das demais | https://nexonic-technologies.github.io/nexonic-iptv/playlists/radio/countries/br.m3u |
+| Nexonic — rádios do Brasil | Fonte principal de estações de rádio; as identificadas no RS são separadas das demais | https://nexonic-technologies.github.io/nexonic-iptv/playlists/radio/countries/br.m3u |
+| Radio Browser — API | Catálogo complementar de rádios brasileiras; usado como fonte secundária e alternativa de transmissão | https://docs.radio-browser.info/ |
 | Pluto TV — EPG | Guia XMLTV para canais Pluto TV do Brasil | https://github.com/matthuisman/i.mjh.nz/raw/master/PlutoTV/br.xml.gz |
 | Nexus — EPG Brasil | Guia XMLTV por país | https://dearbulut.github.io/iptv/epg/br.xml.gz |
 
@@ -44,13 +45,14 @@ O script [scripts/build_playlist.py](scripts/build_playlist.py):
 2. Seleciona as entradas regionais identificáveis nas listas estaduais e municipais e aplica um filtro nominal à playlist Brasil do Free-TV.
 3. Acrescenta os catálogos brasileiros da Pluto TV, Nexonic e Nexus.
 4. Consulta o índice Nexus para localizar fluxos alternativos associados aos canais do catálogo brasileiro.
-5. Obtém a playlist de rádios do Nexonic, separa as estações reconhecidas do RS das demais rádios brasileiras e preserva seus metadados.
-6. Remove URLs de transmissão exatamente repetidas, padroniza categorias por assunto e reúne os itens em grupos: **RS - Regionais**, categorias **Brasil -**, **Rádios - RS**, **Rádios - Brasil** e **Backups**.
-7. Declara os guias XMLTV do Pluto TV e do Nexus nos atributos `url-tvg` e `x-tvg-url` do cabeçalho M3U. O preenchimento do EPG depende de o player reconhecer esses atributos e de o identificador `tvg-id` do canal existir no guia correspondente.
-8. Ordena os grupos e os itens alfabeticamente para facilitar a navegação nos players.
-9. Publica o arquivo `playlist.m3u`.
+5. Obtém a playlist de rádios do Nexonic como catálogo principal de rádio e separa as estações reconhecidas do RS das demais rádios brasileiras.
+6. Consulta a API do Radio Browser por estações brasileiras verificadas. O gerador tenta os espelhos oficiais em sequência; quando um espelho falha, tenta o seguinte. Se todos falharem, mantém as rádios Nexonic e continua a geração normalmente. As estações repetidas do Radio Browser entram como alternativas dentro do grupo de rádio correspondente, sem serem misturadas com os canais de televisão.
+7. Remove URLs de transmissão exatamente repetidas, padroniza categorias por assunto e reúne os itens em grupos: **RS - Regionais**, categorias **Brasil -**, **Rádios - RS**, **Rádios - Brasil** e **Backups**. As alternativas de rádio permanecem nas categorias de rádio, identificadas pelo nome como backup.
+8. Declara os guias XMLTV do Pluto TV e do Nexus nos atributos `url-tvg` e `x-tvg-url` do cabeçalho M3U. O preenchimento do EPG depende de o player reconhecer esses atributos e de o identificador `tvg-id` do canal existir no guia correspondente.
+9. Ordena os grupos e os itens alfabeticamente para facilitar a navegação nos players.
+10. Publica o arquivo `playlist.m3u`.
 
-**Rádios:** a fonte Nexonic publica uma playlist nacional. O filtro regional usa nomes de emissoras e localidades encontrados nos metadados; portanto, é uma seleção automática e pode deixar de reconhecer rádios locais sem identificação clara. Rádios não recebem programação de TV no EPG.
+**Rádios:** o Nexonic é a primeira fonte; o Radio Browser é complementar. A API do Radio Browser é comunitária e gratuita, mas sua própria documentação informa que o serviço pode sofrer indisponibilidades. Por isso, o gerador tenta espelhos diferentes e não depende dela para concluir a playlist. Só entram estações marcadas como funcionando pela verificação do catálogo e com endereço HTTP ou HTTPS. Quando uma estação aparece nas duas fontes, o fluxo Nexonic fica primeiro e o Radio Browser é mantido como alternativa, dentro de **Rádios - RS** ou **Rádios - Brasil**. O filtro regional usa o código estadual, o nome do estado e, como complemento, nomes de emissoras/localidades; metadados incompletos podem fazer alguma rádio gaúcha aparecer no grupo Brasil. Rádios não recebem programação de TV no EPG.
 
 **EPG:** a playlist anuncia dois guias XMLTV externos. Nem todos os canais terão programação, pois isso depende da correspondência entre `tvg-id` e os identificadores presentes nos guias. Os guias são mantidos por terceiros e podem mudar.
 
