@@ -324,13 +324,13 @@ def categories(record):
         return ["Rádios - BR"]
     meta = record["meta"]
     name = channel_name(meta).casefold()
-    original = re.search(r'\\bgroup-title="([^"]*)"', meta, re.I)
+    original = re.search(r'\bgroup-title="([^"]*)"', meta, re.I)
     raw = (original.group(1) if original else "").casefold()
     text = raw + " " + name
     if mode == "experimental" or "experimental" in raw:
         return ["Experimental"]
     rules = [
-        ("Esportes", r"ge\\s*fast|ge\\s*tv|sport|esporte|futebol|football|soccer|nba|nfl|ufc|olimp|surfe|surf|combate"),
+        ("Esportes", r"ge\s*fast|ge\s*tv|sport|esporte|futebol|football|soccer|nba|nfl|ufc|olimp|surfe|surf|combate"),
         ("Notícias", r"not[ií]cia|news|jornal|breaking|economia|business|finan|cnn|bbc|jp news|bloomberg"),
         ("Infantil", r"infantil|kids|crian|baby shark|nick jr|nickelodeon|bob esponja|dora a aventureira|morang"),
         ("Filmes", r"filme|movies|cinema|cine|adrenalina pura|paramount|lionsgate|movie"),
@@ -338,7 +338,7 @@ def categories(record):
         ("Novelas", r"novela|novelas|novel|telenovela"),
         ("Documentários", r"document[aá]rio|documentary|natureza|nature|animal|hist[oó]ria|history|discovery|science|ci[eê]ncia"),
         ("Música", r"m[uú]sica|music|clipe|clips|mtv|vevo|show"),
-        ("Comédia", r"com[eé]dia|comedy|humor|south park|mr\\. bean"),
+        ("Comédia", r"com[eé]dia|comedy|humor|south park|mr\. bean"),
         ("Animações", r"anime|anima[cç][aã]o|animation|cartoon|desenho|beyblade|naruto|inuyasha|avatar|tartarugas ninja|death note"),
         ("Reality e variedades", r"reality|culin[aá]ria|masterchef|estilo de vida|lifestyle|viagem|travel|fashion"),
         ("Religiosos", r"relig|gospel|cat[oó]lic|evang[eé]lic|fé|faith"),
@@ -346,7 +346,7 @@ def categories(record):
     ]
     labels = [label for label, pattern in rules if re.search(pattern, text, re.I)]
     if not labels:
-        raw = re.sub(r"^(pluto|nexonic|nexus)\\s*[-:]\\s*", "", raw, flags=re.I).strip()
+        raw = re.sub(r"^(pluto|nexonic|nexus)\s*[-:]\s*", "", raw, flags=re.I).strip()
         aliases = {
             "tv brasileira": "Variedades", "brasil": "Variedades",
             "entretenimento": "Entretenimento", "variedades": "Variedades",
