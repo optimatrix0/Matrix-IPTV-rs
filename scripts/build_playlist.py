@@ -46,28 +46,50 @@ RS_RADIO = re.compile(
 
 
 def download_radio_browser():
-    """Try independent Radio Browser mirrors with short per-mirror timeouts."""
-    params = urllib.parse.urlencode({
+    """Fetch national and dedicated RS results through independent API mirrors."""
+    common = {
         "countrycode": "BR",
         "hidebroken": "true",
-        "limit": "2000",
         "order": "votes",
         "reverse": "true",
-    })
-    errors = []
-    for host in RADIO_BROWSER_HOSTS:
-        url = f"{host}/json/stations/search?{params}"
+    }
+
+    def request_stations(host, params):
+        url = f"{host}/json/stations/search?{urllib.parse.urlencode(params)}"
         req = urllib.request.Request(
             url,
             headers={"User-Agent": "Matrix-IPTV-RS/1.0 (public radio playlist aggregator)"},
         )
+        with urllib.request.urlopen(req, timeout=20) as response:
+            payload = json.loads(response.read().decode("utf-8"))
+        if not isinstance(payload, list):
+            raise ValueError("resposta JSON inesperada")
+        return payload
+
+    errors = []
+    for host in RADIO_BROWSER_HOSTS:
         try:
-            with urllib.request.urlopen(req, timeout=20) as response:
-                payload = json.loads(response.read().decode("utf-8"))
-            if not isinstance(payload, list) or not payload:
-                raise ValueError("resposta JSON vazia ou inesperada")
-            print(f"Radio Browser ({host}): {len(payload)} registros recebidos")
-            return payload
+            national = request_stations(host, {**common, "limit": "2000"})
+            if not national:
+                raise ValueError("catálogo nacional vazio")
+            regional = []
+            try:
+                regional = request_stations(
+                    host, {**common, "state": "Rio Grande do Sul", "limit": "1000"}
+                )
+            except Exception as exc:
+                print(f"AVISO: consulta específica do RS falhou em {host}: {exc}", file=sys.stderr)
+
+            merged = {}
+            for station in national + regional:
+                identity = station.get("stationuuid") or station.get("url_resolved") or station.get("url")
+                if identity:
+                    merged.setdefault(identity, station)
+            print(
+                f"Radio Browser ({host}): {len(national)} nacionais + "
+                f"{len(regional)} resultados específicos do RS; {len(merged)} únicos"
+            )
+            return list(merged.values())
         except Exception as exc:
             errors.append(f"{host}: {exc}")
             print(f"AVISO: Radio Browser indisponível em {host}: {exc}", file=sys.stderr)
