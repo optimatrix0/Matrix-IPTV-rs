@@ -180,11 +180,12 @@ def key(record):
     # Prefer normalized display names so slightly different tvg-id suffixes
     # (for example TVERS.br and TVERS.br@SD) still become one channel family.
     name_key = clean_name(channel_name(record["meta"]))
+    namespace = "radio:" if record.get("mode") in ("radio-rs", "radio-br") else ""
     if name_key:
-        return name_key
+        return namespace + name_key
     cid = channel_id(record["meta"])
     cid = re.sub(r"@(?:SD|HD|FHD|UHD)$", "", cid, flags=re.I)
-    return cid.casefold()
+    return namespace + cid.casefold()
 
 def set_group(meta, group):
     safe = group.replace('"', "'")
