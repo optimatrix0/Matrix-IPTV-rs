@@ -94,7 +94,7 @@ class PlaylistValidationTests(unittest.TestCase):
         self.assertEqual(len(merged), 2)
         self.assertEqual(merged[0]["meta"], merged[1]["meta"])
         self.assertIn('tvg-id="SBT.br@SD"', merged[0]["meta"])
-        self.assertIn('group-title="Brasil - General"', merged[0]["meta"])
+        self.assertIn('group-title="Brasil - general"', merged[0]["meta"])
         self.assertNotIn("Backups", merged[1]["meta"])
         self.assertNotIn("[Backup", merged[1]["meta"])
 
