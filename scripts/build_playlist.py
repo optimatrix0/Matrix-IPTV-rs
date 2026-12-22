@@ -103,7 +103,7 @@ def category(record):
         ("Novelas", r"novela|novelas|novel|telenovela"),
         ("Documentários", r"document[aá]rio|documentary|natureza|nature|animal|hist[oó]ria|history|discovery|science|ci[eê]ncia"),
         ("Música", r"m[uú]sica|music|clipe|clips|mtv|vevo|show"),
-        ("Comédia", r"com[eé]dia|comedy|humor|south park|mr\\. bean"),
+        ("Comédia", r"com[eé]dia|comedy|humor|south park|mr\. bean"),
         ("Anime e desenhos", r"anime|cartoon|beyblade|naruto|inuyasha|avatar|tartarugas ninja|death note"),
         ("Reality e variedades", r"reality|culin[aá]ria|masterchef|estilo de vida|lifestyle|viagem|travel|fashion"),
         ("Religiosos", r"relig|gospel|cat[oó]lic|evang[eé]lic|fé|faith"),
@@ -112,7 +112,7 @@ def category(record):
     for label, pattern in rules:
         if re.search(pattern, text, re.I):
             return "Brasil - " + label
-    raw = re.sub(r"^(pluto|nexonic|nexus)\\s*[-:]\\s*", "", raw, flags=re.I).strip()
+    raw = re.sub(r"^(pluto|nexonic|nexus)\s*[-:]\s*", "", raw, flags=re.I).strip()
     if raw:
         aliases = {"tv brasileira": "Variedades", "brasil": "Variedades",
                    "entretenimento": "Entretenimento", "variedades": "Variedades"}
