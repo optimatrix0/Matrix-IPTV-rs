@@ -368,7 +368,7 @@ def merge_channel_streams(records):
             if not url or url.casefold() in seen:
                 continue
             seen.add(url.casefold())
-            order = (0 if group.startswith("RS -") else 1 if group.startswith("Brasil -")
+            order = (0 if group.startswith(("RS -", "01 - RS -")) else 1 if group.startswith("Brasil -")
                      else 2 if group == "Rádios - RS" else 3 if group == "Rádios - Brasil" else 4)
             entries.append({
                 "sort": (order, group.casefold(), name.casefold()),
