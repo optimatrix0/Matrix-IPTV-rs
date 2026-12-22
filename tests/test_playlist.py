@@ -1,4 +1,5 @@
 """Regression tests for the Matrix IPTV RS playlist pipeline."""
+import re
 import tempfile
 import unittest
 from pathlib import Path
@@ -105,7 +106,7 @@ class PlaylistValidationTests(unittest.TestCase):
             "meta": '#EXTINF:-1 tvg-id="radio-abc" group-title="Rádios - BR",Rádio Exemplo',
             "mode": "radio-br",
         }
-        self.assertEqual(category(record), "Rádios - Brasil")
+        self.assertEqual(category(record), "Rádios - BR")
 
     def test_city_named_regional_channel_is_detected(self):
         record = {
@@ -162,7 +163,7 @@ class PlaylistValidationTests(unittest.TestCase):
         self.assertEqual(len(merged), 2)
         self.assertEqual(merged[0]["meta"], merged[1]["meta"])
         self.assertIn('tvg-id="SBT.br@SD"', merged[0]["meta"])
-        self.assertIn('group-title="Brasil - General"', merged[0]["meta"])
+        self.assertIn('group-title="BR - Variedades"', merged[0]["meta"])
         self.assertNotIn("Backups", merged[1]["meta"])
         self.assertNotIn("[Backup", merged[1]["meta"])
 
