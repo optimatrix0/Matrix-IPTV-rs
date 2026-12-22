@@ -30,10 +30,10 @@ def validate(path):
                 raise ValueError(f"entrada sem URL antes da linha {number}")
             if "," not in line:
                 raise ValueError(f"#EXTINF sem nome na linha {number}")
-            group = re.search(r'\\bgroup-title="([^"]+)"', line, re.I)
+            group = re.search(r'\bgroup-title="([^"]+)"', line, re.I)
             if not group:
                 raise ValueError(f"entrada sem group-title na linha {number}")
-            channel_id = re.search(r'\\btvg-id="([^"]*)"', line, re.I)
+            channel_id = re.search(r'\btvg-id="([^"]*)"', line, re.I)
             is_radio_browser = bool(
                 channel_id and channel_id.group(1).casefold().startswith("radio-browser-")
             )
