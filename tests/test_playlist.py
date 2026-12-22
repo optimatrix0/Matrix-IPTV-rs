@@ -69,7 +69,27 @@ class PlaylistValidationTests(unittest.TestCase):
             "meta": '#EXTINF:-1 tvg-id="runtime-4676",Runtime Ação',
             "mode": "fast-br",
         }
-        self.assertEqual(category(record), "Brasil - FAST")
+        self.assertEqual(category(record), "BR - FAST")
+
+    def test_gospel_cartoon_is_in_animation_and_religious_categories(self):
+        record = {
+            "meta": '#EXTINF:-1 tvg-id="GospelCartoon.br@SD",Gospel Cartoon',
+            "url": "https://example.com/gospel.m3u8",
+        }
+        self.assertEqual(category(record), "BR - Animações")
+        from scripts.build_playlist import categories
+        self.assertEqual(categories(record), ["BR - Animações", "BR - Religiosos"])
+
+    def test_multicategory_channel_is_emitted_in_both_groups(self):
+        record = {
+            "meta": '#EXTINF:-1 tvg-id="GospelCartoon.br@SD",Gospel Cartoon',
+            "url": "https://example.com/gospel.m3u8",
+            "directives": [],
+            "mode": "all",
+        }
+        merged = merge_channel_streams([record])
+        groups = [re.search(r'group-title="([^"]+)"', item["meta"]).group(1) for item in merged]
+        self.assertEqual(groups, ["BR - Animações", "BR - Religiosos"])
 
     def test_radio_and_tv_namespaces_do_not_collide(self):
         tv = {"meta": "#EXTINF:-1,Gaúcha", "url": "https://tv.example/live"}
@@ -82,7 +102,7 @@ class PlaylistValidationTests(unittest.TestCase):
 
     def test_radio_category_is_kept_separate(self):
         record = {
-            "meta": '#EXTINF:-1 tvg-id="radio-abc" group-title="Rádios - Brasil",Rádio Exemplo',
+            "meta": '#EXTINF:-1 tvg-id="radio-abc" group-title="Rádios - BR",Rádio Exemplo',
             "mode": "radio-br",
         }
         self.assertEqual(category(record), "Rádios - Brasil")
@@ -124,7 +144,7 @@ class PlaylistValidationTests(unittest.TestCase):
     def test_backup_streams_share_one_channel_identity_and_group(self):
         records = [
             {
-                "meta": '#EXTINF:-1 tvg-id="SBT.br@SD" group-title="Brasil - General",SBT (720p)',
+                "meta": '#EXTINF:-1 tvg-id="SBT.br@SD" group-title="BR - General",SBT (720p)',
                 "url": "https://primary.example/sbt.m3u8",
                 "directives": [],
                 "source": "IPTV-org",
