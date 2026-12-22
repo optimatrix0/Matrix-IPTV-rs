@@ -148,7 +148,7 @@ def download_pluto_tv():
         parsed = urllib.parse.urlparse(record["url"])
         query = urllib.parse.parse_qs(parsed.query)
         token = (query.get("jwt") or [""])[0]
-        channel_match = re.search(r"/channel/([^/]+)/master\\.m3u8", parsed.path)
+        channel_match = re.search(r"/channel/([^/]+)/master\.m3u8", parsed.path)
         if not token or not channel_match:
             rejected += 1
             continue
