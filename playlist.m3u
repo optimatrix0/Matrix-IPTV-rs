@@ -1,30 +1,30 @@
 #EXTM3U url-tvg="https://github.com/matthuisman/i.mjh.nz/raw/master/PlutoTV/br.xml.gz,https://dearbulut.github.io/iptv/epg/br.xml.gz" x-tvg-url="https://github.com/matthuisman/i.mjh.nz/raw/master/PlutoTV/br.xml.gz,https://dearbulut.github.io/iptv/epg/br.xml.gz"
 # Gerada automaticamente; streams alternativos ficam agrupados no mesmo canal.
-#EXTINF:-1 tvg-id="AdessoTV.br@SD" tvg-logo="https://i.imgur.com/KgetM8j.png" group-title="RS - Regionais",Adesso TV (720p)
+#EXTINF:-1 tvg-id="AdessoTV.br@SD" tvg-logo="https://i.imgur.com/KgetM8j.png" group-title="01 - RS - Regionais",Adesso TV (720p)
 https://cdn.jmvstream.com/w/LVW-9715/LVW9715_12B26T62tm/playlist.m3u8
-#EXTINF:-1 tvg-id="BandRS.br@SD" tvg-logo="https://i.imgur.com/qgYBM8k.png" group-title="RS - Regionais",Band RS (720p)
+#EXTINF:-1 tvg-id="BandRS.br@SD" tvg-logo="https://i.imgur.com/qgYBM8k.png" group-title="01 - RS - Regionais",Band RS (720p)
 https://streaming.sattvgo.com.br/BAND_RS_HD/playlist.m3u8
-#EXTINF:-1 tvg-id="RedeGlobo.br" tvg-chno="762" tvg-name="Rede Globo" tvg-logo="https://i.imgur.com/O02TF2r.png" tvg-country="BR" tvg-language="por" group-title="RS - Regionais" nexus-score="100",Globo (sinal RBS TV)
+#EXTINF:-1 tvg-id="RedeGlobo.br" tvg-chno="762" tvg-name="Rede Globo" tvg-logo="https://i.imgur.com/O02TF2r.png" tvg-country="BR" tvg-language="por" group-title="01 - RS - Regionais" nexus-score="100",Globo (sinal RBS TV)
 https://cdn-sp2.satlabscloud.com.br/RBS_HD/index.m3u8?token=Mw3YKkujzIi9hYQJ6kAQjQvly2VdBNuGPjHOq
-#EXTINF:-1 tvg-id="TVGloboSaoPaulo.br@SD" tvg-logo="https://i.imgur.com/OoSUg78.png" group-title="RS - Regionais",Globo Nacional (TV Globo São Paulo)
+#EXTINF:-1 tvg-id="TVGloboSaoPaulo.br@SD" tvg-logo="https://i.imgur.com/OoSUg78.png" group-title="01 - RS - Regionais",Globo Nacional (TV Globo São Paulo)
 http://170.84.165.204/Globo_HD/index.m3u8
-#EXTINF:-1 tvg-id="TVGloboSaoPaulo.br@SD" tvg-logo="https://i.imgur.com/OoSUg78.png" group-title="RS - Regionais",Globo Nacional (TV Globo São Paulo)
+#EXTINF:-1 tvg-id="TVGloboSaoPaulo.br@SD" tvg-logo="https://i.imgur.com/OoSUg78.png" group-title="01 - RS - Regionais",Globo Nacional (TV Globo São Paulo)
 https://cdn-6.nxplay.com.br/GLOBO_SP_TK/index.m3u8
-#EXTINF:-1 tvg-id="TVGloboSaoPaulo.br@SD" tvg-logo="https://i.imgur.com/OoSUg78.png" group-title="RS - Regionais",Globo Nacional (TV Globo São Paulo)
+#EXTINF:-1 tvg-id="TVGloboSaoPaulo.br@SD" tvg-logo="https://i.imgur.com/OoSUg78.png" group-title="01 - RS - Regionais",Globo Nacional (TV Globo São Paulo)
 https://streaming.sattvgo.com.br/GLOBO_HD/playlist.m3u8
-#EXTINF:-1 tvg-id="TVGloboSaoPaulo.br@SD" tvg-logo="https://i.imgur.com/OoSUg78.png" group-title="RS - Regionais",Globo Nacional (TV Globo São Paulo)
+#EXTINF:-1 tvg-id="TVGloboSaoPaulo.br@SD" tvg-logo="https://i.imgur.com/OoSUg78.png" group-title="01 - RS - Regionais",Globo Nacional (TV Globo São Paulo)
 https://cdn-5.nxplay.com.br/GLOBO_SP_TK/index.m3u8
-#EXTINF:-1 tvg-id="SertaoTV.br@SD" tvg-logo="https://i.imgur.com/b5xOCsC.png" group-title="RS - Regionais",Sertao TV (720p)
+#EXTINF:-1 tvg-id="SertaoTV.br@SD" tvg-logo="https://i.imgur.com/b5xOCsC.png" group-title="01 - RS - Regionais",Sertao TV (720p)
 http://wz4.dnip.com.br/sertaotv/sertaotv.sdp/playlist.m3u8
-#EXTINF:-1 tvg-id="SOUTV.br@SD" tvg-logo="https://i.ibb.co/8cKmCNm/ezgif-com-gif-maker.png" group-title="RS - Regionais",SOU TV (720p)
+#EXTINF:-1 tvg-id="SOUTV.br@SD" tvg-logo="https://i.ibb.co/8cKmCNm/ezgif-com-gif-maker.png" group-title="01 - RS - Regionais",SOU TV (720p)
 https://video10.logicahost.com.br/soutv/soutv/playlist.m3u8
-#EXTINF:-1 tvg-id="TVPassoFundo.br@SD" tvg-logo="https://i.imgur.com/QFE6TiV.png" group-title="RS - Regionais",TV Passo Fundo (720p)
+#EXTINF:-1 tvg-id="TVPassoFundo.br@SD" tvg-logo="https://i.imgur.com/QFE6TiV.png" group-title="01 - RS - Regionais",TV Passo Fundo (720p)
 https://5a57bda70564a.streamlock.net/tvpasso/tvpasso.sdp/playlist.m3u8
-#EXTINF:-1 tvg-id="TVERS.br@SD" tvg-logo="https://i.imgur.com/MQ6lJpS.png" group-title="RS - Regionais",TVE RS (1080p)
+#EXTINF:-1 tvg-id="TVERS.br@SD" tvg-logo="https://i.imgur.com/MQ6lJpS.png" group-title="01 - RS - Regionais",TVE RS (1080p)
 https://streaming.procergs.com.br:8443/tve/stve/playlist.m3u8
-#EXTINF:-1 tvg-id="TVERS.br@SD" tvg-logo="https://i.imgur.com/MQ6lJpS.png" group-title="RS - Regionais",TVE RS (1080p)
+#EXTINF:-1 tvg-id="TVERS.br@SD" tvg-logo="https://i.imgur.com/MQ6lJpS.png" group-title="01 - RS - Regionais",TVE RS (1080p)
 http://streaming.procergs.com.br:1935/tve/stve/playlist.m3u8
-#EXTINF:-1 tvg-id="UniTVPortoAlegre.br@SD" tvg-logo="https://i.imgur.com/GmA5uuk.png" group-title="RS - Regionais",UniTV Porto Alegre (480p)
+#EXTINF:-1 tvg-id="UniTVPortoAlegre.br@SD" tvg-logo="https://i.imgur.com/GmA5uuk.png" group-title="01 - RS - Regionais",UniTV Porto Alegre (480p)
 http://unitvaovivo.ufrgs.br:8080/live.ogg
 #EXTINF:-1 tvg-id="Geekdot.br" tvg-chno="709" tvg-name="Geekdot" tvg-logo="https://i.imgur.com/jML1u4O.png" tvg-country="BR" tvg-language="por" group-title="Brasil - Animation" nexus-score="0",Geekdot (720p)
 https://stream.ichibantv.com:3764/hybrid/play.m3u8
