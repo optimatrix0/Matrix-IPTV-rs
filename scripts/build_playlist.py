@@ -18,6 +18,7 @@ SOURCES = [
     ("IPTV-org Brasil (descoberta RS)", "https://iptv-org.github.io/iptv/countries/br.m3u", "regional-discovery"),
     ("Nexonic Brasil", "https://nexonic-technologies.github.io/nexonic-iptv/playlists/countries/br.m3u", "all"),
     ("Nexus Brasil", "https://dearbulut.github.io/iptv/playlists/country/br.m3u", "all"),
+    ("IPTV-BR estáveis", "https://raw.githubusercontent.com/josemtocco/iptv-br-updater/main/playlists/canais_br_estaveis.m3u", "verified-br"),
     ("Runtime.tv Brasil (FAST)", "https://raw.githubusercontent.com/josemtocco/m3u-fast-br/main/playlists/runtime-tv.m3u", "fast-br"),
 ]
 NEXUS_INDEX = "https://dearbulut.github.io/iptv/playlists/index.m3u"
@@ -137,6 +138,27 @@ def is_rs_regional(record, municipalities):
         if city_norm and re.search(rf"\b{re.escape(city_norm)}\b", normalized):
             return True
     return False
+
+
+
+def filter_verified_brazil_records(records):
+    """Keep verified Brazilian streams; exclude non-24/7 and geo-blocked entries."""
+    filtered = []
+    for record in records:
+        meta = record.get("meta", "")
+        name = channel_name(meta)
+        cid = channel_id(meta).casefold()
+        if "not 24/7" in name.casefold() or "geo-blocked" in name.casefold():
+            continue
+        is_brazilian = cid.endswith(".br") or ".br@" in cid
+        is_ge_fast = not cid and normalize_text(name).startswith("ge fast")
+        if not (is_brazilian or is_ge_fast):
+            continue
+        if not record.get("url", "").startswith("https://"):
+            continue
+        record["mode"] = "all"
+        filtered.append(record)
+    return filtered
 
 
 def download_pluto_tv():
@@ -305,7 +327,7 @@ def category(record):
     raw = (original.group(1) if original else "").casefold()
     text = raw + " " + name
     rules = [
-        ("Notícias", r"not[ií]cia|news|jornal|breaking|economia|business|finan|cnn|bbc|jp news|bloomberg"),
+        ("Esportes", r"ge\s*fast|ge\s*tv|sport|futebol|football|soccer"),\n        ("Notícias", r"not[ií]cia|news|jornal|breaking|economia|business|finan|cnn|bbc|jp news|bloomberg"),
         ("Esportes", r"esporte|sport|futebol|football|soccer|nba|nfl|ufc|olimp|surfe|surf|combate"),
         ("Infantil", r"infantil|kids|crian|baby shark|nick jr|nickelodeon|bob esponja|dora a aventureira|morang"),
         ("Filmes", r"filme|movies|cinema|cine|adrenalina pura|paramount|lionsgate|movie"),
@@ -392,7 +414,7 @@ def main():
     for label, url, mode in SOURCES:
         try:
             records = parse_m3u(download(url), label)
-            if mode == "fast-br":
+            if mode == "verified-br":\n                records = filter_verified_brazil_records(records)\n            if mode == "fast-br":
                 excluded = ("c4 en alerta", "milenio television", "runtime espanol", "canal 6 cdmx")
                 records = [r for r in records if
                     not any(term in normalize_text(channel_name(r["meta"])) for term in excluded)
