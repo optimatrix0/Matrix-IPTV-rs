@@ -89,7 +89,7 @@ def radio_browser_records(stations):
             continue
         state = (station.get("state") or "").strip().casefold()
         subdivision = (station.get("iso_3166_2") or station.get("countrysubdivisioncode") or "").upper()
-        is_rs = subdivision == "BR-RS" or state in ("rio grande do sul", "rs", "br-rs")
+        is_rs = subdivision == "BR-RS" or state in ("rio grande do sul", "rs", "br-rs") or bool(RS_RADIO.search(name + " " + state))
         group = "Rádios - RS" if is_rs else "Rádios - Brasil"
         uuid = m3u_attr(station.get("stationuuid"))
         logo = m3u_attr(station.get("favicon"))
@@ -305,7 +305,7 @@ def main():
             if suffix.casefold() not in name.casefold():
                 name += suffix
         meta = set_group(set_name(r["meta"], name), group)
-        order = (4 if is_backup else 0 if group.startswith("RS -") else 1 if group.startswith("Brasil -") else 2 if group == "Rádios - RS" else 3)
+        order = (0 if group.startswith("RS -") else 1 if group.startswith("Brasil -") else 2 if group == "Rádios - RS" else 3 if group == "Rádios - Brasil" else 4)
         entries.append({
             "sort": (order, group.casefold(), name.casefold(), occurrence),
             "meta": meta, "directives": r["directives"], "url": url,
