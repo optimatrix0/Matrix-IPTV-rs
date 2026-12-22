@@ -14,6 +14,8 @@ https://cdn-6.nxplay.com.br/GLOBO_SP_TK/index.m3u8
 https://streaming.sattvgo.com.br/GLOBO_HD/playlist.m3u8
 #EXTINF:-1 tvg-id="TVGloboSaoPaulo.br@SD" tvg-logo="https://i.imgur.com/OoSUg78.png" group-title="01 - RS - Regionais",Globo Nacional (TV Globo São Paulo)
 https://cdn-5.nxplay.com.br/GLOBO_SP_TK/index.m3u8
+#EXTINF:-1 tvg-id="SertaoTV.br@SD" tvg-logo="https://i.imgur.com/b5xOCsC.png" group-title="01 - RS - Regionais",Sertao TV (720p)
+http://wz4.dnip.com.br/sertaotv/sertaotv.sdp/playlist.m3u8
 #EXTINF:-1 tvg-id="SOUTV.br@SD" tvg-logo="https://i.ibb.co/8cKmCNm/ezgif-com-gif-maker.png" group-title="01 - RS - Regionais",SOU TV (720p)
 https://video10.logicahost.com.br/soutv/soutv/playlist.m3u8
 #EXTINF:-1 tvg-id="TVPassoFundo.br@SD" tvg-logo="https://i.imgur.com/QFE6TiV.png" group-title="01 - RS - Regionais",TV Passo Fundo (720p)
@@ -667,8 +669,6 @@ https://cdn.live.br1.jmvstream.com/w/LVW-10801/LVW10801_Xvg4R0u57n/chunklist.m3u
 https://streaming.sattvgo.com.br/SBT_HD/playlist.m3u8
 #EXTINF:-1 tvg-id="SBTNacional.br@SD" tvg-name="SBT Nacional" tvg-country="BR" tvg-language="Portuguese" tvg-logo="https://i.imgur.com/tc1ALuu.png" group-title="Brasil - General" x-tier="community" x-status="verified" x-quality="720p",SBT Nacional
 https://media.cdntvms.com.br/sbt_sat/index.m3u8
-#EXTINF:-1 tvg-id="SertaoTV.br" tvg-chno="787" tvg-name="Sertao TV" tvg-logo="https://i.imgur.com/b5xOCsC.png" tvg-country="BR" tvg-language="por" group-title="Brasil - General" nexus-score="0",Sertao TV (720p)
-http://wz4.dnip.com.br/sertaotv/sertaotv.sdp/playlist.m3u8
 #EXTINF:-1 tvg-id="SICTV.br@SD" tvg-name="SIC TV" tvg-country="BR" tvg-language="Portuguese" tvg-logo="https://i.imgur.com/mHxQyB2.png" group-title="Brasil - General" x-tier="community" x-status="verified" x-quality="720p",SIC TV
 https://parecisfmlive.brasilstream.com.br/hls/parecisfmlive/index.m3u8
 #EXTINF:-1 tvg-id="TV3Curitiba.br" tvg-chno="807" tvg-name="TV 3 Curitiba" tvg-logo="https://eswqkrogupaisirwcsys.supabase.co/storage/v1/object/public/mbc-media/canais/1776133208960-o2l2f7f02f.png" tvg-country="BR" tvg-language="por" group-title="Brasil - General" nexus-score="59",TV 3 Curitiba (720p)
