@@ -327,7 +327,8 @@ def category(record):
     raw = (original.group(1) if original else "").casefold()
     text = raw + " " + name
     rules = [
-        ("Esportes", r"ge\s*fast|ge\s*tv|sport|futebol|football|soccer"),\n        ("Notícias", r"not[ií]cia|news|jornal|breaking|economia|business|finan|cnn|bbc|jp news|bloomberg"),
+        ("Esportes", r"ge\s*fast|ge\s*tv|sport|futebol|football|soccer"),
+        ("Notícias", r"not[ií]cia|news|jornal|breaking|economia|business|finan|cnn|bbc|jp news|bloomberg"),
         ("Esportes", r"esporte|sport|futebol|football|soccer|nba|nfl|ufc|olimp|surfe|surf|combate"),
         ("Infantil", r"infantil|kids|crian|baby shark|nick jr|nickelodeon|bob esponja|dora a aventureira|morang"),
         ("Filmes", r"filme|movies|cinema|cine|adrenalina pura|paramount|lionsgate|movie"),
@@ -415,7 +416,8 @@ def main():
         try:
             records = parse_m3u(download(url), label)
             if mode == "verified-br":
-                records = filter_verified_brazil_records(records)\n            if mode == "fast-br":
+                records = filter_verified_brazil_records(records)
+            if mode == "fast-br":
                 excluded = ("c4 en alerta", "milenio television", "runtime espanol", "canal 6 cdmx")
                 records = [r for r in records if
                     not any(term in normalize_text(channel_name(r["meta"])) for term in excluded)
