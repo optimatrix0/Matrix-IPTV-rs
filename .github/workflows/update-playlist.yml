@@ -3,6 +3,8 @@ name: Atualizar playlist IPTV RS + Brasil
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - "playlist.m3u"
   workflow_dispatch:
   schedule:
     - cron: "17 */12 * * *"
