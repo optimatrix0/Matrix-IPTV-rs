@@ -73,6 +73,14 @@ class PlaylistValidationTests(unittest.TestCase):
         }
         self.assertTrue(is_rs_regional(record, ["Ijuí", "Redentora"]))
 
+
+    def test_regional_category_is_first_for_opentv(self):
+        record = {
+            "meta": '#EXTINF:-1 tvg-id="TVERS.br",TVE RS',
+            "mode": "regional",
+        }
+        self.assertEqual(category(record), "01 - RS - Regionais")
+
     def test_backup_streams_share_one_channel_identity_and_group(self):
         records = [
             {
@@ -109,7 +117,7 @@ class PlaylistValidationTests(unittest.TestCase):
         merged = merge_channel_streams([record])
         self.assertEqual(len(merged), 1)
         self.assertIn("Globo Nacional (TV Globo São Paulo)", merged[0]["meta"])
-        self.assertIn('group-title="RS - Regionais"', merged[0]["meta"])
+        self.assertIn('group-title="01 - RS - Regionais"', merged[0]["meta"])
 
 
 if __name__ == "__main__":
