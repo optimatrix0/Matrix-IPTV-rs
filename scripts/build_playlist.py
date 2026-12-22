@@ -18,6 +18,7 @@ SOURCES = [
     ("IPTV-org Brasil (descoberta RS)", "https://iptv-org.github.io/iptv/countries/br.m3u", "regional-discovery"),
     ("Nexonic Brasil", "https://nexonic-technologies.github.io/nexonic-iptv/playlists/countries/br.m3u", "all"),
     ("Nexus Brasil", "https://dearbulut.github.io/iptv/playlists/country/br.m3u", "all"),
+    ("Runtime.tv Brasil (FAST)", "https://raw.githubusercontent.com/josemtocco/m3u-fast-br/main/playlists/runtime-tv.m3u", "fast-br"),
 ]
 NEXUS_INDEX = "https://dearbulut.github.io/iptv/playlists/index.m3u"
 RADIO_BR = "https://nexonic-technologies.github.io/nexonic-iptv/playlists/radio/countries/br.m3u"
@@ -290,6 +291,8 @@ def set_name(meta, name):
 
 def category(record):
     """Return a stable, player-friendly category independent of provider."""
+    if record.get("mode") == "fast-br":
+        return "Brasil - FAST"
     if record.get("mode") in ("regional", "regional-filter", "regional-discovery"):
         return "01 - RS - Regionais"
     if record.get("mode") == "radio-rs":
@@ -389,6 +392,12 @@ def main():
     for label, url, mode in SOURCES:
         try:
             records = parse_m3u(download(url), label)
+            if mode == "fast-br":
+                excluded = ("c4 en alerta", "milenio television", "runtime espanol", "canal 6 cdmx")
+                records = [r for r in records if
+                    not any(term in channel_name(r["meta"]).casefold() for term in excluded)
+                    and "tinyurl.com/" not in r["url"].casefold()
+                    and r["url"].startswith("https://")]
             if mode in ("regional-filter", "regional-discovery"):
                 records = [r for r in records if is_rs_regional(r, rs_municipalities)]
                 for record in records:
