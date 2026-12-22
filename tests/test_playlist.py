@@ -50,6 +50,13 @@ class PlaylistValidationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "duplicada"):
             validate(self.write_playlist(body))
 
+    def test_runtime_fast_channels_get_a_dedicated_category(self):
+        record = {
+            "meta": '#EXTINF:-1 tvg-id="runtime-4676",Runtime Ação',
+            "mode": "fast-br",
+        }
+        self.assertEqual(category(record), "Brasil - FAST")
+
     def test_radio_and_tv_namespaces_do_not_collide(self):
         tv = {"meta": "#EXTINF:-1,Gaúcha", "url": "https://tv.example/live"}
         radio = {
