@@ -29,7 +29,7 @@ O gerador consulta as seguintes listas públicas:
 | IPTV-org — Brasil | Descoberta adicional de canais locais por nomes dos municípios gaúchos | https://iptv-org.github.io/iptv/countries/br.m3u |
 | IBGE — Municípios do RS | Relação oficial dos municípios usada para ampliar a identificação regional | https://servicodados.ibge.gov.br/api/v1/localidades/estados/RS/municipios |
 | Free-TV | Playlist Brasil, filtrada por nomes reconhecidos como regionais do RS | https://raw.githubusercontent.com/Free-TV/IPTV/master/playlists/playlist_brazil.m3u8 |
-| Pluto TV — API oficial | Catálogo e sessão renovados a cada execução; os endereços de reprodução são reconstruídos com JWT novo | https://boot.pluto.tv/v4/start |
+| Pluto TV — API oficial | Catálogo e sessão renovados a cada execução; os endereços de reprodução são reconstruídos com JWT novo | https://raw.githubusercontent.com/BuddyChewChew/pluto/refs/heads/main/pluto_br.m3u |
 | Nexonic — Brasil | Catálogo brasileiro | https://nexonic-technologies.github.io/nexonic-iptv/playlists/countries/br.m3u |
 | Nexus — Brasil | Catálogo brasileiro | https://dearbulut.github.io/iptv/playlists/country/br.m3u |
 | Nexus — índice de fluxos | Pesquisa de fluxos alternativos para canais presentes no catálogo brasileiro | https://dearbulut.github.io/iptv/playlists/index.m3u |
