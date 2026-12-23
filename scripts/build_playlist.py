@@ -10,6 +10,8 @@ import urllib.parse
 import urllib.request
 from collections import defaultdict
 
+from scripts.check_streams import filter_working_entries
+
 SOURCES = [
     ("IPTV-org RS", "https://iptv-org.github.io/iptv/subdivisions/br-rs.m3u", "regional"),
     ("IPTV-org Passo Fundo", "https://iptv-org.github.io/iptv/cities/brpfo.m3u", "regional"),
@@ -530,6 +532,12 @@ def main():
 
     # Emit each channel's streams together, sharing the same tvg-id and group-title.
     entries = merge_channel_streams(collected)
+    entries = filter_working_entries(entries)
+    if len(entries) < 10:
+        raise SystemExit(
+            f"Apenas {len(entries)} streams passaram na verificação HTTP; "
+            "mantendo a playlist anterior por segurança."
+        )
     output = [
         '#EXTM3U url-tvg="https://github.com/matthuisman/i.mjh.nz/raw/master/PlutoTV/br.xml.gz,https://dearbulut.github.io/iptv/epg/br.xml.gz" x-tvg-url="https://github.com/matthuisman/i.mjh.nz/raw/master/PlutoTV/br.xml.gz,https://dearbulut.github.io/iptv/epg/br.xml.gz"',
         "# Gerada automaticamente; streams alternativos ficam agrupados no mesmo canal.",
