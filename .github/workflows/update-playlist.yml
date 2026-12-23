@@ -35,8 +35,14 @@ jobs:
         run: python -m unittest discover -s tests -v
       - name: Montar lista M3U
         run: python scripts/build_playlist.py
-      - name: Verificar disponibilidade HTTP dos streams
-        run: echo "A verificação HTTP é executada durante a montagem, antes da gravação da playlist."
+      - name: Guardar relatório da verificação HTTP
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: relatorio-verificacao-streams
+          path: reports/stream-check-latest.json
+          if-no-files-found: ignore
+          retention-days: 30
       - name: Validar playlist gerada
         run: python scripts/validate_playlist.py playlist.m3u
       - name: Publicar atualizacao
