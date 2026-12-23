@@ -2,6 +2,7 @@
 """Check IPTV stream URLs before publishing the generated playlist."""
 import concurrent.futures
 import json
+import os
 import time
 import urllib.error
 import urllib.request
@@ -51,7 +52,7 @@ def check_url(url, timeout=TIMEOUT_SECONDS, attempts=MAX_ATTEMPTS):
     return False, None, last_detail
 
 
-def filter_working_entries(entries, checker=check_url, max_workers=MAX_WORKERS):
+def filter_working_entries(entries, checker=check_url, max_workers=MAX_WORKERS, report_path=None):
     """Keep only entries whose unique stream URL responds with HTTP 200 or 206."""
     urls = list(dict.fromkeys(entry["url"].strip() for entry in entries if entry.get("url")))
     results = {}
@@ -74,13 +75,35 @@ def filter_working_entries(entries, checker=check_url, max_workers=MAX_WORKERS):
         else:
             removed.append((url, status, detail))
 
+    healthy_count = sum(1 for result in results.values() if result[0])
     print(
         f"Verificação de streams: {len(urls)} URLs únicas; "
-        f"{len(results) and sum(1 for result in results.values() if result[0]) or 0} acessíveis; "
-        f"{len(removed)} entradas removidas."
+        f"{healthy_count} acessíveis; {len(removed)} entradas removidas."
     )
     for url, status, detail in removed:
         print(f"STREAM INDISPONÍVEL [{status or 'sem resposta'}] {url} — {detail}")
+    if report_path:
+        os.makedirs(os.path.dirname(report_path) or ".", exist_ok=True)
+        payload = {
+            "checked_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+            "summary": {
+                "unique_urls": len(urls),
+                "accessible": healthy_count,
+                "removed_entries": len(removed),
+            },
+            "results": [
+                {
+                    "url": url,
+                    "ok": bool(result[0]),
+                    "http_status": result[1],
+                    "detail": result[2],
+                }
+                for url, result in sorted(results.items())
+            ],
+        }
+        with open(report_path, "w", encoding="utf-8") as report:
+            json.dump(payload, report, ensure_ascii=False, indent=2)
+            report.write("\\n")
     return kept
 
 
