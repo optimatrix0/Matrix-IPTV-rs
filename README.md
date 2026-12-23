@@ -31,7 +31,8 @@ O gerador consulta as seguintes listas públicas:
 | Free-TV | Playlist Brasil, filtrada por nomes reconhecidos como regionais do RS | https://raw.githubusercontent.com/Free-TV/IPTV/master/playlists/playlist_brazil.m3u8 |
 | Pluto TV — Brasil | Playlist upstream com JWT brasileiro renovado periodicamente; o gerador valida a validade do token e migra o endpoint | https://raw.githubusercontent.com/BuddyChewChew/pluto/refs/heads/main/pluto_br.m3u |
 | Nexonic — Brasil | Catálogo brasileiro | https://nexonic-technologies.github.io/nexonic-iptv/playlists/countries/br.m3u |
-| Nexus — Brasil | Catálogo brasileiro | https://dearbulut.github.io/iptv/playlists/country/br.m3u |\n| IPTV-BR Updater — estáveis | Complemento de canais brasileiros com verificação de HLS; entram apenas URLs HTTPS brasileiras sem marcação de transmissão parcial ou bloqueio geográfico | https://raw.githubusercontent.com/josemtocco/iptv-br-updater/main/playlists/canais_br_estaveis.m3u |
+| Nexus — Brasil | Catálogo brasileiro | https://dearbulut.github.io/iptv/playlists/country/br.m3u |
+| IPTV-BR Updater — estáveis | Complemento de canais brasileiros com verificação de HLS; entram apenas URLs HTTPS brasileiras sem marcação de transmissão parcial ou bloqueio geográfico | https://raw.githubusercontent.com/josemtocco/iptv-br-updater/main/playlists/canais_br_estaveis.m3u |
 | Nexus — índice de fluxos | Pesquisa de fluxos alternativos para canais presentes no catálogo brasileiro | https://dearbulut.github.io/iptv/playlists/index.m3u |
 | Nexonic — rádios do Brasil | Fonte principal de estações de rádio; as identificadas no RS são separadas das demais | https://nexonic-technologies.github.io/nexonic-iptv/playlists/radio/countries/br.m3u |
 | Radio Browser — API | Catálogo complementar de rádios brasileiras; usado como fonte secundária e alternativa de transmissão | https://docs.radio-browser.info/ |
@@ -61,7 +62,13 @@ O script [scripts/build_playlist.py](scripts/build_playlist.py):
 **Atenção aos fluxos alternativos:** cada alternativa é representada por outra entrada `#EXTINF` consecutiva com o mesmo `tvg-id`, nome e `group-title` do canal principal. Isso permite que players que agrupam fontes por identificador tratem os endereços como opções do mesmo canal. O comportamento de troca automática depende do player; não há garantia de failover em todos os aplicativos.
 
 
-## Categorias múltiplas e grupo Experimental\n\nAs categorias nacionais usam o prefixo **BR** e nomes em português. Canais com mais de um tema são listados em cada categoria correspondente. O grupo **Experimental** é reservado a fontes públicas cuja natureza ou compatibilidade ainda precise ser testada. Ele não será preenchido com links de acesso não autorizado a canais por assinatura: a presença de uma URL pública em uma lista de terceiros não comprova licença de retransmissão.\n\nTCL Channel e Samsung TV Plus têm grades brasileiras oficiais, mas as relações de canais publicadas pelas plataformas não equivalem a playlists M3U públicas. Encontramos listas M3U de terceiros para esses serviços, porém são compilações manuais antigas, sem garantia de atualização, origem ou autorização dos fluxos. Por isso, não foram incorporadas automaticamente. Soul TV já aparece em fontes públicas de canais individuais; somente fluxos públicos e verificáveis poderão entrar no catálogo.\n\n## Compatibilidade específica com OpenTV
+## Categorias múltiplas e grupo Experimental
+
+As categorias nacionais usam o prefixo **BR** e nomes em português. Canais com mais de um tema são listados em cada categoria correspondente. O grupo **Experimental** é reservado a fontes públicas cuja natureza ou compatibilidade ainda precise ser testada. Ele não será preenchido com links de acesso não autorizado a canais por assinatura: a presença de uma URL pública em uma lista de terceiros não comprova licença de retransmissão.
+
+TCL Channel e Samsung TV Plus têm grades brasileiras oficiais, mas as relações de canais publicadas pelas plataformas não equivalem a playlists M3U públicas. Encontramos listas M3U de terceiros para esses serviços, porém são compilações manuais antigas, sem garantia de atualização, origem ou autorização dos fluxos. Por isso, não foram incorporadas automaticamente. Soul TV já aparece em fontes públicas de canais individuais; somente fluxos públicos e verificáveis poderão entrar no catálogo.
+
+## Compatibilidade específica com OpenTV
 
 O OpenTV cria e ordena as categorias alfabeticamente, em vez de respeitar a primeira ocorrência de cada grupo no arquivo M3U. Por isso, a categoria regional usa o prefixo **01 -** para aparecer antes das categorias brasileiras e de rádio.
 
@@ -107,3 +114,17 @@ Este projeto é fornecido no estado em que se encontra, sem garantia de disponib
 A automação também consulta a playlist pública mantida pelo projeto [m3u-fast-br](https://github.com/josemtocco/m3u-fast-br), que coleta os canais lineares da Runtime.tv a partir da API oficial OTTera. A integração mantém apenas URLs HTTPS diretas, descarta encurtadores e remove canais identificados como feeds em espanhol ou de outros países. Os canais entram na categoria **BR - FAST** e passam pelo mesmo processo de deduplicação da playlist.
 
 A fonte upstream é atualizada a cada seis horas pelo mantenedor. A presença de um canal na M3U não garante reprodução permanente: disponibilidade, geobloqueio e compatibilidade do player continuam dependendo do serviço de origem.
+
+
+## Verificação automática de disponibilidade dos streams
+
+Antes de gravar a nova M3U, o gerador testa cada URL única em paralelo, usando requisição HTTP GET com cabeçalho Range e lendo somente os primeiros bytes. Isso evita baixar transmissões inteiras e também cobre servidores que rejeitam requisições HEAD.
+
+- HTTP 200 OK e HTTP 206 Partial Content são considerados respostas acessíveis.
+- Erros HTTP definitivos, como 403 e 404, e falhas persistentes de conexão são removidos da geração atual.
+- Falhas temporárias (timeout, HTTP 408, 425, 429 ou 5xx) recebem uma segunda tentativa.
+- Cada URL é consultada uma única vez por execução, mesmo quando aparece como alternativa em mais de uma categoria.
+- Os fluxos que passam continuam agrupados no mesmo canal. Um fluxo removido não é apagado da fonte: se voltar a aparecer e responder corretamente numa execução futura, será incluído novamente.
+- A geração é interrompida se menos de dez URLs únicas passarem, para proteger a playlist publicada anteriormente.
+
+O módulo reutilizável está em `scripts/check_streams.py`. Cada execução gera `reports/stream-check-latest.json`, com horário, status HTTP e resultado por endereço. O workflow anexa esse relatório à execução do GitHub Actions como artefato por 30 dias. O teste HTTP confirma a resposta do servidor, mas não garante que o player consiga decodificar o vídeo, que o canal esteja transmitindo programação ou que o acesso não dependa de cookies, DRM ou geolocalização.

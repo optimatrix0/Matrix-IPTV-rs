@@ -10,6 +10,8 @@ import urllib.parse
 import urllib.request
 from collections import defaultdict
 
+from scripts.check_streams import filter_working_entries
+
 SOURCES = [
     ("IPTV-org RS", "https://iptv-org.github.io/iptv/subdivisions/br-rs.m3u", "regional"),
     ("IPTV-org Passo Fundo", "https://iptv-org.github.io/iptv/cities/brpfo.m3u", "regional"),
@@ -349,15 +351,23 @@ def categories(record):
         raw = re.sub(r"^(pluto|nexonic|nexus)\s*[-:]\s*", "", raw, flags=re.I).strip()
         aliases = {
             "tv brasileira": "Variedades", "brasil": "Variedades",
-            "entretenimento": "Entretenimento", "variedades": "Variedades",
+            "entretenimento": "Entretenimento", "entertainment": "Entretenimento",
+            "variedades": "Variedades", "general": "Geral",
+            "classic": "Clássicos", "classics": "Clássicos",
+            "culture": "Cultura", "education": "Educação",
+            "family": "Família", "legislative": "Legislativo",
+            "outdoor": "Ao ar livre", "shop": "Compras",
+            "undefined": "Sem categoria",
             "animation": "Animações", "kids": "Infantil", "children": "Infantil",
             "religion": "Religiosos", "news": "Notícias", "movies": "Filmes",
             "sports": "Esportes", "music": "Música", "documentary": "Documentários",
         }
         if raw.startswith("br -"):
-            labels = [raw[len("br -"):].strip().title() or "Variedades"]
+            source_group = raw[len("br -"):].strip()
+            labels = [aliases.get(source_group, source_group.title()) or "Variedades"]
         elif raw.startswith("brasil -"):
-            labels = [raw[len("brasil -"):].strip().title() or "Variedades"]
+            source_group = raw[len("brasil -"):].strip()
+            labels = [aliases.get(source_group, source_group.title()) or "Variedades"]
         elif raw:
             labels = [aliases.get(raw, raw[:1].upper() + raw[1:])]
         else:
@@ -390,7 +400,10 @@ def merge_channel_streams(records):
         name = channel_name(primary["meta"])
         normalized_id = normalize_text(channel_id(primary["meta"]))
         normalized_name = normalize_text(name)
-        if "tvglobosaopaulo" in normalized_id or "tv globo sao paulo" in normalized_name:
+        if normalized_id.startswith("tvers") or normalized_name.startswith("tve rs"):
+            name = "TVE RS (afiliada da TV Brasil)"
+            groups = ["01 - RS - Regionais"]
+        elif "tvglobosaopaulo" in normalized_id or "tv globo sao paulo" in normalized_name:
             name = "Globo Nacional (TV Globo São Paulo)"
             groups = ["01 - RS - Regionais"]
         elif normalized_id.startswith("redeglobo") or "rede globo" in normalized_name:
@@ -519,6 +532,12 @@ def main():
 
     # Emit each channel's streams together, sharing the same tvg-id and group-title.
     entries = merge_channel_streams(collected)
+    entries = filter_working_entries(entries, report_path="reports/stream-check-latest.json")
+    if len({entry["url"].casefold() for entry in entries}) < 10:
+        raise SystemExit(
+            f"Apenas {len(entries)} streams passaram na verificação HTTP; "
+            "mantendo a playlist anterior por segurança."
+        )
     output = [
         '#EXTM3U url-tvg="https://github.com/matthuisman/i.mjh.nz/raw/master/PlutoTV/br.xml.gz,https://dearbulut.github.io/iptv/epg/br.xml.gz" x-tvg-url="https://github.com/matthuisman/i.mjh.nz/raw/master/PlutoTV/br.xml.gz,https://dearbulut.github.io/iptv/epg/br.xml.gz"',
         "# Gerada automaticamente; streams alternativos ficam agrupados no mesmo canal.",
