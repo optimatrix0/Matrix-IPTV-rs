@@ -103,22 +103,6 @@ def filter_working_entries(entries, checker=check_url, max_workers=MAX_WORKERS, 
         }
         with open(report_path, "w", encoding="utf-8") as report:
             json.dump(payload, report, ensure_ascii=False, indent=2)
-            report.write("\\n")
+            report.write("\n")
     return kept
 
-
-def write_report(entries, path="reports/stream-check-latest.json"):
-    """Optional helper for producing a machine-readable run report."""
-    import os
-
-    os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
-    payload = {
-        "checked_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-        "streams": [
-            {"url": entry["url"], "name": entry.get("name", "")}
-            for entry in entries
-        ],
-    }
-    with open(path, "w", encoding="utf-8") as report:
-        json.dump(payload, report, ensure_ascii=False, indent=2)
-        report.write("\n")
