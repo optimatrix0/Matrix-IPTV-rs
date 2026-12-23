@@ -533,7 +533,7 @@ def main():
     # Emit each channel's streams together, sharing the same tvg-id and group-title.
     entries = merge_channel_streams(collected)
     entries = filter_working_entries(entries, report_path="reports/stream-check-latest.json")
-    if len(entries) < 10:
+    if len({entry["url"].casefold() for entry in entries}) < 10:
         raise SystemExit(
             f"Apenas {len(entries)} streams passaram na verificação HTTP; "
             "mantendo a playlist anterior por segurança."
