@@ -214,6 +214,42 @@ class PlaylistValidationTests(unittest.TestCase):
         self.assertIn("Globo Nacional (TV Globo São Paulo)", merged[0]["meta"])
         self.assertIn('group-title="01 - RS - Regionais"', merged[0]["meta"])
 
+    def test_stream_checker_keeps_http_200_and_206_and_removes_failures(self):
+        from scripts.check_streams import filter_working_entries
+
+        entries = [
+            {"url": "https://ok.example/live", "meta": "Canal A"},
+            {"url": "https://partial.example/live", "meta": "Canal B"},
+            {"url": "https://dead.example/live", "meta": "Canal C"},
+        ]
+        statuses = {
+            "https://ok.example/live": (True, 200, "acessível"),
+            "https://partial.example/live": (True, 206, "acessível"),
+            "https://dead.example/live": (False, 404, "HTTP 404"),
+        }
+        filtered = filter_working_entries(entries, checker=lambda url: statuses[url])
+        self.assertEqual([item["url"] for item in filtered], [
+            "https://ok.example/live",
+            "https://partial.example/live",
+        ])
+
+    def test_stream_checker_checks_duplicate_url_only_once(self):
+        from scripts.check_streams import filter_working_entries
+
+        calls = []
+        entries = [
+            {"url": "https://same.example/live", "meta": "Canal A"},
+            {"url": "https://same.example/live", "meta": "Canal A backup"},
+        ]
+
+        def checker(url):
+            calls.append(url)
+            return True, 200, "acessível"
+
+        filtered = filter_working_entries(entries, checker=checker)
+        self.assertEqual(len(filtered), 2)
+        self.assertEqual(calls, ["https://same.example/live"])
+
 
 if __name__ == "__main__":
     unittest.main()
