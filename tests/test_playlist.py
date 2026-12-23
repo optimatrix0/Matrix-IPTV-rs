@@ -167,6 +167,40 @@ class PlaylistValidationTests(unittest.TestCase):
         self.assertNotIn("Backups", merged[1]["meta"])
         self.assertNotIn("[Backup", merged[1]["meta"])
 
+    def test_english_source_categories_are_translated_to_brazilian_portuguese(self):
+        cases = {
+            "Classic": "BR - Clássicos",
+            "Culture": "BR - Cultura",
+            "Education": "BR - Educação",
+            "Entertainment": "BR - Entretenimento",
+            "Family": "BR - Família",
+            "General": "BR - Geral",
+            "Legislative": "BR - Legislativo",
+            "Outdoor": "BR - Ao ar livre",
+            "Shop": "BR - Compras",
+            "Undefined": "BR - Sem categoria",
+        }
+        for source_group, expected in cases.items():
+            with self.subTest(source_group=source_group):
+                record = {
+                    "meta": f'#EXTINF:-1 tvg-id="canal.br" group-title="BR - {source_group}",Canal',
+                    "url": "https://example.com/live.m3u8",
+                    "mode": "all",
+                }
+                self.assertEqual(category(record), expected)
+
+    def test_tve_rs_is_labelled_as_tv_brasil_affiliate(self):
+        record = {
+            "meta": '#EXTINF:-1 tvg-id="TVERS.br@SD",TVE RS (1080p)',
+            "url": "https://example.com/tve.m3u8",
+            "directives": [],
+            "mode": "regional",
+        }
+        merged = merge_channel_streams([record])
+        self.assertEqual(len(merged), 1)
+        self.assertIn("TVE RS (afiliada da TV Brasil)", merged[0]["meta"])
+        self.assertIn('group-title="01 - RS - Regionais"', merged[0]["meta"])
+
     def test_globo_sao_paulo_is_named_clearly(self):
         record = {
             "meta": '#EXTINF:-1 tvg-id="TVGloboSaoPaulo.br@SD" group-title="Brasil - Undefined",TV Globo Sao Paulo',
