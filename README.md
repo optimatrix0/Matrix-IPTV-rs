@@ -114,3 +114,17 @@ Este projeto é fornecido no estado em que se encontra, sem garantia de disponib
 A automação também consulta a playlist pública mantida pelo projeto [m3u-fast-br](https://github.com/josemtocco/m3u-fast-br), que coleta os canais lineares da Runtime.tv a partir da API oficial OTTera. A integração mantém apenas URLs HTTPS diretas, descarta encurtadores e remove canais identificados como feeds em espanhol ou de outros países. Os canais entram na categoria **BR - FAST** e passam pelo mesmo processo de deduplicação da playlist.
 
 A fonte upstream é atualizada a cada seis horas pelo mantenedor. A presença de um canal na M3U não garante reprodução permanente: disponibilidade, geobloqueio e compatibilidade do player continuam dependendo do serviço de origem.
+
+
+## Verificação automática de disponibilidade dos streams
+
+Antes de gravar a nova M3U, o gerador testa cada URL única em paralelo, usando requisição HTTP GET com cabeçalho Range e lendo somente os primeiros bytes. Isso evita baixar transmissões inteiras e também cobre servidores que rejeitam requisições HEAD.
+
+- HTTP 200 OK e HTTP 206 Partial Content são considerados respostas acessíveis.
+- Erros HTTP definitivos, como 403 e 404, e falhas persistentes de conexão são removidos da geração atual.
+- Falhas temporárias (timeout, HTTP 408, 425, 429 ou 5xx) recebem uma segunda tentativa.
+- Cada URL é consultada uma única vez por execução, mesmo quando aparece como alternativa em mais de uma categoria.
+- Os fluxos que passam continuam agrupados no mesmo canal. Um fluxo removido não é apagado da fonte: se voltar a aparecer e responder corretamente numa execução futura, será incluído novamente.
+- A geração é interrompida se menos de dez URLs únicas passarem, para proteger a playlist publicada anteriormente.
+
+O módulo reutilizável está em `scripts/check_streams.py`. Cada execução gera `reports/stream-check-latest.json`, com horário, status HTTP e resultado por endereço. O workflow anexa esse relatório à execução do GitHub Actions como artefato por 30 dias. O teste HTTP confirma a resposta do servidor, mas não garante que o player consiga decodificar o vídeo, que o canal esteja transmitindo programação ou que o acesso não dependa de cookies, DRM ou geolocalização.
