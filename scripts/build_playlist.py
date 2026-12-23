@@ -349,15 +349,23 @@ def categories(record):
         raw = re.sub(r"^(pluto|nexonic|nexus)\s*[-:]\s*", "", raw, flags=re.I).strip()
         aliases = {
             "tv brasileira": "Variedades", "brasil": "Variedades",
-            "entretenimento": "Entretenimento", "variedades": "Variedades",
+            "entretenimento": "Entretenimento", "entertainment": "Entretenimento",
+            "variedades": "Variedades", "general": "Geral",
+            "classic": "Clássicos", "classics": "Clássicos",
+            "culture": "Cultura", "education": "Educação",
+            "family": "Família", "legislative": "Legislativo",
+            "outdoor": "Ao ar livre", "shop": "Compras",
+            "undefined": "Sem categoria",
             "animation": "Animações", "kids": "Infantil", "children": "Infantil",
             "religion": "Religiosos", "news": "Notícias", "movies": "Filmes",
             "sports": "Esportes", "music": "Música", "documentary": "Documentários",
         }
         if raw.startswith("br -"):
-            labels = [raw[len("br -"):].strip().title() or "Variedades"]
+            source_group = raw[len("br -"):].strip()
+            labels = [aliases.get(source_group, source_group.title()) or "Variedades"]
         elif raw.startswith("brasil -"):
-            labels = [raw[len("brasil -"):].strip().title() or "Variedades"]
+            source_group = raw[len("brasil -"):].strip()
+            labels = [aliases.get(source_group, source_group.title()) or "Variedades"]
         elif raw:
             labels = [aliases.get(raw, raw[:1].upper() + raw[1:])]
         else:
@@ -390,7 +398,10 @@ def merge_channel_streams(records):
         name = channel_name(primary["meta"])
         normalized_id = normalize_text(channel_id(primary["meta"]))
         normalized_name = normalize_text(name)
-        if "tvglobosaopaulo" in normalized_id or "tv globo sao paulo" in normalized_name:
+        if normalized_id.startswith("tvers") or normalized_name.startswith("tve rs"):
+            name = "TVE RS (afiliada da TV Brasil)"
+            groups = ["01 - RS - Regionais"]
+        elif "tvglobosaopaulo" in normalized_id or "tv globo sao paulo" in normalized_name:
             name = "Globo Nacional (TV Globo São Paulo)"
             groups = ["01 - RS - Regionais"]
         elif normalized_id.startswith("redeglobo") or "rede globo" in normalized_name:
