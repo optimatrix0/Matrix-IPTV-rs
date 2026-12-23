@@ -30,11 +30,13 @@ jobs:
         with:
           python-version: "3.x"
       - name: Verificar sintaxe Python
-        run: python -m py_compile scripts/build_playlist.py scripts/validate_playlist.py tests/test_playlist.py
+        run: python -m py_compile scripts/build_playlist.py scripts/check_streams.py scripts/validate_playlist.py tests/test_playlist.py
       - name: Executar testes de regressao
         run: python -m unittest discover -s tests -v
       - name: Montar lista M3U
         run: python scripts/build_playlist.py
+      - name: Verificar disponibilidade HTTP dos streams
+        run: echo "A verificação HTTP é executada durante a montagem, antes da gravação da playlist."
       - name: Validar playlist gerada
         run: python scripts/validate_playlist.py playlist.m3u
       - name: Publicar atualizacao
